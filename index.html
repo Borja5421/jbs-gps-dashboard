@@ -325,6 +325,51 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
   thead th { background: #eee !important; color: #333 !important; }
 }
 
+.check-intro { color: var(--muted); font-size: 13px; margin: -4px 0 16px; max-width: 720px; }
+.check-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 10px; }
+.check-stat { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 14px 16px; color: var(--muted); font-size: 12px; }
+.check-stat.ok .check-num { color: var(--accent); }
+.check-stat.warn .check-num { color: var(--intensity); }
+.check-num { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 4px; }
+.check-counts { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+.check-counts b { color: var(--text); }
+.check-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.check-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: .5px; margin-bottom: 8px; }
+.check-help { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+.check-empty { color: var(--accent); font-size: 13px; font-weight: 600; padding: 6px 0; }
+.dup-group { border: 1px solid var(--border2); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: var(--surface2); }
+.dup-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.dup-ath { font-weight: 700; }
+.dup-tag { font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; }
+.dup-tag.exact { background: rgba(248,113,113,0.15); color: var(--risk); }
+.dup-tag.near { background: rgba(251,191,36,0.15); color: var(--intensity); }
+.dup-btn { margin-left: auto; padding: 4px 10px !important; font-size: 11px !important; }
+.dup-tbl { width: 100%; font-size: 12px; }
+.dup-tbl td, .dup-tbl th { padding: 6px 8px; text-align: left; white-space: nowrap; }
+.dup-tbl input[type=radio] { accent-color: var(--accent); width: 16px; height: 16px; }
+.check-notes { max-width: 220px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.check-msg { white-space: normal !important; min-width: 260px; color: #E5E5E5; }
+.lvl { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: .5px; }
+.lvl-high { background: rgba(248,113,113,0.18); color: var(--risk); }
+.lvl-med { background: rgba(251,191,36,0.16); color: var(--intensity); }
+.lvl-low { background: rgba(148,163,184,0.16); color: var(--neutral); }
+
+.rpt-presets { display: flex; gap: 4px; }
+.rpt-presets button { background: #1A1A1A; border: 1px solid rgba(255,255,255,0.1); color: #A1A1A1; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.rpt-presets button:hover { color: var(--accent); border-color: var(--accent); }
+
+.db-banner {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9000;
+  display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+  background: #2A1212; border: 1px solid rgba(248,113,113,0.5); color: #FECACA;
+  padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.db-banner button {
+  background: var(--risk); color: #0A0A0A; border: 0; border-radius: 6px;
+  padding: 5px 12px; font-weight: 800; font-size: 11px; cursor: pointer;
+}
+
 .print-header {
   display: none;
   align-items: center; justify-content: space-between;
@@ -442,6 +487,10 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
     <span>Log</span>
   </div>
+  <div class="nav-item" onclick="switchView('check',this)" title="Data Check" data-coach-only="1">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Check</span>
+  </div>
   <div class="nav-item" onclick="switchView('indoor',this)" title="Indoor Session">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     <span>Indoor</span>
@@ -504,6 +553,9 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
         <input type="date" id="reportFrom" class="fi" style="padding:3px 6px;font-size:11px;background:transparent;border:none;color:#fff;width:120px">
         <span style="font-size:10px;color:#A1A1A1;text-transform:uppercase;letter-spacing:1px">To</span>
         <input type="date" id="reportTo" class="fi" style="padding:3px 6px;font-size:11px;background:transparent;border:none;color:#fff;width:120px">
+      </div>
+      <div class="rpt-presets">
+        <button onclick="setReportRange(7)">7D</button><button onclick="setReportRange(28)">4W</button><button onclick="setReportRange(0)">All</button>
       </div>
       <button class="btn-p" onclick="openReport()" style="display:flex;align-items:center;gap:6px;font-size:12px;padding:8px 16px">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -755,6 +807,13 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
   </div>
 </div>
 
+<!-- ══ DATA CHECK (coach only) ══ -->
+<div id="view-check" class="view">
+  <div class="section-hd">Data Check</div>
+  <p class="check-intro">Scans every athlete's sessions for duplicates and numbers that don't add up. Nothing is deleted or changed until you press a button and confirm.</p>
+  <div id="checkBody"></div>
+</div>
+
 <!-- ══ ADD SESSION ══ -->
 <div id="view-input" class="view">
   <div class="section-hd">Log New Session</div>
@@ -891,77 +950,155 @@ async function supaFetch(path, method='GET', body=null) {
     }
   };
   if (body) opts.body = JSON.stringify(body);
-  const res = await fetch(SUPA_URL + '/rest/v1/' + path, opts);
+  supaFetch.lastError = '';
+  let res;
+  try { res = await fetch(SUPA_URL + '/rest/v1/' + path, opts); }
+  catch (e) { supaFetch.lastError = 'network: ' + e.message; console.error('Supabase network error:', e); return null; }
   if (!res.ok) {
     const err = await res.text();
+    supaFetch.lastError = err || ('HTTP ' + res.status);
     console.error('Supabase error:', err);
     return null;
   }
-  return res.json();
+  const txt = await res.text();
+  try { return txt ? JSON.parse(txt) : []; } catch (e) { return []; }
+}
+
+// ── DATA HELPERS ─────────────────────────────────────────────────────────────
+let DB_OK = false;          // true only after a successful load from Supabase
+let HAS_HID_COL = null;     // does the sessions table have a 'hid' column? (null = unknown)
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isTmpId = id => typeof id === 'string' && id.startsWith('tmp');
+const findSession = id => sessions.find(x => String(x.id) === String(id));
+
+// High-intensity % = (HSR + sprint yards) / total yards — same definition everywhere.
+function calcHI(s) { return s.yards > 0 ? Math.min(1, ((s.hsr||0) + (s.sprint||0)) / s.yards) : 0; }
+function calcVelFlag(vel) { return vel >= 19.5 ? 'GREEN' : vel >= 17.5 ? 'YELLOW' : 'RED'; }
+function calcVolFlag(s) {
+  const b = benchmarks.find(x => x.type === s.type && x.phase === s.phase);
+  return b ? (s.yards > b.maxY ? 'HIGH' : s.yards < b.minY ? 'LOW' : 'IN RANGE') : (s.volFlag || 'IN RANGE');
+}
+
+function setDbBanner(msg) {
+  let b = document.getElementById('dbBanner');
+  if (!msg) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'dbBanner';
+    b.className = 'db-banner print-hide';
+    document.body.appendChild(b);
+  }
+  b.innerHTML = `<span>⚠ ${esc(msg)}</span><button onclick="retryDbLoad()">Retry</button>`;
+}
+async function retryDbLoad() {
+  await loadFromDB();
+  renderSwitcher();
+  renderView(currentView);
+}
+// Every write goes through here so nothing is silently lost while offline.
+function dbWritable() {
+  if (DB_OK) return true;
+  showToast('Not connected to the database — change not saved. Tap Retry first.', 'err');
+  return false;
+}
+
+function sessionRow(s) {
+  const row = {
+    athlete: s.athlete, date: s.date, week: s.week, day: s.day||'',
+    type: s.type, phase: s.phase, surface: s.surface||'Turf',
+    tof: s.tof||null, yards: s.yards, hsr: s.hsr, sprint: s.sprint,
+    tempo: s.tempo||0, hi: s.hi, vel: s.vel, sprints: s.sprints,
+    accels: s.accels, decels: s.decels,
+    vel_flag: s.velFlag, vol_flag: s.volFlag,
+    rpe: s.rpe||null, work_rate: s.workRate||null, notes: s.notes||''
+  };
+  if (HAS_HID_COL !== false) row.hid = s.hid || 0;
+  return row;
+}
+// If the DB has no 'hid' column, retry once without it (and remember).
+async function writeSessionRow(path, method, row) {
+  let res = await supaFetch(path, method, method === 'POST' ? [row] : row);
+  if (!res && 'hid' in row && /hid/i.test(supaFetch.lastError || '')) {
+    HAS_HID_COL = false;
+    delete row.hid;
+    res = await supaFetch(path, method, method === 'POST' ? [row] : row);
+  }
+  return res;
 }
 
 // ── DB LOAD ──────────────────────────────────────────────────────────────────
 async function loadFromDB() {
   showToast('Syncing with database...', 'load');
-  try {
-    const [athRows, sessRows, ftRows] = await Promise.all([
-      supaFetch('athletes?order=created_at.asc'),
-      supaFetch('sessions?order=created_at.asc'),
-      supaFetch('fall_targets')
-    ]);
+  const [athRows, sessRows, ftRows] = await Promise.all([
+    supaFetch('athletes?order=created_at.asc'),
+    supaFetch('sessions?order=created_at.asc'),
+    supaFetch('fall_targets')
+  ]);
 
-    if (athRows && athRows.length > 0) {
-      athletes = athRows.map(a => {
-        let settings = null;
-        try { settings = a.settings ? (typeof a.settings === 'string' ? JSON.parse(a.settings) : a.settings) : null; }
-        catch (e) { settings = null; }
-        if (!settings) settings = JSON.parse(JSON.stringify(SEED_ATH_SETTINGS[a.id] || DEFAULT_SETTINGS));
-        return {
-          id: a.id, first: a.first||'', last: a.last||'',
-          pos: a.pos||'TE', team: a.team||'', num: a.num||'',
-          ht: a.ht||'', wt: a.wt||'', photo: a.photo||null,
-          color: a.color||'var(--speed)', settings
-        };
-      });
-    }
-
-    if (sessRows && sessRows.length > 0) {
-      sessions = sessRows.map(s => ({
-        id: s.id, athlete: s.athlete,
-        date: s.date, week: s.week, day: s.day||'',
-        type: s.type, phase: s.phase, surface: s.surface||'Turf',
-        tof: s.tof, yards: s.yards||0, hsr: s.hsr||0,
-        sprint: s.sprint||0, tempo: s.tempo||0,
-        hi: s.hi||0, vel: s.vel||0, sprints: s.sprints||0,
-        accels: s.accels||0, decels: s.decels||0,
-        velFlag: s.vel_flag||'RED', volFlag: s.vol_flag||'IN RANGE',
-        rpe: s.rpe, workRate: s.work_rate, notes: s.notes||''
-      }));
-    }
-
-    if (ftRows && ftRows.length > 0) {
-      ftRows.forEach(r => {
-        fallTargets[r.athlete] = {
-          yards: r.yards, hsr: r.hsr, sprint: r.sprint,
-          accels: r.accels, decels: r.decels, vel: r.vel
-        };
-      });
-    }
-
-    showToast('Synced ✓', 'ok');
-  } catch(e) {
-    console.error('DB load error:', e);
-    showToast('DB load failed — using local data', 'err');
+  // Any failed read = offline. Keep whatever is on screen but block writes,
+  // so seed/sample data can never be saved over (or mixed into) the real data.
+  if (!Array.isArray(athRows) || !Array.isArray(sessRows)) {
+    DB_OK = false;
+    setDbBanner('Could not reach the database. You are looking at offline sample data and changes will NOT be saved.');
+    showToast('Database unreachable', 'err');
+    return false;
   }
+  DB_OK = true;
+  setDbBanner('');
+
+  if (athRows.length > 0) {
+    athletes = athRows.map(a => {
+      let settings = null;
+      try { settings = a.settings ? (typeof a.settings === 'string' ? JSON.parse(a.settings) : a.settings) : null; }
+      catch (e) { settings = null; }
+      if (!settings) settings = JSON.parse(JSON.stringify(SEED_ATH_SETTINGS[a.id] || DEFAULT_SETTINGS));
+      return {
+        id: a.id, first: a.first||'', last: a.last||'',
+        pos: a.pos||'TE', team: a.team||'', num: a.num||'',
+        ht: a.ht||'', wt: a.wt||'', photo: a.photo||null,
+        color: a.color||'var(--speed)', settings
+      };
+    });
+    if (!athletes.find(a => a.id === currentAthlete)) currentAthlete = athletes[0].id;
+  }
+
+  if (sessRows.length > 0) HAS_HID_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hid');
+  sessions = sessRows.map(s => ({
+    id: s.id, athlete: s.athlete,
+    date: s.date, week: s.week, day: s.day||'',
+    type: s.type, phase: s.phase, surface: s.surface||'Turf',
+    tof: s.tof, yards: s.yards||0, hsr: s.hsr||0, hid: s.hid||0,
+    sprint: s.sprint||0, tempo: s.tempo||0,
+    hi: s.hi||0, vel: s.vel||0, sprints: s.sprints||0,
+    accels: s.accels||0, decels: s.decels||0,
+    velFlag: s.vel_flag||'RED', volFlag: s.vol_flag||'IN RANGE',
+    rpe: s.rpe, workRate: s.work_rate, notes: s.notes||''
+  }));
+  // Keep chronological order (rows are fetched by created_at, which can differ
+  // from the session date when sessions are entered late).
+  sessions.sort((a, b) => (a.date||'').localeCompare(b.date||'') || (a.id > b.id ? 1 : -1));
+
+  if (Array.isArray(ftRows)) {
+    ftRows.forEach(r => {
+      fallTargets[r.athlete] = {
+        yards: r.yards, hsr: r.hsr, sprint: r.sprint,
+        accels: r.accels, decels: r.decels, vel: r.vel
+      };
+    });
+  }
+
+  showToast('Synced ✓', 'ok');
+  return true;
 }
 
 // ── DB SAVE ATHLETE ───────────────────────────────────────────────────────────
 async function saveAthleteToDB(ath) {
+  if (!dbWritable()) return null;
   const row = {
     id: ath.id, first: ath.first, last: ath.last,
     pos: ath.pos, team: ath.team, num: ath.num,
     ht: ath.ht, wt: ath.wt,
-    photo: ath.photo ? ath.photo.substring(0, 500000) : null,
+    photo: ath.photo || null,
     color: ath.color
   };
   const res = await supaFetch('athletes', 'POST', [row]);
@@ -984,23 +1121,34 @@ async function saveAthleteSettingsToDB(ath) {
 
 // ── DB SAVE SESSION ───────────────────────────────────────────────────────────
 async function saveSessionToDB(s) {
-  const row = {
-    athlete: s.athlete, date: s.date, week: s.week, day: s.day||'',
-    type: s.type, phase: s.phase, surface: s.surface||'Turf',
-    tof: s.tof||null, yards: s.yards, hsr: s.hsr, sprint: s.sprint,
-    tempo: s.tempo||0, hi: s.hi, vel: s.vel, sprints: s.sprints,
-    accels: s.accels, decels: s.decels,
-    vel_flag: s.velFlag, vol_flag: s.volFlag,
-    rpe: s.rpe||null, work_rate: s.workRate||null, notes: s.notes||''
-  };
-  const res = await supaFetch('sessions', 'POST', [row]);
-  if (res) showToast('Session saved ✓', 'ok');
-  else showToast('Session save failed', 'err');
+  // Creates a NEW row. Give it a temporary id until the database assigns the real one.
+  s.id = 'tmp' + Date.now() + Math.random().toString(36).slice(2, 6);
+  s.hi = calcHI(s);
+  if (!dbWritable()) { sessions = sessions.filter(x => x !== s); refreshCurrentView(); return null; }
+  const res = await writeSessionRow('sessions', 'POST', sessionRow(s));
+  if (res && res[0] && res[0].id != null) {
+    s.id = res[0].id;
+    showToast('Session saved ✓', 'ok');
+  } else {
+    sessions = sessions.filter(x => x !== s);
+    showToast('Session NOT saved — ' + (supaFetch.lastError || 'check connection').slice(0, 80), 'err');
+  }
+  refreshCurrentView();
+  return res;
+}
+
+// Updates an EXISTING row in place (never inserts a copy).
+async function updateSessionInDB(s) {
+  if (!dbWritable()) return null;
+  const res = await writeSessionRow('sessions?id=eq.' + encodeURIComponent(s.id), 'PATCH', sessionRow(s));
+  if (res && res.length) showToast('Session updated ✓', 'ok');
+  else showToast('Update failed — ' + (supaFetch.lastError || 'row not found').slice(0, 80), 'err');
   return res;
 }
 
 // ── DB SAVE FALL TARGETS ──────────────────────────────────────────────────────
 async function saveFallTargetsToDB(athleteId, targets) {
+  if (!dbWritable()) return;
   const row = {
     athlete: athleteId,
     yards: targets.yards||null, hsr: targets.hsr||null,
@@ -1013,8 +1161,11 @@ async function saveFallTargetsToDB(athleteId, targets) {
 // ── DB SEED LAKE'S DATA ───────────────────────────────────────────────────────
 // Runs once if DB is empty — pushes all hardcoded Lake sessions to Supabase
 async function seedIfEmpty() {
-  const existing = await supaFetch('sessions?limit=1');
-  if (existing && existing.length > 0) return; // already seeded
+  const existing = await supaFetch('sessions?select=id&limit=1');
+  // Only seed when the database answered and is truly empty. A failed request
+  // (null) must never trigger a re-seed — that is how duplicates get created.
+  if (!Array.isArray(existing) || existing.length > 0) return;
+  DB_OK = true;
 
   showToast('First run — seeding data...', 'load');
 
@@ -1023,17 +1174,11 @@ async function seedIfEmpty() {
   if (lakeAth) await saveAthleteToDB(lakeAth);
 
   // Save all sessions
-  const rows = sessions.map(s => ({
-    athlete: s.athlete, date: s.date, week: s.week, day: s.day||'',
-    type: s.type, phase: s.phase, surface: s.surface||'Turf',
-    tof: s.tof||null, yards: s.yards, hsr: s.hsr, sprint: s.sprint,
-    tempo: s.tempo||0, hi: s.hi, vel: s.vel, sprints: s.sprints,
-    accels: s.accels, decels: s.decels,
-    vel_flag: s.velFlag, vol_flag: s.volFlag,
-    rpe: s.rpe||null, work_rate: s.workRate||null, notes: s.notes||''
-  }));
+  HAS_HID_COL = false; // seed rows have no hid values
+  const rows = sessions.map(sessionRow);
 
   await supaFetch('sessions', 'POST', rows);
+  HAS_HID_COL = null;
   showToast('Data seeded ✓', 'ok');
 }
 
@@ -1262,6 +1407,7 @@ function renderView(name) {
   else if(name==='log')         renderLog();
   else if(name==='indoor')      renderIndoor();
   else if(name==='input')       renderInputSelects();
+  else if(name==='check')       renderDataCheck();
 }
 
 // ── OVERVIEW ─────────────────────────────────────────────────────────────────
@@ -1764,11 +1910,11 @@ async function logRPE() {
   const val = parseFloat($('rpeVal').value);
   if(isNaN(val)||val<1||val>10) return;
   const ss = curSessions();
-  const session = ss[idx];
-  const s = sessions.find(s=>s.id===session.id);
+  const s = ss[idx];
+  if (!s || isTmpId(s.id) || !dbWritable()) return;
+  const res = await supaFetch(`sessions?id=eq.${encodeURIComponent(s.id)}`, 'PATCH', {rpe: val});
+  if (!res || !res.length) { showToast('RPE NOT saved — ' + (supaFetch.lastError || 'check connection').slice(0, 80), 'err'); return; }
   s.rpe = val;
-  // Update rpe in Supabase for this session row
-  await supaFetch(`sessions?id=eq.${s.id}`, 'PATCH', {rpe: val});
   showToast('RPE saved ✓', 'ok');
   $('rpeVal').value='';
   renderRPE();
@@ -1995,7 +2141,7 @@ function renderLog() {
   const ss = [...curSessions()].reverse();
   $('sessionTable').innerHTML = `<thead><tr>
     <th>Date</th><th>Wk</th><th>Type</th><th>Phase</th><th>Surface</th>
-    <th>Yards</th><th>HSR</th><th>Sprint</th><th>Accels</th><th>Decels</th>
+    <th>Yards</th><th>HSR</th><th>HID</th><th>Sprint</th><th>Accels</th><th>Decels</th>
     <th>Max Vel</th><th>Sprints</th><th>HI%</th><th>TOF</th><th>Work Rate</th><th>RPE</th><th>Vel</th><th>Vol</th><th>Notes</th>
     ${APP_CAN_EDIT ? '<th>Actions</th>' : ''}
   </tr></thead><tbody>${ss.map(s=>{
@@ -2022,26 +2168,33 @@ function renderLog() {
       <td style="color:${rpeC};font-family:var(--font-mono);font-size:11px">${s.rpe||'—'}</td>
       <td><span class="flag ${FLAG_CLASS(s.velFlag)}">${s.velFlag}</span></td>
       <td><span class="flag ${FLAG_CLASS(s.volFlag==='IN RANGE'?'GREEN':s.volFlag==='HIGH'?'YELLOW':'RED')}">${s.volFlag}</span></td>
-      <td style="color:#A1A1A1;font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis" title="${s.notes||''}">${s.notes||'—'}</td>
+      <td style="color:#A1A1A1;font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis" title="${esc(s.notes)}">${esc(s.notes)||'—'}</td>
       ${APP_CAN_EDIT ? `<td style="white-space:nowrap">
-        <button onclick="openEditSession(${s.id})" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#22C55E;border-radius:5px;padding:3px 8px;font-size:10px;cursor:pointer;font-weight:700;margin-right:4px">Edit</button>
-        <button onclick="deleteSession(${s.id})" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.35);color:#F87171;border-radius:5px;padding:3px 8px;font-size:10px;cursor:pointer;font-weight:700">Del</button>
+        <button onclick="openEditSession('${s.id}')" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#22C55E;border-radius:5px;padding:3px 8px;font-size:10px;cursor:pointer;font-weight:700;margin-right:4px">Edit</button>
+        <button onclick="deleteSession('${s.id}')" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.35);color:#F87171;border-radius:5px;padding:3px 8px;font-size:10px;cursor:pointer;font-weight:700">Del</button>
       </td>` : ''}
     </tr>`;
   }).join('')}</tbody>`;
 }
 
 // ── DELETE + EDIT SESSION ────────────────────────────────────────────────────
-function deleteSession(id) {
+async function deleteSession(id) {
+  const s = findSession(id);
+  if (!s) return;
+  if (isTmpId(s.id)) { showToast('Still saving this session — try again in a second', 'err'); return; }
   if (!confirm('Delete this session? This cannot be undone.')) return;
-  sessions = sessions.filter(s => s.id !== id);
-  supaFetch('sessions?id=eq.' + id, 'DELETE').catch(()=>{});
-  renderLog();
+  if (!dbWritable()) return;
+  const res = await supaFetch('sessions?id=eq.' + encodeURIComponent(s.id), 'DELETE');
+  if (!res) { showToast('Delete failed — ' + (supaFetch.lastError || 'check connection').slice(0, 80), 'err'); return; }
+  sessions = sessions.filter(x => x !== s);
+  showToast('Session deleted', 'ok');
+  refreshCurrentView();
 }
 
 function openEditSession(id) {
-  const s = sessions.find(x => x.id === id);
+  const s = findSession(id);
   if (!s) return;
+  if (isTmpId(s.id)) { showToast('Still saving this session — try again in a second', 'err'); return; }
   const m = $('editSessionModal');
   if (!m) return;
   [['es-id',s.id],['es-date',s.date],['es-week',s.week],['es-type',s.type],
@@ -2059,9 +2212,9 @@ function closeEditSession() {
 }
 
 function saveEditSession() {
-  const id = parseInt($('es-id').value);
-  const s = sessions.find(x => x.id === id);
+  const s = findSession($('es-id').value);
   if (!s) return;
+  const before = JSON.stringify(s);
   s.date    = $('es-date').value;
   s.week    = parseInt($('es-week').value)||s.week;
   s.type    = $('es-type').value;
@@ -2079,11 +2232,15 @@ function saveEditSession() {
   s.rpe     = parseFloat($('es-rpe').value)||null;
   s.workRate= parseFloat($('es-wr').value)||null;
   s.notes   = $('es-notes').value;
-  s.hi      = s.yards>0 ? s.hsr/s.yards : 0;
-  saveSessionToDB(s);
+  s.hi      = calcHI(s);
+  s.velFlag = calcVelFlag(s.vel);
+  s.volFlag = calcVolFlag(s);
   closeEditSession();
-  renderLog();
-  showToast('Session updated ✓','ok');
+  updateSessionInDB(s).then(res => {
+    if (!res) Object.assign(s, JSON.parse(before));   // roll back on failure
+    refreshCurrentView();
+  });
+  refreshCurrentView();
 }
 
 // ── ADD SESSION ───────────────────────────────────────────────────────────────
@@ -2100,20 +2257,22 @@ function addSession() {
   const hid = parseInt($('i-hid').value)||0;
   const sprint = parseInt($('i-sprint').value)||0;
   const vel = parseFloat($('i-vel').value)||0;
-  const velFlag = vel>=19.5?'GREEN':vel>=17.5?'YELLOW':'RED';
+  if (!$('i-date').value) { showToast('Pick a session date first', 'err'); return; }
+  if (!yards) { showToast('Enter total yards', 'err'); return; }
+  if (!dbWritable()) return;
+  const velFlag = calcVelFlag(vel);
   const type = $('i-type').value, phase = $('i-phase').value;
-  const b = benchmarks.find(x=>x.type===type&&x.phase===phase);
-  const volFlag = b?(yards>b.maxY?'HIGH':yards<b.minY?'LOW':'IN RANGE'):'IN RANGE';
+  const volFlag = calcVolFlag({type, phase, yards});
 
   sessions.push({
-    id: sessions.length+1,
+    id: null,
     athlete: currentAthlete,
     date: $('i-date').value,
     week: parseInt($('i-week').value)||1,
     day:'',
     type, phase,
     surface: $('i-surface').value,
-    tof: parseInt($('i-tof').value)||null,
+    tof: parseFloat($('i-tof').value)||null,
     yards, hsr, hid, sprint, tempo:0, football:0,
     hi: yards>0?(hsr+sprint)/yards:0,
     vel,
@@ -2143,20 +2302,39 @@ function clearForm() {
 // INIT
 // ═══════════════════════════════════════════════
 // ─── PHOTO HELPERS ────────────────────────────────────────────────────────────
-function previewModalPhoto(input) {
+// Shrink a photo to a small square JPEG so it always fits in the database row.
+function shrinkPhoto(file, size = 320) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const side = Math.min(img.width, img.height);
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+        resolve(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function previewModalPhoto(input) {
   const file = input.files[0];
   if(!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const prev = $('modal-photo-preview');
-    prev.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = e.target.result;
-    img.style.cssText = 'width:56px;height:56px;object-fit:cover;border-radius:50%';
-    prev.appendChild(img);
-    prev.dataset.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+  let src;
+  try { src = await shrinkPhoto(file); } catch (e) { showToast('Could not read that image', 'err'); return; }
+  const prev = $('modal-photo-preview');
+  prev.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = src;
+  img.style.cssText = 'width:56px;height:56px;object-fit:cover;border-radius:50%';
+  prev.appendChild(img);
+  prev.dataset.src = src;
 }
 
 function uploadAthletPhoto(athleteId) {
@@ -2165,34 +2343,185 @@ function uploadAthletPhoto(athleteId) {
   input.onchange = e => {
     const file = e.target.files[0];
     if(!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
+    shrinkPhoto(file).then(src => {
       const ath = athletes.find(a=>a.id===athleteId);
       if(ath) {
-        ath.photo = ev.target.result;
+        ath.photo = src;
         saveAthleteToDB(ath);
         renderProfile();
       }
-    };
-    reader.readAsDataURL(file);
+    }).catch(() => showToast('Could not read that image', 'err'));
   };
   input.click();
 }
 
 // Override addAthlete to capture photo
-const _origAddAthlete = addAthlete;
+// Override addAthlete to capture photo (and still save settings + the DB row)
 addAthlete = function() {
   const first = $('m-first').value.trim();
-  if(!first) return;
-  const id = first.toLowerCase().replace(/\s/g,'') + Date.now();
+  if(!first) { showToast('Enter a first name', 'err'); return; }
+  if (!dbWritable()) return;
+  const id = first.toLowerCase().replace(/[^a-z0-9]/g,'') + Date.now();
   const photoPrev = $('modal-photo-preview');
   const photo = photoPrev && photoPrev.dataset.src ? photoPrev.dataset.src : null;
-  athletes.push({ id, first, last:$('m-last').value.trim(), pos:$('m-pos').value, team:$('m-team').value.trim(), num:$('m-num').value.trim(), ht:$('m-ht').value.trim(), wt:$('m-wt').value.trim(), color:'var(--power)', photo });
+  const mv = parseFloat($('m-maxvel')?.value) || DEFAULT_SETTINGS.maxVel;
+  const ft = parseFloat($('m-forty')?.value)  || DEFAULT_SETTINGS.fortyTime;
+  const settings = { maxVel: mv, fortyTime: ft, benchmarks: { ...DEFAULT_SETTINGS.benchmarks, vel: mv } };
+  const newAth = { id, first, last:$('m-last').value.trim(), pos:$('m-pos').value, team:$('m-team').value.trim(), num:$('m-num').value.trim(), ht:$('m-ht').value.trim(), wt:$('m-wt').value.trim(), color:'var(--power)', photo, settings };
+  athletes.push(newAth);
+  saveAthleteToDB(newAth);
   $('modalOverlay').classList.remove('open');
   renderSwitcher();
   selectAthlete(id);
-  ['m-first','m-last','m-team','m-num','m-ht','m-wt'].forEach(f=>$(f).value='');
+  ['m-first','m-last','m-team','m-num','m-ht','m-wt','m-maxvel','m-forty'].forEach(f=>{ if($(f)) $(f).value=''; });
   if(photoPrev) { photoPrev.innerHTML='<span style="color:#CCCCCC;font-size:10px">No photo</span>'; delete photoPrev.dataset.src; }
+}
+
+
+// ═══════════════════════════════════════
+// DATA CHECK — duplicate review + data health (coach only)
+// ═══════════════════════════════════════
+const athName = id => { const a = athletes.find(x => x.id === id); return a ? (a.first + ' ' + (a.last||'')).trim() : null; };
+const sessCompleteness = s => ['rpe','workRate','tof','notes','hid'].filter(k => s[k]).length;
+
+function findDuplicateGroups() {
+  const byKey = {};
+  sessions.forEach(s => {
+    if (isTmpId(s.id)) return;
+    const k = [s.athlete, s.date, s.type].join('|');
+    (byKey[k] = byKey[k] || []).push(s);
+  });
+  const groups = [];
+  Object.values(byKey).forEach(list => {
+    if (list.length < 2) return;
+    const used = new Set();
+    list.forEach((a, i) => {
+      if (used.has(a)) return;
+      const g = [a];
+      list.slice(i + 1).forEach(b => {
+        if (used.has(b)) return;
+        const exact = ['yards','hsr','sprint','vel','accels','decels','sprints'].every(f => (a[f]||0) == (b[f]||0));
+        const close = a.yards > 0 && Math.abs(a.yards - b.yards) / a.yards <= 0.03 && Math.abs((a.vel||0) - (b.vel||0)) <= 0.3;
+        if (exact || close) { g.push(b); used.add(b); b._exact = exact; }
+      });
+      if (g.length > 1) {
+        used.add(a);
+        const exact = g.slice(1).every(x => x._exact);
+        g.forEach(x => delete x._exact);
+        // Suggest keeping the most complete copy (then the first one entered).
+        const keep = [...g].sort((x, y) => sessCompleteness(y) - sessCompleteness(x) || (x.id > y.id ? 1 : -1))[0];
+        groups.push({ rows: g, exact, keep: keep.id });
+      }
+    });
+  });
+  return groups.sort((a, b) => (b.exact - a.exact) || (b.rows[0].date||'').localeCompare(a.rows[0].date||''));
+}
+
+function findDataIssues() {
+  const today = new Date().toISOString().slice(0, 10);
+  const out = [];
+  sessions.forEach(s => {
+    if (isTmpId(s.id)) return;
+    const add = (level, msg, fix) => out.push({ s, level, msg, fix });
+    const name = athName(s.athlete);
+    if (!name) add('high', `Athlete id "${s.athlete}" doesn't match any athlete — this session is hidden from every profile.`);
+    if (!s.date) add('high', 'No date — this session is left out of weekly and trend charts.');
+    else if (s.date > today) add('med', 'Date is in the future.');
+    if (!s.yards) add('med', 'Total yards is 0.');
+    if ((s.hsr||0) + (s.sprint||0) > (s.yards||0) && s.yards) add('high', 'HSR + sprint yards is more than total yards — one of these numbers is wrong.');
+    const mv = (athletes.find(a => a.id === s.athlete)?.settings?.maxVel) || 0;
+    if (mv && s.vel > mv * 1.08) add('med', `Max velocity ${s.vel} mph is ${Math.round((s.vel / mv - 1) * 100)}% above this athlete's top speed (${mv}) — possible GPS spike, or update their top speed in settings.`);
+    if (s.vel > 25) add('high', `Max velocity ${s.vel} mph is not humanly realistic.`);
+    const hi = calcHI(s);
+    if ((s.hsr||0) + (s.sprint||0) > (s.yards||0)) return;   // numbers themselves are wrong — fix those first
+    if (s.yards && Math.abs((s.hi||0) - hi) > 0.005) add('low', `Stored HI% (${((s.hi||0)*100).toFixed(1)}%) doesn't match (HSR + sprint) ÷ yards (${(hi*100).toFixed(1)}%).`, 'recalc');
+    else if (s.vel && s.velFlag !== calcVelFlag(s.vel)) add('low', `Velocity flag says ${s.velFlag} but ${s.vel} mph should be ${calcVelFlag(s.vel)}.`, 'recalc');
+  });
+  return out;
+}
+
+function sessCells(s) {
+  return `<td class="td-m">${fmtD(s.date)}</td><td>${esc(s.type)}</td><td>${(s.yards||0).toLocaleString()}</td><td>${s.hsr||0}</td><td>${s.sprint||0}</td><td>${s.vel||0}</td><td>${s.accels||0}/${s.decels||0}</td><td>${s.rpe||'—'}</td><td class="check-notes" title="${esc(s.notes)}">${esc(s.notes)||'—'}</td>`;
+}
+
+function renderDataCheck() {
+  const el = $('checkBody');
+  if (!el) return;
+  if (!APP_CAN_EDIT) { el.innerHTML = '<div class="check-empty">Coach access only.</div>'; return; }
+  const groups = findDuplicateGroups();
+  const issues = findDataIssues();
+  const athCounts = athletes.map(a => `${esc(athName(a.id))}: <b>${athSessions(a.id).length}</b>`).join(' · ');
+  const head = `<tr><th>Keep</th><th>Date</th><th>Type</th><th>Yards</th><th>HSR</th><th>Sprint</th><th>Max Vel</th><th>Acc/Dec</th><th>RPE</th><th>Notes</th></tr>`;
+
+  let html = `<div class="check-summary">
+    <div class="check-stat"><div class="check-num">${sessions.length}</div><div>sessions in database</div></div>
+    <div class="check-stat ${groups.length ? 'warn' : 'ok'}"><div class="check-num">${groups.length}</div><div>possible duplicate groups</div></div>
+    <div class="check-stat ${issues.some(i => i.level !== 'low') ? 'warn' : 'ok'}"><div class="check-num">${issues.length}</div><div>data issues</div></div>
+  </div>
+  <div class="check-counts">${athCounts}</div>`;
+
+  html += `<div class="check-card"><div class="check-title">Duplicate sessions</div>`;
+  if (!groups.length) html += `<div class="check-empty">✓ No duplicates found.</div>`;
+  else {
+    html += `<p class="check-help">Each box is one session that appears more than once. The most complete copy is pre-selected to keep — change it if needed. The other copies are removed when you press the button.</p>`;
+    groups.forEach((g, gi) => {
+      html += `<div class="dup-group"><div class="dup-hd"><span class="dup-ath">${esc(athName(g.rows[0].athlete) || g.rows[0].athlete)}</span>
+        <span class="dup-tag ${g.exact ? 'exact' : 'near'}">${g.exact ? 'Exact copy' : 'Very similar — check before removing'}</span>
+        <button class="btn-s dup-btn" onclick="removeDuplicateGroups([${gi}])">Remove ${g.rows.length - 1} cop${g.rows.length > 2 ? 'ies' : 'y'}</button></div>
+        <div class="tbl-wrap"><table class="dup-tbl">${head}${g.rows.map(s => `<tr><td><input type="radio" name="dup-${gi}" value="${esc(s.id)}" ${String(s.id) === String(g.keep) ? 'checked' : ''}></td>${sessCells(s)}</tr>`).join('')}</table></div></div>`;
+    });
+    const exactIdx = groups.map((g, i) => g.exact ? i : -1).filter(i => i >= 0);
+    if (exactIdx.length > 1) html += `<button class="btn-p" style="margin-top:12px" onclick="removeDuplicateGroups([${exactIdx}])">Remove copies from all ${exactIdx.length} exact-copy groups</button>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="check-card"><div class="check-title">Data issues</div>`;
+  if (!issues.length) html += `<div class="check-empty">✓ Every session's numbers add up.</div>`;
+  else {
+    const fixable = issues.filter(i => i.fix === 'recalc').length;
+    if (fixable) html += `<p class="check-help">${fixable} session(s) have HI% or velocity flags that were saved with an old formula. <button class="btn-s" onclick="recalcStoredMetrics()">Recalculate &amp; save them</button></p>`;
+    html += `<div class="tbl-wrap"><table class="dup-tbl"><tr><th></th><th>Athlete</th><th>Date</th><th>Type</th><th>Issue</th><th></th></tr>${issues.map(i => `<tr>
+      <td><span class="lvl lvl-${i.level}">${i.level === 'high' ? 'Fix' : i.level === 'med' ? 'Check' : 'Minor'}</span></td>
+      <td>${esc(athName(i.s.athlete) || i.s.athlete)}</td><td class="td-m">${i.s.date ? fmtD(i.s.date) : '—'}</td><td>${esc(i.s.type)}</td>
+      <td class="check-msg">${esc(i.msg)}</td>
+      <td><button class="btn-s dup-btn" onclick="openEditSession('${esc(i.s.id)}')">Edit</button></td></tr>`).join('')}</table></div>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+async function removeDuplicateGroups(idxs) {
+  const groups = findDuplicateGroups();
+  const del = [];
+  idxs.forEach(gi => {
+    const g = groups[gi]; if (!g) return;
+    const picked = document.querySelector(`input[name="dup-${gi}"]:checked`);
+    const keep = picked ? picked.value : String(g.keep);
+    g.rows.forEach(s => { if (String(s.id) !== keep) del.push(s); });
+  });
+  if (!del.length) return;
+  if (!confirm(`Permanently delete ${del.length} duplicate session${del.length > 1 ? 's' : ''}? The copy you selected in each group is kept.`)) return;
+  if (!dbWritable()) return;
+  const res = await supaFetch('sessions?id=in.(' + del.map(s => encodeURIComponent(s.id)).join(',') + ')', 'DELETE');
+  if (!res) { showToast('Delete failed — ' + (supaFetch.lastError || 'check connection').slice(0, 80), 'err'); return; }
+  const gone = new Set(res.map(r => String(r.id)));
+  sessions = sessions.filter(s => !gone.has(String(s.id)));
+  showToast(`Removed ${gone.size} duplicate${gone.size === 1 ? '' : 's'} ✓`, 'ok');
+  renderDataCheck();
+}
+
+async function recalcStoredMetrics() {
+  const list = findDataIssues().filter(i => i.fix === 'recalc').map(i => i.s);
+  if (!list.length || !dbWritable()) return;
+  if (!confirm(`Recalculate HI% and velocity flag for ${list.length} session(s) and save them?`)) return;
+  let ok = 0;
+  for (const s of list) {
+    const hi = calcHI(s), velFlag = s.vel ? calcVelFlag(s.vel) : s.velFlag;
+    const res = await supaFetch('sessions?id=eq.' + encodeURIComponent(s.id), 'PATCH', { hi, vel_flag: velFlag });
+    if (res && res.length) { s.hi = hi; s.velFlag = velFlag; ok++; }
+  }
+  showToast(`Updated ${ok} of ${list.length} sessions`, ok === list.length ? 'ok' : 'err');
+  renderDataCheck();
 }
 
 
@@ -2236,10 +2565,11 @@ async function grantAccess(canEdit) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('mainApp').style.display     = 'flex';
 
-  // Hide edit-only UI for athletes
+  // Reset anything a previous (athlete) sign-in hid, then hide edit-only UI for athletes
+  document.querySelectorAll('.nav-item, .ath-pill-add, .print-hide button').forEach(n => { n.style.display = ''; });
   if (!canEdit) {
     document.querySelectorAll('.nav-item').forEach(n => {
-      if (n.title === 'Add Session') n.style.display = 'none';
+      if (n.title === 'Add Session' || n.dataset.coachOnly) n.style.display = 'none';
     });
     const addBtn = document.querySelector('.ath-pill-add');
     if (addBtn) addBtn.style.display = 'none';
@@ -2248,9 +2578,10 @@ async function grantAccess(canEdit) {
     });
   }
 
-  // Load from Supabase then seed if first run
+  // Load from Supabase (seeds the sample data only into a brand-new, empty database)
   await seedIfEmpty();
   await loadFromDB();
+  if (!canEdit && currentView === 'check') switchView('overview', document.querySelector('.nav-item'));
 
   renderSwitcher();
   renderOverview();
@@ -2262,309 +2593,273 @@ async function grantAccess(canEdit) {
 function openReport() {
   const ath = athletes.find(a => a.id === currentAthlete);
   if (!ath) return;
-  let ss = athSessions(currentAthlete);
-
-  // Apply date range filter
-  const from = document.getElementById('reportFrom').value;
-  const to   = document.getElementById('reportTo').value;
-  if (from) ss = ss.filter(s => s.date >= from);
-  if (to)   ss = ss.filter(s => s.date <= to);
-  if (!ss.length) { alert('No sessions found in selected date range.'); return; }
-
-  const dateLabel = from || to
-    ? (from ? from : 'Start') + ' → ' + (to ? to : 'Today')
-    : 'All Sessions';
-
-  // ── compute summary stats ──
-  const totalY   = ss.reduce((a,s)=>a+s.yards,0);
-  const totalHSR = ss.reduce((a,s)=>a+s.hsr,0);
-  const totalSp  = ss.reduce((a,s)=>a+s.sprint,0);
-  const totalAcc = ss.reduce((a,s)=>a+s.accels,0);
-  const totalDec = ss.reduce((a,s)=>a+s.decels,0);
-  const totalTOF = ss.filter(s=>s.tof).reduce((a,s)=>a+s.tof,0);
-  const peakVel  = Math.max(...ss.map(s=>s.vel)).toFixed(2);
-  const avgVel   = (ss.reduce((a,s)=>a+s.vel,0)/ss.length).toFixed(2);
-  const avgHI    = (ss.reduce((a,s)=>a+s.hi,0)/ss.length*100).toFixed(1);
-  const wrSess   = ss.filter(s=>s.workRate!=null);
-  const avgWR    = wrSess.length ? (wrSess.reduce((a,s)=>a+s.workRate,0)/wrSess.length).toFixed(1) : '—';
-  const rpeSess  = ss.filter(s=>s.rpe!=null);
-  const avgRPE   = rpeSess.length ? (rpeSess.reduce((a,s)=>a+s.rpe,0)/rpeSess.length).toFixed(1) : '—';
-
-  // ── SVG bar chart helper ──
-  function svgBars(data, labels, color, w, h, yLabel) {
-    if(!data.length) return '<p style="color:#999;font-size:11px">No data</p>';
-    const max = Math.max(...data) || 1;
-    const bw  = Math.max(8, Math.floor((w - 40) / data.length) - 4);
-    const ch  = h - 40;
-    let bars = '', xlbls = '';
-    data.forEach((v,i) => {
-      const bh = Math.round((v/max)*ch);
-      const x  = 30 + i*(bw+4);
-      const y  = h - 30 - bh;
-      bars  += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${color}" opacity="0.85"/>`;
-      bars  += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="8" fill="#555">${v}</text>`;
-      const lbl = (labels[i]||'').replace(' ','<br>');
-      xlbls += `<text x="${x+bw/2}" y="${h-10}" text-anchor="middle" font-size="7" fill="#777" transform="rotate(-30,${x+bw/2},${h-10})">${labels[i]||''}</text>`;
-    });
-    return `<svg width="${w}" height="${h}" style="overflow:visible">
-      <text x="10" y="${h/2}" font-size="8" fill="#999" text-anchor="middle" transform="rotate(-90,10,${h/2})">${yLabel}</text>
-      ${bars}${xlbls}
-      <line x1="28" y1="10" x2="28" y2="${h-28}" stroke="#ddd" stroke-width="1"/>
-      <line x1="28" y1="${h-28}" x2="${w-4}" y2="${h-28}" stroke="#ddd" stroke-width="1"/>
-    </svg>`;
-  }
-
-  // ── horizontal bar helper ──
-  function hBar(val, max, color, label, unit='') {
-    const pct = Math.min(100, Math.round((val/max)*100));
-    return `<div style="margin-bottom:8px">
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:#333;margin-bottom:3px">
-        <span>${label}</span><span style="font-weight:600;color:${color}">${val}${unit}</span>
-      </div>
-      <div style="background:#e5e7eb;height:8px;border-radius:4px;overflow:hidden">
-        <div style="width:${pct}%;height:100%;background:${color};border-radius:4px"></div>
-      </div>
-    </div>`;
-  }
-
-  // ── session rows ──
-  const sessionRows = ss.map(s => {
-    const wrC = s.workRate>=95?'#16a34a':s.workRate>=80?'#d97706':'#dc2626';
-    const rpeC = !s.rpe?'#999':s.rpe<=5?'#16a34a':s.rpe<=7?'#d97706':'#dc2626';
-    return `<tr style="border-bottom:1px solid #e5e7eb">
-      <td style="padding:6px 8px;font-size:11px;color:#666;white-space:nowrap">${s.date}</td>
-      <td style="padding:6px 8px;font-size:11px"><span style="background:${({
-        'Top Speed':'#dbeafe','COD':'#ede9fe','Acceleration':'#dcfce7','ESD Script':'#fef9c3','Regen':'#f3f4f6'
-      })[s.type]||'#f3f4f6'};color:${({
-        'Top Speed':'#1d4ed8','COD':'#7c3aed','Acceleration':'#15803d','ESD Script':'#a16207','Regen':'#374151'
-      })[s.type]||'#374151'};padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600">${s.type}</span></td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;font-weight:600;color:#1d4ed8">${s.yards.toLocaleString()}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:#a16207">${s.hsr}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:#1d4ed8">${s.sprint}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:#7c3aed">${s.accels}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:#dc2626">${s.decels}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:#1d4ed8;font-weight:600">${s.vel}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:${wrC};font-weight:600">${s.workRate!=null?s.workRate+'%':'—'}</td>
-      <td style="padding:6px 8px;font-size:11px;text-align:right;color:${rpeC};font-weight:600">${s.rpe||'—'}</td>
-      <td style="padding:6px 8px;font-size:11px;color:#666">${s.surface||'—'}</td>
-    </tr>`;
-  }).join('');
-
-  // ── chart data ──
-  const chartLabels = ss.map(s=>s.date.slice(5)); // MM-DD
-  const yardsChart  = svgBars(ss.map(s=>s.yards), chartLabels, '#22c55e', 520, 160, 'Yards');
-  const velChart    = svgBars(ss.map(s=>s.vel),   chartLabels, '#0ea5e9', 520, 160, 'MPH');
-  const hsrChart    = svgBars(ss.map(s=>s.hsr),   chartLabels, '#f59e0b', 520, 160, 'Yards');
-  const accelChart  = svgBars(ss.map(s=>s.accels),chartLabels, '#a78bfa', 520, 140, 'Count');
-  const decelChart  = svgBars(ss.map(s=>s.decels),chartLabels, '#f87171', 520, 140, 'Count');
-  const wrChart     = svgBars(wrSess.map(s=>s.workRate), wrSess.map(s=>s.date.slice(5)), '#22c55e', 520, 140, '%');
-  const rpeChart    = svgBars(rpeSess.map(s=>s.rpe),     rpeSess.map(s=>s.date.slice(5)),'#f59e0b', 520, 140, 'RPE');
-
-  // ── estimated avg metrics ──
-  const avgEst = (() => {
-    const e = ss.map(s=>estimateMetrics(s));
-    return {
-      runDist:  Math.round(e.reduce((a,x)=>a+x.runDist,0)/e.length),
-      sprintD:  Math.round(e.reduce((a,x)=>a+x.sprintDist,0)/e.length),
-      vhsDist:  Math.round(e.reduce((a,x)=>a+x.vhsDist,0)/e.length),
-      accelD:   Math.round(e.reduce((a,x)=>a+x.accelDist,0)/e.length),
-      decelD:   Math.round(e.reduce((a,x)=>a+x.decelDist,0)/e.length),
-      collLoad: (e.reduce((a,x)=>a+x.collLoad,0)/e.length).toFixed(1),
-      highOut:  Math.round(e.reduce((a,x)=>a+x.highOut,0)/e.length),
-    };
-  })();
-
-  // ── ACWR ──
-  const weekMap={};
-  ss.forEach(s=>{weekMap[s.week]=(weekMap[s.week]||0)+s.yards;});
-  const wkArr=Object.values(weekMap);
-  const acute=wkArr[wkArr.length-1]||0;
-  const chronic4=wkArr.slice(-4).reduce((a,b)=>a+b,0)/Math.min(4,wkArr.length)||1;
-  const acwr=(acute/chronic4).toFixed(2);
-  const acwrColor=acwr<0.8?'#0ea5e9':acwr<=1.3?'#16a34a':acwr<=1.5?'#d97706':'#dc2626';
-  const acwrZone=acwr<0.8?'Under-trained':acwr<=1.3?'Optimal — Sweet Spot':acwr<=1.5?'High Load — Caution':'Danger Zone';
-
-  // ── BUILD REPORT HTML ──
-  const reportHTML = `<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<title>Progress Report — ${ath.first}${ath.last?' '+ath.last:''} — ${dateLabel}</title>
-<style>
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Helvetica Neue',Arial,sans-serif; background:#fff; color:#111; font-size:13px; line-height:1.5; }
-  .page { max-width:780px; margin:0 auto; padding:32px 32px 48px; }
-  .report-header { display:flex; align-items:center; justify-content:space-between; padding-bottom:16px; border-bottom:3px solid #22c55e; margin-bottom:24px; }
-  .report-logo { font-size:28px; font-weight:900; letter-spacing:3px; color:#111; }
-  .report-logo span { color:#22c55e; }
-  .report-meta { text-align:right; font-size:11px; color:#666; line-height:1.7; }
-  .athlete-strip { display:flex; align-items:center; gap:20px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:16px 20px; margin-bottom:24px; }
-  .athlete-init { width:52px; height:52px; border-radius:50%; background:#111; color:#22c55e; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; flex-shrink:0; border:2px solid #22c55e; }
-  .athlete-name { font-size:22px; font-weight:800; letter-spacing:1px; }
-  .athlete-sub  { font-size:12px; color:#666; margin-top:2px; }
-  .badges { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
-  .badge { padding:2px 10px; border-radius:4px; font-size:10px; font-weight:700; letter-spacing:0.5px; }
-  .badge-g { background:#dcfce7; color:#15803d; }
-  .badge-b { background:#dbeafe; color:#1d4ed8; }
-  .badge-y { background:#fef9c3; color:#a16207; }
-  h2 { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:#888; margin:24px 0 12px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; }
-  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:8px; }
-  .kpi-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:8px; }
-  .kpi { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:12px; }
-  .kpi-top { width:100%; height:3px; border-radius:2px; margin-bottom:8px; }
-  .kl { font-size:9px; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
-  .kv { font-size:26px; font-weight:800; line-height:1; }
-  .ks { font-size:10px; color:#888; margin-top:3px; }
-  .chart-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px; }
-  .chart-box { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:14px; }
-  .chart-lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#888; margin-bottom:10px; }
-  .chart-full { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:14px; margin-bottom:8px; }
-  .hbar-wrap { margin-bottom:6px; }
-  .hbar-lbl { display:flex; justify-content:space-between; font-size:10px; color:#555; margin-bottom:2px; }
-  .hbar-track { background:#e5e7eb; height:7px; border-radius:4px; overflow:hidden; }
-  .acwr-pill { display:inline-block; padding:4px 14px; border-radius:20px; font-size:12px; font-weight:700; }
-  .acwr-note { font-size:11px; color:#666; margin-top:6px; line-height:1.5; }
-  table { width:100%; border-collapse:collapse; font-size:11px; margin-top:4px; }
-  thead th { background:#111; color:#fff; padding:7px 8px; text-align:left; font-size:9px; text-transform:uppercase; letter-spacing:1px; white-space:nowrap; }
-  tbody tr:nth-child(even) { background:#f9fafb; }
-  .footer { margin-top:32px; padding-top:14px; border-top:1px solid #e5e7eb; display:flex; justify-content:space-between; font-size:10px; color:#aaa; }
-  .est-note { font-size:10px; color:#aaa; font-style:italic; margin-top:4px; }
-  @media print {
-    body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .page { padding:20px; }
-    .no-break { page-break-inside:avoid; }
-  }
-</style>
-</head><body>
-<div class="page">
-
-  <!-- HEADER -->
-  <div class="report-header">
-    <div>
-      <div class="report-logo">JBS <span>PERFORMANCE</span></div>
-      <div style="font-size:11px;color:#888;letter-spacing:2px;text-transform:uppercase;margin-top:2px">GPS Progress Report</div>
-    </div>
-    <div class="report-meta">
-      <div><strong>Period:</strong> ${dateLabel}</div>
-      <div><strong>Sessions:</strong> ${ss.length}</div>
-      <div><strong>Generated:</strong> ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
-      <div style="color:#22c55e;font-weight:700;margin-top:2px">CONFIDENTIAL — JBS PERFORMANCE LAB</div>
-    </div>
-  </div>
-
-  <!-- ATHLETE STRIP -->
-  <div class="athlete-strip no-break">
-    <div class="athlete-init">${ath.first[0]}${ath.last?ath.last[0]:''}</div>
-    <div>
-      <div class="athlete-name">${ath.first}${ath.last?' '+ath.last:''}</div>
-      <div class="athlete-sub">${ath.pos||'TE'}${ath.team?' · '+ath.team:''}${ath.num?' · #'+ath.num:''}</div>
-      <div class="badges">
-        <span class="badge badge-g">${ss[ss.length-1].phase}</span>
-        <span class="badge badge-b">${ss.length} sessions in range</span>
-        <span class="badge badge-y">Peak ${peakVel} mph</span>
-        ${avgWR!=='—'?`<span class="badge badge-g">Avg Work Rate ${avgWR}%</span>`:''}
-      </div>
-    </div>
-  </div>
-
-  <!-- VOLUME SUMMARY -->
-  <h2>Volume Summary</h2>
-  <div class="kpi-grid no-break">
-    ${[['Total Yards',totalY.toLocaleString(),'all sessions','#22c55e'],
-       ['HSR Yards',totalHSR.toLocaleString(),'high speed running','#f59e0b'],
-       ['Sprint Yards',totalSp.toLocaleString(),'sprint zone','#0ea5e9'],
-       ['Time on Feet',totalTOF?totalTOF+' min':'—','logged sessions','#fb923c'],
-    ].map(([l,v,s,c])=>`<div class="kpi no-break"><div class="kpi-top" style="background:${c}"></div><div class="kl">${l}</div><div class="kv" style="color:${c}">${v}</div><div class="ks">${s}</div></div>`).join('')}
-  </div>
-  <div class="kpi-grid no-break" style="margin-top:8px">
-    ${[['Total Accels',totalAcc,'explosive efforts','#a78bfa'],
-       ['Total Decels',totalDec,'braking efforts','#f87171'],
-       ['Peak Velocity',peakVel+' mph','session max','#0ea5e9'],
-       ['Avg Velocity',avgVel+' mph','mean per session','#0ea5e9'],
-    ].map(([l,v,s,c])=>`<div class="kpi no-break"><div class="kpi-top" style="background:${c}"></div><div class="kl">${l}</div><div class="kv" style="color:${c}">${v}</div><div class="ks">${s}</div></div>`).join('')}
-  </div>
-
-  <!-- CHARTS ROW 1 -->
-  <h2>Session History</h2>
-  <div class="chart-row no-break">
-    <div class="chart-box"><div class="chart-lbl" style="color:#22c55e">● Total Yards per Session</div>${yardsChart}</div>
-    <div class="chart-box"><div class="chart-lbl" style="color:#0ea5e9">● Max Velocity per Session (mph)</div>${velChart}</div>
-  </div>
-  <div class="chart-row no-break">
-    <div class="chart-box"><div class="chart-lbl" style="color:#f59e0b">● HSR Yards per Session</div>${hsrChart}</div>
-    <div class="chart-box"><div class="chart-lbl" style="color:#a78bfa">● Accels &amp; Decels</div>
-      ${svgBars(ss.map(s=>s.accels),chartLabels,'#a78bfa',240,140,'Acc')}
-      ${svgBars(ss.map(s=>s.decels),chartLabels,'#f87171',240,140,'Dec')}
-    </div>
-  </div>
-
-  <!-- EFFORT & WORK RATE -->
-  <h2>Effort & Work Rate</h2>
-  <div class="chart-row no-break">
-    <div class="chart-box"><div class="chart-lbl" style="color:#22c55e">● Work Rate % (StatSports Norm)</div>${wrChart}</div>
-    <div class="chart-box"><div class="chart-lbl" style="color:#f59e0b">● Athlete RPE (1–10)</div>${rpeChart}</div>
-  </div>
-  <div class="kpi-grid-3 no-break">
-    <div class="kpi"><div class="kpi-top" style="background:#22c55e"></div><div class="kl">Avg Work Rate</div><div class="kv" style="color:#22c55e">${avgWR}${avgWR!=='—'?'%':''}</div><div class="ks">StatSports norm</div></div>
-    <div class="kpi"><div class="kpi-top" style="background:#f59e0b"></div><div class="kl">Avg RPE</div><div class="kv" style="color:#f59e0b">${avgRPE}</div><div class="ks">athlete self-report</div></div>
-    <div class="kpi"><div class="kpi-top" style="background:#0ea5e9"></div><div class="kl">Avg HI %</div><div class="kv" style="color:#0ea5e9">${avgHI}%</div><div class="ks">high intensity</div></div>
-  </div>
-
-  <!-- ACWR -->
-  <h2>Workload Management (ACWR)</h2>
-  <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:8px" class="no-break">
-    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-      <div><div class="kl">ACWR Ratio</div><div style="font-size:36px;font-weight:800;color:${acwrColor};line-height:1">${acwr}</div></div>
-      <div><span class="acwr-pill" style="background:${acwrColor}22;color:${acwrColor};border:1px solid ${acwrColor}44">${acwrZone}</span>
-        <div class="acwr-note">Acute load: <strong>${acute.toLocaleString()} yds</strong> · 4-wk chronic avg: <strong>${Math.round(chronic4).toLocaleString()} yds</strong><br>
-        Target zone: 0.8–1.3 · &lt;0.8 = under-trained · &gt;1.5 = injury risk</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EXTENDED METRICS (EST) -->
-  <h2>Extended Metrics <span style="font-size:9px;font-weight:400;color:#aaa">(session averages — estimated from GPS inputs)</span></h2>
-  <div class="kpi-grid no-break">
-    ${[['Run Distance',avgEst.runDist+' yds','>walking speed','#22c55e'],
-       ['Sprint Distance',avgEst.sprintD+' yds','>60% max vel','#0ea5e9'],
-       ['V.High Speed',avgEst.vhsDist+' yds','>80% max vel','#0ea5e9'],
-       ['High Output',avgEst.highOut+' yds','accel+decel+sprint','#f59e0b'],
-    ].map(([l,v,s,c])=>`<div class="kpi no-break"><div class="kpi-top" style="background:${c}"></div><div class="kl">${l}</div><div class="kv" style="color:${c};font-size:20px">${v}</div><div class="ks">${s}</div></div>`).join('')}
-  </div>
-  <div class="kpi-grid no-break" style="margin-top:8px">
-    ${[['Accel Distance',avgEst.accelD+' yds','>3 m/s²','#a78bfa'],
-       ['Decel Distance',avgEst.decelD+' yds','< -3 m/s²','#f87171'],
-       ['Collision Load',avgEst.collLoad+' g·s','>9g impacts','#fb923c'],
-       ['Sessions',ss.length,'in date range','#374151'],
-    ].map(([l,v,s,c])=>`<div class="kpi no-break"><div class="kpi-top" style="background:${c}"></div><div class="kl">${l}</div><div class="kv" style="color:${c};font-size:20px">${v}</div><div class="ks">${s}</div></div>`).join('')}
-  </div>
-  <div class="est-note">* Extended metrics estimated from total yards + max velocity + sprint count using TE position model. ACTUAL data shown where directly entered.</div>
-
-  <!-- SESSION LOG TABLE -->
-  <h2>Session Log</h2>
-  <table class="no-break">
-    <thead><tr>
-      <th>Date</th><th>Type</th><th>Yards</th><th>HSR</th><th>Sprint</th>
-      <th>Accels</th><th>Decels</th><th>Max Vel</th><th>Work Rate</th><th>RPE</th><th>Surface</th>
-    </tr></thead>
-    <tbody>${sessionRows}</tbody>
-  </table>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <span>JBS Performance Lab · GPS Progress Report · ${ath.first}${ath.last?' '+ath.last:''}</span>
-    <span>Generated ${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · CONFIDENTIAL</span>
-  </div>
-
-</div>
-<scr' + 'ipt>window.onload=()=>window.print()</scr' + 'ipt>
-</body></html>`;
-
-  // Open in new tab
-  const blob = new Blob([reportHTML], {type:'text/html'});
-  const url  = URL.createObjectURL(blob);
-  window.open(url, '_blank');
+  const from = $('reportFrom').value, to = $('reportTo').value;
+  const all = athSessions(currentAthlete).filter(s => s.date).sort((a, b) => a.date.localeCompare(b.date));
+  const ss = all.filter(s => (!from || s.date >= from) && (!to || s.date <= to));
+  if (!ss.length) { showToast('No sessions in that date range', 'err'); return; }
+  const w = window.open('', '_blank');
+  if (!w) { showToast('Allow pop-ups for this site to open the report', 'err'); return; }
+  w.document.open(); w.document.write(buildGpsReportHtml(ath, ss, all, from, to)); w.document.close();
 }
 
+function gpsReportLogo() {
+  // Login logo is white-on-black; recolor it dark so it prints on white paper.
+  try {
+    const src = document.querySelector('#loginScreen img');
+    if (!src || !src.naturalWidth) return '';
+    const c = document.createElement('canvas'); c.width = src.naturalWidth; c.height = src.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const r = p[i], g = p[i+1], b = p[i+2], lum = (r + g + b) / 3;
+      const green = g > 120 && g > r * 1.4 && g > b * 1.4;
+      if (green) continue;                       // keep brand green
+      p[i+3] = Math.max(0, Math.min(255, (lum - 50) * 2.2));   // black bg (and JPEG noise) -> transparent
+      p[i] = p[i+1] = p[i+2] = 17;               // white ink -> near-black
+    }
+    // crop to the visible ink so the logo isn't a speck in a big empty box
+    let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+    for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) {
+      if (p[(yy * c.width + xx) * 4 + 3] > 120) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    }
+    x.putImageData(d, 0, 0);
+    if (x1 < 0) return '';
+    const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    return o.toDataURL('image/png');
+  } catch (e) { return ''; }
+}
+
+function buildGpsReportHtml(ath, ss, all, from, to) {
+  const name = `${ath.first}${ath.last ? ' ' + ath.last : ''}`;
+  const settings = athSettings(ath.id);
+  const top = settings.maxVel || 21;
+  const bench = settings.benchmarks || {};
+  const fmtLong = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const n0 = (v, d = 0) => (v == null || isNaN(v)) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sum = (arr, f) => arr.reduce((a, s) => a + (f(s) || 0), 0);
+  const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+  const hs = s => (s.hsr || 0) + (s.sprint || 0);
+
+  const firstD = ss[0].date, lastD = ss[ss.length - 1].date;
+  const periodLabel = `${fmtLong(from || firstD)} – ${fmtLong(to || lastD)}`;
+
+  // ── stats for a set of sessions
+  const stats = list => {
+    const vel = list.map(s => s.vel).filter(v => v > 0);
+    const wr = list.map(s => s.workRate).filter(v => v != null);
+    const rpe = list.map(s => s.rpe).filter(v => v != null);
+    return {
+      n: list.length, yards: sum(list, s => s.yards), hs: sum(list, hs),
+      peak: vel.length ? Math.max(...vel) : null, avgVel: mean(vel),
+      wr: mean(wr), rpe: mean(rpe), acc: sum(list, s => s.accels), dec: sum(list, s => s.decels),
+      fast: list.filter(s => s.vel >= top * 0.9).length
+    };
+  };
+  const cur = stats(ss);
+
+  // previous period of the same length (only when a start date was chosen)
+  let prev = null;
+  if (from) {
+    const start = new Date(from + 'T00:00:00'), end = new Date((to || lastD) + 'T00:00:00');
+    const days = Math.round((end - start) / 864e5) + 1;
+    const pStart = new Date(start - days * 864e5).toISOString().slice(0, 10);
+    const pList = all.filter(s => s.date >= pStart && s.date < from);
+    if (pList.length) prev = stats(pList);
+  }
+  const delta = (a, b, unit = '', d = 0) => {
+    if (prev == null || a == null || b == null || b === 0) return '';
+    const diff = a - b, pctd = Math.round(diff / b * 100);
+    if (Math.abs(pctd) < 1) return `<div class="tile-delta flat">≈ same as previous period</div>`;
+    return `<div class="tile-delta ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '▲' : '▼'} ${Math.abs(pctd)}% vs previous period</div>`;
+  };
+
+  // ── calendar weeks (Mon–Sun)
+  const weekStart = d => { const x = new Date(d + 'T00:00:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return x.toISOString().slice(0, 10); };
+  const weeks = {};
+  // every calendar week in the period, including weeks with no sessions
+  for (let d = new Date(weekStart(from || firstD) + 'T00:00:00'); d.toISOString().slice(0, 10) <= (to || lastD); d.setDate(d.getDate() + 7)) weeks[d.toISOString().slice(0, 10)] = [];
+  ss.forEach(s => { const k = weekStart(s.date); (weeks[k] = weeks[k] || []).push(s); });
+  const wkKeys = Object.keys(weeks).sort();
+  const emptyWks = wkKeys.filter(k => !weeks[k].length).length;
+  const wkYards = wkKeys.map(k => sum(weeks[k], s => s.yards));
+  const wkHs = wkKeys.map(k => sum(weeks[k], hs));
+  const avgWeekYards = mean(wkYards);
+
+  // ACWR on rolling 7-day blocks ending on the last day of the period (so a
+  // partial calendar week never looks like a sudden drop in load)
+  const endMs = new Date((to || lastD) + 'T00:00:00').getTime();
+  const last4 = [0, 1, 2, 3].map(i => sum(all.filter(s => {
+    const d = (endMs - new Date(s.date + 'T00:00:00').getTime()) / 864e5;
+    return d >= i * 7 && d < (i + 1) * 7;
+  }), s => s.yards));
+  const chronic = mean(last4), acute = last4[0];
+  const acwr = chronic ? acute / chronic : null;
+
+  // ── plain-English notes
+  const notes = [];
+  const pctTop = cur.peak ? Math.round(cur.peak / top * 100) : null;
+  if (cur.peak) {
+    notes.push(cur.fast
+      ? `<b>Speed:</b> Hit 90%+ of top speed (${n0(top * 0.9, 1)} mph) in <b>${cur.fast} of ${cur.n}</b> sessions. Fastest was <b>${n0(cur.peak, 1)} mph</b> — ${pctTop}% of top speed (${n0(top, 1)} mph).`
+      : `<b>Speed:</b> Never reached 90% of top speed this period (best was ${n0(cur.peak, 1)} mph, ${pctTop}% of ${n0(top, 1)}). Consider adding a max-velocity exposure each week.`);
+    const lastFast = [...all].reverse().find(s => s.vel >= top * 0.9 && s.date <= (to || lastD));
+    if (lastFast) {
+      const days = Math.round((new Date((to || lastD) + 'T00:00:00') - new Date(lastFast.date + 'T00:00:00')) / 864e5);
+      if (days > 10) notes.push(`<b>Speed exposure gap:</b> ${days} days since the last session at 90%+ of top speed (${fmtLong(lastFast.date)}).`);
+    }
+  }
+  if (avgWeekYards && bench.totalYards) {
+    const r = avgWeekYards / bench.totalYards;
+    notes.push(`<b>Volume:</b> Averaged <b>${n0(avgWeekYards)} yards per week</b> over ${wkKeys.length} week${wkKeys.length > 1 ? 's' : ''}${emptyWks ? ` (${emptyWks} with no sessions logged)` : ''} — ${Math.round(r * 100)}% of the ${n0(bench.totalYards)}-yard camp-week target.`);
+  }
+  if (cur.yards) notes.push(`<b>Intensity:</b> ${Math.round(cur.hs / cur.yards * 100)}% of all yards were run at high speed (${n0(cur.hs)} HSR + sprint yards).`);
+  if (acwr != null && chronic > 0) {
+    const zone = acwr < 0.8 ? ['low', 'lighter than usual — fine for a deload, but ramp back up gradually'] : acwr <= 1.3 ? ['ok', 'in the safe 0.8–1.3 range'] : acwr <= 1.5 ? ['warn', 'a big jump — watch for fatigue'] : ['bad', 'a spike well above normal — injury risk is higher, consider pulling back'];
+    notes.push(`<b>Load trend:</b> The last 7 days were <b>${acwr.toFixed(2)}×</b> the 4-week average (${n0(acute)} vs ${n0(chronic)} yds) — ${zone[1]}.`);
+  }
+  if (cur.rpe != null) notes.push(`<b>Effort:</b> Average RPE ${n0(cur.rpe, 1)}/10${cur.wr != null ? `, average work rate ${n0(cur.wr)}%` : ''}.`);
+  const highVol = ss.filter(s => s.volFlag === 'HIGH').length;
+  if (highVol) notes.push(`<b>Watch:</b> ${highVol} session${highVol > 1 ? 's were' : ' was'} above the planned yardage for that session type.`);
+
+  // ── SVG charts
+  const weeklyChart = (() => {
+    const W = 680, H = 190, L = 44, B = 28, T = 14, R = 10, max = Math.max(...wkYards, bench.totalYards || 0) * 1.1 || 1;
+    const bw = Math.min(60, (W - L - R) / wkKeys.length * 0.6), step = (W - L - R) / wkKeys.length;
+    const y = v => T + (H - T - B) * (1 - v / max);
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const v = max / 4 * i; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f2"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end" font-size="9" fill="#9aa1a9">${n0(v / 1000, 1)}k</text>`; }
+    if (bench.totalYards) g += `<line x1="${L}" x2="${W - R}" y1="${y(bench.totalYards)}" y2="${y(bench.totalYards)}" stroke="#16a34a" stroke-dasharray="4 3"/><text x="${W - R}" y="${y(bench.totalYards) - 4}" text-anchor="end" font-size="9" fill="#16a34a">camp-week target</text>`;
+    wkKeys.forEach((wk, i) => {
+      const cx = L + step * i + step / 2, x = cx - bw / 2;
+      g += `<rect x="${x}" y="${y(wkYards[i])}" width="${bw}" height="${y(0) - y(wkYards[i])}" rx="3" fill="#cbd5e1"/>`;
+      g += `<rect x="${x}" y="${y(wkHs[i])}" width="${bw}" height="${y(0) - y(wkHs[i])}" rx="3" fill="#0284c7"/>`;
+      g += `<text x="${cx}" y="${y(wkYards[i]) - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="${wkYards[i] ? '#334155' : '#b45309'}">${wkYards[i] ? n0(wkYards[i]) : 'none logged'}</text>`;
+      if (i % Math.ceil(wkKeys.length / 12) === 0) g += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#64748b">${fmtD(wk)}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+  })();
+
+  const speedChart = (() => {
+    const list = ss.filter(s => s.vel > 0);
+    if (!list.length) return '';
+    const W = 680, H = 170, L = 44, B = 28, T = 14, R = 10;
+    const lo = Math.max(0, Math.floor(Math.min(...list.map(s => s.vel), top * 0.6) - 1)), hi = Math.ceil(Math.max(top, ...list.map(s => s.vel)) + 0.5);
+    const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const step = (W - L - R) / list.length;
+    let g = '';
+    for (let v = lo; v <= hi; v += Math.max(1, Math.round((hi - lo) / 4))) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f2"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end" font-size="9" fill="#9aa1a9">${v}</text>`;
+    g += `<rect x="${L}" y="${y(hi)}" width="${W - L - R}" height="${y(top * 0.9) - y(hi)}" fill="#dcfce7" opacity=".6"/>`;
+    g += `<text x="${L + 6}" y="${y(hi) + 11}" font-size="9" fill="#15803d">90%+ of top speed (${n0(top * 0.9, 1)}+ mph)</text>`;
+    const pts = list.map((s, i) => [L + step * i + step / 2, y(s.vel), s]);
+    g += `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`;
+    pts.forEach(([x, yy, s]) => { const f = s.vel >= top * 0.9; g += `<circle cx="${x}" cy="${yy}" r="${f ? 4.5 : 3.5}" fill="${f ? '#16a34a' : '#fff'}" stroke="${f ? '#16a34a' : '#64748b'}" stroke-width="1.5"/>`; });
+    const every = Math.ceil(list.length / 12);
+    pts.forEach(([x, , s], i) => { if (i % every === 0) g += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#64748b">${fmtD(s.date)}</text>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+  })();
+
+  const tile = (label, val, sub, d) => `<div class="tile"><div class="tile-l">${label}</div><div class="tile-v">${val}</div><div class="tile-s">${sub}</div>${d || ''}</div>`;
+  const tiles = [
+    tile('Sessions', cur.n, `${wkKeys.length} week${wkKeys.length > 1 ? 's' : ''}`, delta(cur.n, prev && prev.n)),
+    tile('Total yards', n0(cur.yards), `${n0(cur.yards / cur.n)} per session`, delta(cur.yards, prev && prev.yards)),
+    tile('High-speed yards', n0(cur.hs), 'HSR + sprint', delta(cur.hs, prev && prev.hs)),
+    tile('Peak velocity', cur.peak ? n0(cur.peak, 1) + '<small> mph</small>' : '—', cur.peak ? `${pctTop}% of top speed` : 'no velocity logged', delta(cur.peak, prev && prev.peak)),
+    tile('Avg max velocity', cur.avgVel ? n0(cur.avgVel, 1) + '<small> mph</small>' : '—', 'per session', delta(cur.avgVel, prev && prev.avgVel)),
+    tile('Work rate', cur.wr != null ? n0(cur.wr) + '<small>%</small>' : '—', 'average', delta(cur.wr, prev && prev.wr)),
+    tile('RPE', cur.rpe != null ? n0(cur.rpe, 1) + '<small>/10</small>' : '—', 'average effort', ''),
+    tile('Accels / Decels', `${n0(cur.acc)}<small> / </small>${n0(cur.dec)}`, 'total efforts', ''),
+  ].join('');
+
+  const rows = [...ss].reverse().map(s => {
+    const f = s.vel >= top * 0.9;
+    return `<tr><td>${fmtD(s.date)}</td><td>${esc(s.type)}</td><td class="r">${n0(s.yards)}</td><td class="r">${n0(hs(s))}</td>
+      <td class="r ${f ? 'good' : ''}">${s.vel ? n0(s.vel, 1) : '—'}${s.vel ? `<span class="muted"> · ${Math.round(s.vel / top * 100)}%</span>` : ''}</td>
+      <td class="r">${s.accels || 0}/${s.decels || 0}</td><td class="r">${s.workRate != null ? s.workRate + '%' : '—'}</td><td class="r">${s.rpe || '—'}</td>
+      <td class="note">${esc(s.notes || '')}</td></tr>`;
+  }).join('');
+
+  const logo = gpsReportLogo();
+  const photo = ath.photo ? `<img class="ath-photo" src="${ath.photo}">` : `<div class="ath-init">${esc(ath.first[0] || '')}${esc((ath.last || '')[0] || '')}</div>`;
+  const generated = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS Report — ${esc(name)} — ${periodLabel}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;color:#0f172a;background:#f1f5f9;font-size:12px;line-height:1.45}
+  .bar{position:sticky;top:0;background:#0a0a0a;color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;z-index:5}
+  .bar button{background:#22c55e;color:#04130a;border:0;border-radius:8px;padding:8px 16px;font-weight:800;cursor:pointer}
+  .bar span{font-size:12px;color:#a1a1a1}
+  .page{max-width:820px;margin:18px auto;background:#fff;padding:34px 38px;box-shadow:0 2px 14px rgba(15,23,42,.08);border-radius:6px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #22c55e;padding-bottom:14px;margin-bottom:18px}
+  .logo{height:40px;max-width:220px;object-fit:contain}
+  .doc-t{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#64748b;margin-top:6px;font-weight:700}
+  .meta{text-align:right;font-size:11px;color:#475569;line-height:1.6}
+  .meta b{color:#0f172a}
+  .ath{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+  .ath-photo,.ath-init{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #22c55e;flex-shrink:0}
+  .ath-init{background:#0f172a;color:#22c55e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .ath-name{font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .ath-sub{color:#64748b;font-size:12px}
+  h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#64748b;margin:20px 0 10px;font-weight:800}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{border:1px solid #e2e8f0;border-radius:10px;padding:11px 12px;background:#fff}
+  .tile-l{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#64748b;font-weight:700}
+  .tile-v{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
+  .tile-v small{font-size:12px;font-weight:600;color:#64748b}
+  .tile-s{font-size:10.5px;color:#64748b}
+  .tile-delta{font-size:10px;font-weight:700;margin-top:4px}
+  .tile-delta.up{color:#15803d}.tile-delta.down{color:#b45309}.tile-delta.flat{color:#64748b}
+  .notes{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:8px;padding:12px 16px}
+  .notes li{margin:4px 0 4px 16px;font-size:12px;color:#1e293b}
+  .chart{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+  .legend{display:flex;gap:14px;font-size:10px;color:#475569;margin-bottom:4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:#64748b;border-bottom:2px solid #e2e8f0;padding:6px}
+  td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+  .r{text-align:right;white-space:nowrap}
+  .good{color:#15803d;font-weight:800}
+  .muted{color:#94a3b8;font-weight:400}
+  .note{color:#64748b;max-width:190px;font-size:10.5px}
+  footer{margin-top:20px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:9.5px;color:#94a3b8;display:flex;justify-content:space-between;gap:20px}
+  .avoid{break-inside:avoid;page-break-inside:avoid}
+  @page{size:letter;margin:12mm}
+  @media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.page{margin:0;padding:0;box-shadow:none;max-width:none;border-radius:0}}
+  @media(max-width:640px){.page{padding:20px}.tiles{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;gap:8px}.meta{text-align:left}}
+</style></head><body>
+<div class="bar"><span>Preview — use Print to save as PDF</span><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="page">
+  <header>
+    <div>${logo ? `<img class="logo" src="${logo}" alt="">` : '<b style="font-size:20px;letter-spacing:2px">HELIX</b>'}<div class="doc-t">GPS Training Report</div></div>
+    <div class="meta"><div><b>${periodLabel}</b></div><div>${cur.n} sessions · ${wkKeys.length} week${wkKeys.length > 1 ? 's' : ''}</div><div>Generated ${generated}</div></div>
+  </header>
+  <div class="ath">${photo}<div><div class="ath-name">${esc(name)}</div><div class="ath-sub">${esc([ath.pos, ath.team, ath.num ? '#' + ath.num : ''].filter(Boolean).join(' · '))} · Top speed ${n0(top, 1)} mph · Current phase: ${esc(ss[ss.length - 1].phase || '—')}</div></div></div>
+
+  <h2>Key numbers</h2>
+  <div class="tiles avoid">${tiles}</div>
+
+  <h2>What this means</h2>
+  <ul class="notes avoid">${notes.map(t => `<li>${t}</li>`).join('')}</ul>
+
+  <h2>Weekly volume</h2>
+  <div class="chart avoid"><div class="legend"><span><i style="background:#cbd5e1"></i>Total yards</span><span><i style="background:#0284c7"></i>High-speed yards (HSR + sprint)</span>${bench.totalYards ? '<span><i style="background:#16a34a;height:2px"></i>Camp-week target</span>' : ''}</div>${weeklyChart}</div>
+
+  ${speedChart ? `<h2>Max velocity by session</h2><div class="chart avoid"><div class="legend"><span><i style="background:#16a34a;border-radius:50%"></i>90%+ of top speed</span><span><i style="background:#fff;border:1.5px solid #64748b;border-radius:50%"></i>Below 90%</span></div>${speedChart}</div>` : ''}
+
+  <h2>Sessions</h2>
+  <table><thead><tr><th>Date</th><th>Type</th><th class="r">Yards</th><th class="r">High-speed</th><th class="r">Max vel (mph · % top)</th><th class="r">Acc/Dec</th><th class="r">Work rate</th><th class="r">RPE</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table>
+
+  <footer><span>High-speed yards = HSR + sprint yards. Top speed = athlete's max velocity setting (${n0(top, 1)} mph). Only measured GPS numbers are shown — estimated metrics are left out.</span><span>Confidential</span></footer>
+</div></body></html>`;
+}
+
+function setReportRange(days) {
+  const to = new Date();
+  $('reportTo').value = days ? to.toISOString().slice(0, 10) : '';
+  $('reportFrom').value = days ? new Date(to - (days - 1) * 864e5).toISOString().slice(0, 10) : '';
+}
 function printProfile() { openReport(); }
 function exportPDF()    { openReport(); }
 
@@ -3044,7 +3339,7 @@ function logSprintSession() {
   else if(currentProtocol==='rsa') protoDetail = ` · ${$('rp-dist')?.value||30}yd in ${$('rp-work')?.value||7}s, ${$('rp-rest')?.value||23}s rest`;
 
   const sess = {
-    id: sessions.length+1,
+    id: null,
     athlete: currentAthlete,
     date: $('sp-date').value||new Date().toISOString().split('T')[0],
     week, day:'',
@@ -3054,7 +3349,7 @@ function logSprintSession() {
     tof,
     yards, hsr, sprint:sprints*30||0,
     tempo:0, football:0,
-    hi: yards>0?hsr/yards:0,
+    hi: yards>0?(hsr+(sprints*30||0))/yards:0,
     vel, sprints, accels, decels,
     velFlag, volFlag:'IN RANGE',
     rpe, workRate:wr,
