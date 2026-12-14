@@ -529,6 +529,60 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 }
 
 
+/* team view */
+.tm-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.tm-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.tm-pill { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); cursor: pointer; }
+.tm-pill:hover { color: var(--text); border-color: var(--border3); }
+.tm-pill.active { background: var(--accent); border-color: var(--accent); color: #000; }
+.tm-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+.tm-bar .tm-note { margin: 0; }
+.tm-table tbody tr { cursor: pointer; }
+.tm-table td { vertical-align: middle; white-space: nowrap; }
+.tm-name { display: flex; align-items: center; gap: 10px; }
+.tm-name b { display: block; font-size: 13px; }
+.tm-name div span, .tm-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.tm-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--surface3); border: 1px solid var(--border2); font-family: var(--font-display); font-weight: 800; color: var(--text); }
+.tm-t { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+.tm-dim { color: var(--muted); }
+.tm-why { font-size: 10px; color: var(--muted); margin-top: 4px; max-width: 220px; white-space: normal; }
+.tm-st { display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.tm-ok { background: var(--green-dim); color: var(--green3); }
+.tm-under, .tm-none { background: rgba(255,255,255,0.06); color: var(--muted); }
+.tm-over { background: rgba(248,113,113,0.12); color: var(--risk); }
+.tm-pct { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; background: rgba(255,255,255,0.06); color: var(--muted); }
+.tm-pct.ok { background: var(--green-dim); color: var(--green3); }
+.tm-pct.hi { background: rgba(248,113,113,0.12); color: var(--risk); }
+/* csv import */
+.csv-card { background: linear-gradient(180deg, var(--surface2), var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 16px; margin-bottom: 8px; }
+.csv-drop { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border: 1.5px dashed var(--border3); border-radius: 12px; padding: 18px 20px; transition: all .15s ease; }
+.csv-drop.drag { border-color: var(--accent); background: var(--green-dim); }
+.csv-drop b { display: block; font-size: 14px; }
+.csv-drop span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; max-width: 560px; }
+.csv-btns { display: flex; gap: 8px; }
+.csv-pick { cursor: pointer; display: inline-block; }
+.csv-file { margin: 14px 0 10px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.csv-file b { color: var(--text); }
+.csv-x { padding: 4px 10px; font-size: 10px; }
+.csv-map { border: 1px solid var(--border2); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
+.csv-map summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; }
+.csv-map summary span { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 11px; }
+.csv-map-grid, .csv-defaults { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+.csv-map-grid label span, .csv-defaults label span { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.csv-units { border-top: 1px solid var(--border); padding-top: 12px; }
+.csv-chk { display: flex !important; align-items: center; gap: 8px; font-size: 12px; color: var(--text); grid-column: span 2; }
+.csv-defaults { margin: 0 0 12px; }
+.csv-tbl { max-height: 460px; overflow: auto; }
+.csv-tbl td { white-space: nowrap; }
+.csv-tbl tr.off td { opacity: .45; }
+.csv-tbl tr.off td:first-child, .csv-tbl tr.off td:last-child { opacity: 1; }
+.csv-sm { padding: 4px 8px; font-size: 11.5px; min-width: 110px; }
+.csv-nm { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+.csv-bad { color: var(--risk); }
+.csv-hint { font-size: 11px; color: var(--muted); }
+.btn-p:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 860px) { .csv-chk { grid-column: auto; } .tm-why { display: none; } }
+
 .print-header {
   display: none;
   align-items: center; justify-content: space-between;
@@ -615,6 +669,10 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
     <span>Home</span>
   </div>
+  <div class="nav-item" onclick="switchView('team',this)" title="Team" data-coach-only="1">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.7"/><path d="M16 14.2c3.2-.4 5.5 1.7 5.5 4.8"/></svg>
+    <span>Team</span>
+  </div>
   <div class="nav-item" onclick="switchView('profile',this)" title="Athlete Profile">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
     <span>Profile</span>
@@ -695,6 +753,11 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 </div>
 
 <!-- ══ ATHLETE PROFILE ══ -->
+<div id="view-team" class="view">
+  <div class="section-hd">Team — Last Session vs Targets</div>
+  <div id="teamBody"></div>
+</div>
+
 <div id="view-profile" class="view">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -975,6 +1038,15 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 
 <!-- ══ ADD SESSION ══ -->
 <div id="view-input" class="view">
+  <div class="section-hd">Import from CSV</div>
+  <div class="csv-card">
+    <div id="csvDrop" class="csv-drop" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="csvDrop(event)">
+      <div><b>Drop your GPS export here</b><span>StatSports, Catapult or any CSV with one row per athlete per session. Columns are matched automatically; meters and km/h are converted.</span></div>
+      <div class="csv-btns"><label class="btn-p csv-pick"><input type="file" accept=".csv,.tsv,.txt,text/csv" style="display:none" onchange="csvPick(this)">Choose CSV</label>
+      <button class="btn-s" onclick="csvTemplate()">Download template</button></div>
+    </div>
+    <div id="csvBody"></div>
+  </div>
   <div class="section-hd">Log New Session</div>
   <div class="form-grid">
     <div class="fg"><label class="fl">Date</label><input type="date" class="fi" id="i-date"></div>
@@ -1561,6 +1633,7 @@ function refreshCurrentView() { renderView(currentView); }
 function renderView(name) {
   if(name==='overview')    renderOverview();
   else if(name==='profile')     renderProfile();
+  else if(name==='team')        renderTeam();
   else if(name==='trends')      renderTrends();
   else if(name==='acwr')        renderACWR();
   else if(name==='rpe')         renderRPE();
@@ -2463,6 +2536,404 @@ function clearForm() {
   ['i-date','i-week','i-yards','i-hsr','i-hid','i-hsy','i-sprint','i-vel','i-sprints','i-accels','i-decels','i-rpe','i-workrate','i-tof','i-notes'].forEach(id=>{
     const el=$(id); if(el) el.value='';
   });
+}
+
+
+// ═══════════════════════════════════════════════
+// TEAM VIEW — every athlete's latest session vs their team targets
+// ═══════════════════════════════════════════════
+let teamGroupFilter = 'all';
+const DAY_MS = 86400000;
+const dOf = d => new Date(d + 'T00:00:00').getTime();
+function teamRow(a) {
+  const ss = athSessions(a.id).filter(s => s.date).sort((x, y) => x.date.localeCompare(y.date));
+  const cfg = athTargetCfg(a.id);
+  const r = { a, cfg, ss, last: ss[ss.length - 1] || null };
+  return r;
+}
+function teamStatus(r, anchor) {
+  if (!r.last) return { key: 'none', label: 'No sessions', cls: 'tm-none', why: 'Nothing logged yet' };
+  const t = sessionTarget(r.last), wt = weeklyTarget(r.a.id);
+  const sumSince = days => r.ss.filter(s => dOf(s.date) > anchor - days * DAY_MS && dOf(s.date) <= anchor).reduce((n, s) => n + (s.yards || 0), 0);
+  r.week = sumSince(7); r.chronic = sumSince(28) / 4;
+  r.weekPct = wt && wt.yards ? r.week / wt.yards : null;
+  r.acwr = r.chronic > 0 ? r.week / r.chronic : null;
+  r.sessPct = t && t.yards ? r.last.yards / t.yards : null;
+  r.t = t; r.wt = wt;
+  r.daysAgo = Math.round((anchor - dOf(r.last.date)) / DAY_MS);
+  const band = (t && t.band) || r.cfg.profile.band || [0.7, 1.1];
+  const why = [];
+  let key = 'ok';
+  if (r.sessPct != null && r.sessPct > band[1]) { key = 'over'; why.push(`last session ${Math.round(r.sessPct * 100)}% of target`); }
+  if (r.weekPct != null && r.weekPct > 1.1) { key = 'over'; why.push(`7-day load ${Math.round(r.weekPct * 100)}% of a high week`); }
+  if (r.acwr != null && r.acwr > 1.5 && r.ss.length >= 6) { key = 'over'; why.push(`ACWR ${r.acwr.toFixed(2)}`); }
+  if (key === 'ok' && r.sessPct != null && r.sessPct < band[0]) { key = 'under'; why.push(`last session ${Math.round(r.sessPct * 100)}% of target`); }
+  if (r.daysAgo > 7) { if (key === 'ok') key = 'idle'; why.push(`no session in ${r.daysAgo} days`); }
+  if (!t && key === 'ok') why.push('no target for ' + r.last.type);
+  const map = { ok: ['On target', 'tm-ok'], over: ['Over', 'tm-over'], under: ['Under', 'tm-under'], idle: ['Not recent', 'tm-under'] };
+  return { key, label: map[key][0], cls: map[key][1], why: why.join(' · ') || 'Session and week in range' };
+}
+function setTeamGroup(g) { teamGroupFilter = g; renderTeam(); }
+function openAthleteFromTeam(id) {
+  selectAthlete(id);
+  switchView('profile', [...document.querySelectorAll('.nav-item')].find(n => n.title === 'Athlete Profile'));
+}
+function renderTeam() {
+  const el = $('teamBody'); if (!el) return;
+  const all = sessions.filter(s => s.date).map(s => s.date).sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const anchorDate = all.length ? (all[all.length - 1] < today ? all[all.length - 1] : today) : today;
+  const anchor = dOf(anchorDate);
+  const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  let rows = athletes.map(teamRow);
+  rows.forEach(r => { r.st = teamStatus(r, anchor); });
+  const counts = { ok: 0, over: 0, under: 0 };
+  rows.forEach(r => { if (r.st.key === 'ok') counts.ok++; else if (r.st.key === 'over') counts.over++; else counts.under++; });
+  if (teamGroupFilter !== 'all') rows = rows.filter(r => r.cfg.group === teamGroupFilter);
+  const order = { over: 0, under: 1, idle: 2, ok: 3, none: 4 };
+  rows.sort((x, y) => order[x.st.key] - order[y.st.key] || (x.a.first || '').localeCompare(y.a.first || ''));
+  const n0 = v => v == null ? '—' : Math.round(v).toLocaleString();
+  const pct = v => v == null ? '' : `<span class="tm-pct ${v > 1.1 ? 'hi' : v < 0.7 ? 'lo' : 'ok'}">${Math.round(v * 100)}%</span>`;
+  const groups = [...new Set(athletes.map(a => athTargetCfg(a.id).group))];
+
+  let html = `<div class="kpi-grid tm-kpis">
+    <div class="kpi"><div class="kpi-label">Athletes</div><div class="kpi-val">${athletes.length}</div><div class="kpi-sub">on the roster</div></div>
+    <div class="kpi"><div class="kpi-label">On target</div><div class="kpi-val" style="color:var(--accent)!important">${counts.ok}</div><div class="kpi-sub">session &amp; week in range</div></div>
+    <div class="kpi"><div class="kpi-label">Over</div><div class="kpi-val"${counts.over ? ' style="color:var(--risk)!important"' : ''}>${counts.over}</div><div class="kpi-sub">check before practice</div></div>
+    <div class="kpi"><div class="kpi-label">Under / not recent</div><div class="kpi-val">${counts.under}</div><div class="kpi-sub">below target or 7+ days off</div></div>
+  </div>
+  <div class="tm-bar">
+    <div class="tm-pills"><button class="tm-pill ${teamGroupFilter === 'all' ? 'active' : ''}" onclick="setTeamGroup('all')">All</button>${groups.map(g => `<button class="tm-pill ${teamGroupFilter === g ? 'active' : ''}" onclick="setTeamGroup('${g}')">${esc((TARGET_GROUPS.find(x => x.key === g) || {}).label || g)}</button>`).join('')}</div>
+    <div class="tm-note">7-day load is the 7 days up to ${fmt(anchorDate)}. Tap an athlete to open their profile.</div>
+  </div>`;
+  if (!rows.length) { el.innerHTML = html + '<p class="tm-note">No athletes in this group.</p>'; return; }
+  html += `<div class="tbl-wrap"><table class="tm-table"><thead><tr>
+    <th>Athlete</th><th>Status</th><th>Last session</th><th>Total yards</th><th>HSY</th><th>Accels</th><th>Decels</th><th>Top speed</th><th>RPE</th><th>7-day load</th><th>ACWR</th>
+  </tr></thead><tbody>`;
+  rows.forEach(r => {
+    const a = r.a, s = r.last, t = r.t;
+    const ini = esc((a.first || '?')[0]);
+    const av = a.photo ? `<img src="${a.photo}" class="tm-av">` : `<span class="tm-av">${ini}</span>`;
+    const name = `<div class="tm-name">${av}<div><b>${esc(a.first)} ${esc(a.last || '')}</b><span>${esc(a.pos || '')} · ${esc(r.cfg.groupLabel)}</span></div></div>`;
+    if (!s) { html += `<tr onclick="openAthleteFromTeam('${a.id}')"><td>${name}</td><td><span class="tm-st ${r.st.cls}">${r.st.label}</span></td><td colspan="9" class="tm-dim">No sessions logged</td></tr>`; return; }
+    const mv = athSettings(a.id).maxVel;
+    const vs = (v, tv, est) => `<b>${est ? '≈' : ''}${n0(v)}</b>${tv ? `<span class="tm-t">/ ${n0(tv)}</span>` : ''}`;
+    html += `<tr onclick="openAthleteFromTeam('${a.id}')" title="${esc(r.st.why)}">
+      <td>${name}</td>
+      <td><span class="tm-st ${r.st.cls}">${r.st.label}</span><div class="tm-why">${esc(r.st.why)}</div></td>
+      <td><b>${fmt(s.date)}</b><span class="tm-sub">${esc(s.type)}${t ? ' · ' + t.level : ''}${r.daysAgo ? ` · ${r.daysAgo}d ago` : ''}</span></td>
+      <td>${vs(s.yards, t && t.yards)} ${pct(r.sessPct)}</td>
+      <td>${vs(hsyOf(s), t && t.hsy, !hsyMeasured(s))}</td>
+      <td>${vs(s.accels, t && t.accels)}</td>
+      <td>${vs(s.decels, t && t.decels)}</td>
+      <td><b>${s.vel ? (+s.vel).toFixed(1) : '—'}</b>${s.vel && mv ? `<span class="tm-t">${Math.round(s.vel / mv * 100)}% max</span>` : ''}</td>
+      <td>${s.rpe != null ? `<b${s.rpe >= 8 ? ' style="color:var(--risk)"' : ''}>${s.rpe}</b>` : '<span class="tm-dim">—</span>'}</td>
+      <td><b>${n0(r.week)}</b>${r.wt ? `<span class="tm-t">/ ${n0(r.wt.yards)}</span> ${pct(r.weekPct)}` : ''}</td>
+      <td>${r.acwr != null && r.ss.length >= 6 ? `<b${r.acwr > 1.5 ? ' style="color:var(--risk)"' : r.acwr >= 0.8 && r.acwr <= 1.3 ? ' style="color:var(--accent)"' : ''}>${r.acwr.toFixed(2)}</b>` : '<span class="tm-dim">—</span>'}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>
+  <p class="tm-note">Targets come from each athlete's team profile and position group (Targets page). HSY marked ≈ uses sprint yards because no HSY was entered. ACWR needs 6+ sessions.</p>`;
+  el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+// CSV IMPORT — GPS export → sessions
+// ═══════════════════════════════════════════════
+const CSV_FIELDS = [
+  // key, label, aliases (normalised: lowercase letters/digits only), contains-match allowed
+  ['athlete', 'Athlete name', ['playername', 'athletename', 'athlete', 'player', 'name', 'playerdisplayname', 'fullname'], true],
+  ['firstName', 'First name', ['firstname', 'first'], false],
+  ['lastName', 'Last name', ['lastname', 'surname', 'last'], false],
+  ['date', 'Date', ['date', 'sessiondate', 'drilldate', 'startdate', 'day'], true],
+  ['type', 'Session type', ['sessiontype', 'type', 'sessiontitle', 'session', 'drilltitle', 'activity', 'periodname'], false],
+  ['hsr', 'HSR yards', ['hsr', 'hsrdistance', 'highspeedrunning', 'highspeeddistance', 'highspeedrunningdistance'], true],
+  ['hid', 'HI distance', ['highintensitydistance', 'hidistance', 'hid', 'highintensityrunning'], true],
+  ['hsy', 'HSY (88–94%)', ['hsy', 'highspeedyards', 'hsyards'], true],
+  ['sprint', 'Sprint yards', ['sprintdistance', 'sprintyards', 'sprintdist'], true],
+  ['sprints', '# Sprints', ['sprints', 'numberofsprints', 'sprintcount', 'sprintefforts', 'noofsprints'], true],
+  ['vel', 'Max velocity', ['maxspeed', 'maxvelocity', 'topspeed', 'maximumspeed', 'maximumvelocity', 'peakspeed', 'maxvel', 'vmax'], true],
+  ['accels', '# Accels', ['accelerations', 'accels', 'accelerationcount', 'numberofaccelerations', 'accelcount'], true],
+  ['decels', '# Decels', ['decelerations', 'decels', 'decelerationcount', 'numberofdecelerations', 'decelcount'], true],
+  ['yards', 'Total yards', ['totaldistance', 'distance', 'totalyards', 'yards', 'distancetotal', 'totaldist'], true],
+  ['tof', 'Duration', ['duration', 'totalduration', 'sessionduration', 'timeonfeet', 'tof', 'minutes', 'totaltime'], true],
+  ['rpe', 'RPE', ['rpe', 'srpe', 'sessionrpe'], true],
+  ['workRate', 'Work rate %', ['workrate', 'workratepercent'], true],
+  ['notes', 'Notes', ['notes', 'comments', 'comment'], false],
+];
+let csvState = null;   // { headers, rows, map, units, items }
+
+const normH = h => String(h || '').toLowerCase().replace(/\(.*?\)/g, m => m.replace(/[^a-z/%]/g, '')).replace(/[^a-z0-9]/g, '');
+function parseCSV(text) {
+  text = text.replace(/^﻿/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = ''; if (row.some(v => v.trim() !== '')) rows.push(row); row = [];
+    } else cur += c;
+  }
+  row.push(cur); if (row.some(v => v.trim() !== '')) rows.push(row);
+  return rows;
+}
+function guessCsvMap(headers) {
+  const n = headers.map(normH), used = new Set(), map = {};
+  const bad = /permin|perminute|zone|band|ratio|percent|%|avg|average|mean|load|index|count\d/;
+  CSV_FIELDS.forEach(([k, , al]) => {
+    const i = n.findIndex((h, j) => !used.has(j) && al.includes(h.replace(/(yds|yards|yd|m|km|kmh|mph|ms|min|mins|s|sec|secs)$/, '')) ) ;
+    const i2 = i >= 0 ? i : n.findIndex((h, j) => !used.has(j) && al.includes(h));
+    if (i2 >= 0) { map[k] = i2; used.add(i2); }
+  });
+  CSV_FIELDS.forEach(([k, , al, contains]) => {
+    if (map[k] != null || !contains) return;
+    const i = n.findIndex((h, j) => !used.has(j) && !(k !== 'workRate' && bad.test(h)) && al.some(a => (a.length > 4 || a === 'date') && h.includes(a)));
+    if (i >= 0) { map[k] = i; used.add(i); }
+  });
+  if (map.athlete == null && map.firstName == null && map.lastName != null) delete map.lastName;
+  return map;
+}
+function guessCsvUnits(headers, map, rows) {
+  const h = i => i == null ? '' : String(headers[i]).toLowerCase();
+  const dh = h(map.yards);
+  const dist = /yd|yard/.test(dh) ? 'yd' : /\bkm\b|\(km\)/.test(dh) ? 'km' : /\(m\)|meter|metre|\bm\b|_m$/.test(dh) ? 'm' : 'yd';
+  const sh = h(map.vel);
+  let speed = /km/.test(sh) ? 'kmh' : /m\/s|\bms\b|\(m\/s\)|mps/.test(sh) ? 'mps' : /mph/.test(sh) ? 'mph' : null;
+  if (!speed) {
+    const vals = rows.map(r => parseFloat(r[map.vel])).filter(v => v > 0);
+    const mx = vals.length ? Math.max(...vals) : 0;
+    speed = mx > 30 ? 'kmh' : mx > 0 && mx < 13 ? 'mps' : 'mph';
+  }
+  const th = h(map.tof);
+  const time = /sec|\(s\)/.test(th) ? 's' : 'min';
+  let dates = 'mdy';
+  if (map.date != null) rows.forEach(r => { const m = String(r[map.date] || '').match(/^(\d{1,2})[\/.](\d{1,2})[\/.]\d{2,4}/); if (m && +m[1] > 12) dates = 'dmy'; });
+  return { dist, speed, time, dates };
+}
+function csvDate(v, fmt) {
+  v = String(v || '').trim(); if (!v) return '';
+  let m = v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+  if (m) {
+    let [, a, b, y] = m; if (y.length === 2) y = '20' + y;
+    const [mo, d] = fmt === 'dmy' ? [b, a] : [a, b];
+    if (+mo < 1 || +mo > 12 || +d < 1 || +d > 31) return '';
+    return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  }
+  const t = Date.parse(v);
+  if (!isNaN(t)) { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+  return '';
+}
+const csvNum = v => { const s = String(v == null ? '' : v).replace(/[^\d.,\-]/g, ''); if (!s) return null; const x = parseFloat(/,\d{1,2}$/.test(s) && !s.includes('.') ? s.replace(',', '.') : s.replace(/,/g, '')); return isNaN(x) ? null : x; };
+function csvMinutes(v, unit) {
+  const s = String(v || '').trim(); if (!s) return null;
+  const m = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (m) return m[3] != null ? (+m[1]) * 60 + (+m[2]) + (+m[3]) / 60 : (+m[1]) + (+m[2]) / 60;
+  const x = csvNum(s); if (x == null) return null;
+  return unit === 's' ? x / 60 : x;
+}
+function matchAthlete(name) {
+  const n = String(name || '').toLowerCase().replace(/[^a-z ,]/g, '').trim(); if (!n) return '';
+  const parts = n.includes(',') ? n.split(',').map(x => x.trim()).reverse() : n.split(/\s+/);
+  const full = parts.join(' ');
+  const cand = athletes.map(a => ({ a, f: (a.first || '').toLowerCase().trim(), l: (a.last || '').toLowerCase().trim() }));
+  let hit = cand.find(c => (c.f + ' ' + c.l).trim() === full);
+  if (!hit) hit = cand.find(c => c.l && parts[parts.length - 1] === c.l && parts[0][0] === c.f[0]);
+  if (!hit) { const byFirst = cand.filter(c => c.f === parts[0]); if (byFirst.length === 1 && (!byFirst[0].l || parts.length === 1)) hit = byFirst[0]; }
+  if (!hit) { const one = cand.filter(c => c.f && full.split(' ').includes(c.f)); if (one.length === 1) hit = one[0]; }
+  return hit ? hit.a.id : '';
+}
+function sessionTypeOptions() {
+  const base = [...$('i-type').options].map(o => o.value);
+  const prof = Object.keys((athTargetCfg(currentAthlete).profile || {}).types || {});
+  return [...new Set([...base, ...prof, ...sessions.map(s => s.type).filter(Boolean)])];
+}
+function matchType(v, opts) {
+  const n = String(v || '').toLowerCase().replace(/[^a-z]/g, ''); if (!n) return '';
+  return opts.find(o => o.toLowerCase().replace(/[^a-z]/g, '') === n) || opts.find(o => { const k = o.toLowerCase().replace(/[^a-z]/g, ''); return k.length > 2 && n.includes(k); }) || '';
+}
+function weekFor(athId, date) {
+  const ss = athSessions(athId).filter(s => s.date && s.week);
+  if (!ss.length) return 1;
+  const mon = d => { const t = new Date(d + 'T00:00:00'); return t.getTime() - ((t.getDay() + 6) % 7) * DAY_MS; };
+  const ref = ss.reduce((b, s) => Math.abs(dOf(s.date) - dOf(date)) < Math.abs(dOf(b.date) - dOf(date)) ? s : b);
+  return Math.max(1, ref.week + Math.round((mon(date) - mon(ref.date)) / (7 * DAY_MS)));
+}
+
+function csvTemplate() {
+  const head = 'Athlete,Date,Session Type,Total Yards,HSR Yards,HI Distance,HSY,Sprint Yards,Max Velocity (mph),Sprints,Accels,Decels,Duration (min),RPE,Work Rate,Notes';
+  const a = athletes[0] || { first: 'Lake', last: '' };
+  const ex = `${(a.first + ' ' + (a.last || '')).trim()},${new Date().toISOString().slice(0, 10)},Top Speed,2361,522,610,140,854,20.67,15,10,1,55,4.5,99,Example row - delete me`;
+  const blob = new Blob([head + '\n' + ex + '\n'], { type: 'text/csv' });
+  const u = URL.createObjectURL(blob), l = document.createElement('a');
+  l.href = u; l.download = 'gps-import-template.csv'; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+function csvPick(input) { const f = input.files && input.files[0]; if (f) csvRead(f); input.value = ''; }
+function csvDrop(e) { e.preventDefault(); $('csvDrop').classList.remove('drag'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) csvRead(f); }
+function csvRead(file) {
+  if (!/\.(csv|txt|tsv)$/i.test(file.name) && !/csv|text/.test(file.type)) { showToast('Pick a .csv file (in Excel: File → Save As → CSV)', 'err'); return; }
+  const r = new FileReader();
+  r.onload = () => csvLoad(String(r.result), file.name);
+  r.onerror = () => showToast('Could not read that file', 'err');
+  r.readAsText(file);
+}
+function csvLoad(text, name) {
+  const all = parseCSV(text);
+  // header = first row that has 3+ non-numeric cells (skips title lines some exports add)
+  let hi = all.findIndex(r => r.filter(c => c.trim() && isNaN(+c)).length >= 3);
+  if (hi < 0) hi = 0;
+  const headers = (all[hi] || []).map(h => h.trim());
+  const rows = all.slice(hi + 1).filter(r => r.length > 1);
+  if (!headers.length || !rows.length) { showToast('That file has no data rows', 'err'); return; }
+  const map = guessCsvMap(headers);
+  csvState = { name, headers, rows, map, units: guessCsvUnits(headers, map, rows), combine: true, items: [] };
+  csvBuild();
+}
+function csvSetMap(k, v) { if (v === '') delete csvState.map[k]; else csvState.map[k] = +v; if (k === 'yards' || k === 'vel' || k === 'tof' || k === 'date') { const u = guessCsvUnits(csvState.headers, csvState.map, csvState.rows); if (k === 'yards') csvState.units.dist = u.dist; if (k === 'vel') csvState.units.speed = u.speed; if (k === 'tof') csvState.units.time = u.time; if (k === 'date') csvState.units.dates = u.dates; } csvBuild(); }
+function csvSetUnit(k, v) { csvState.units[k] = v; csvBuild(); }
+function csvSetCombine(v) { csvState.combine = v; csvBuild(); }
+function csvBuild() {
+  const S = csvState, M = S.map, U = S.units;
+  const g = (r, k) => M[k] == null ? '' : (r[M[k]] == null ? '' : String(r[M[k]]).trim());
+  const dk = { yd: 1, m: 1.09361, km: 1093.61 }[U.dist];
+  const vk = { mph: 1, kmh: 0.621371, mps: 2.23694 }[U.speed];
+  const types = sessionTypeOptions();
+  const defType = $('csv-type') ? $('csv-type').value : types[0];
+  const defPhase = $('csv-phase') ? $('csv-phase').value : (curSessions().slice(-1)[0] || {}).phase || 'GPP';
+  const defAth = $('csv-ath') ? $('csv-ath').value : currentAthlete;
+  let items = S.rows.map((r, i) => {
+    const nm = M.athlete != null ? g(r, 'athlete') : [g(r, 'firstName'), g(r, 'lastName')].join(' ').trim();
+    const dist = k => { const x = csvNum(g(r, k)); return x == null ? null : Math.round(x * dk); };
+    const cnt = k => { const x = csvNum(g(r, k)); return x == null ? null : Math.round(x); };
+    const v = csvNum(g(r, 'vel'));
+    return {
+      i, name: nm, athlete: nm ? matchAthlete(nm) : defAth,
+      date: csvDate(g(r, 'date'), U.dates), rawDate: g(r, 'date'),
+      type: matchType(g(r, 'type'), types) || defType, phase: defPhase,
+      yards: dist('yards'), hsr: dist('hsr'), hid: dist('hid'), hsy: dist('hsy'), sprint: dist('sprint'),
+      vel: v == null ? null : Math.round(v * vk * 100) / 100,
+      sprints: cnt('sprints'), accels: cnt('accels'), decels: cnt('decels'),
+      tof: (() => { const x = csvMinutes(g(r, 'tof'), U.time); return x == null ? null : Math.round(x); })(),
+      rpe: csvNum(g(r, 'rpe')), workRate: csvNum(g(r, 'workRate')), notes: g(r, 'notes'), rows: 1
+    };
+  });
+  // Drill-level exports: merge rows for the same athlete + date + type into one session
+  if (S.combine) {
+    const by = new Map(), out = [];
+    items.forEach(it => {
+      const k = (it.athlete || it.name) + '|' + it.date + '|' + it.type;
+      const p = by.get(k);
+      if (!p || !it.date) { by.set(k, it); out.push(it); return; }
+      ['yards', 'hsr', 'hid', 'hsy', 'sprint', 'sprints', 'accels', 'decels', 'tof'].forEach(f => { if (it[f] != null) p[f] = (p[f] || 0) + it[f]; });
+      if (it.vel != null) p.vel = Math.max(p.vel || 0, it.vel);
+      ['rpe', 'workRate'].forEach(f => { if (p[f] == null) p[f] = it[f]; });
+      if (it.notes && !String(p.notes).includes(it.notes)) p.notes = p.notes ? p.notes + '; ' + it.notes : it.notes;
+      p.rows++;
+    });
+    items = out;
+  }
+  items.forEach(it => {
+    const prev = S.items.find(x => x.i === it.i && x.rows === it.rows);
+    if (prev && prev.touched) { it.athlete = prev.athlete; it.type = prev.type; it.phase = prev.phase; it.on = prev.on; it.touched = true; }
+    csvCheck(it);
+    if (!(prev && prev.touched)) it.on = !it.problem && !it.dup;
+  });
+  S.items = items;
+  csvRender();
+}
+function csvCheck(it) {
+  it.problem = !it.athlete ? 'Pick athlete' : !it.date ? 'Bad date' : !it.yards ? 'No yards' : '';
+  it.dup = !it.problem && sessions.some(s => s.athlete === it.athlete && s.date === it.date && Math.abs((s.yards || 0) - it.yards) <= Math.max(5, it.yards * 0.02));
+}
+function csvRowSet(idx, k, v) {
+  const it = csvState.items[idx]; it[k] = k === 'on' ? v : v; it.touched = true;
+  if (k !== 'on') { csvCheck(it); if (it.problem) it.on = false; }
+  csvRender();
+}
+function csvAll(on) { csvState.items.forEach(it => { if (!it.problem) { it.on = on; it.touched = true; } }); csvRender(); }
+function csvClear() { csvState = null; csvRender(); }
+function csvRender() {
+  const el = $('csvBody'); if (!el) return;
+  const S = csvState;
+  if (!S) { el.innerHTML = ''; return; }
+  const opt = (v, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(v)}</option>`;
+  const types = sessionTypeOptions();
+  const phases = [...$('i-phase').options].map(o => o.value);
+  const athOpts = cur => `<option value="">— pick —</option>` + athletes.map(a => `<option value="${a.id}" ${a.id === cur ? 'selected' : ''}>${esc(a.first + (a.last ? ' ' + a.last : ''))}</option>`).join('');
+  const needAth = S.map.athlete == null && S.map.firstName == null;
+  const dType = $('csv-type') ? $('csv-type').value : types[0];
+  const dPhase = $('csv-phase') ? $('csv-phase').value : (curSessions().slice(-1)[0] || {}).phase || 'GPP';
+  const dAth = $('csv-ath') ? $('csv-ath').value : currentAthlete;
+  const n0 = v => v == null ? '—' : Math.round(v).toLocaleString();
+  const sel = S.items.filter(x => x.on).length;
+  const fieldsShown = CSV_FIELDS.filter(f => !(f[0] === 'firstName' || f[0] === 'lastName') || S.map[f[0]] != null || S.map.athlete == null);
+
+  let h = `<div class="csv-file"><b>${esc(S.name)}</b> · ${S.rows.length} rows · ${S.headers.length} columns <button class="btn-s csv-x" onclick="csvClear()">Remove</button></div>
+  <details class="csv-map" ${['yards', 'date'].some(k => S.map[k] == null) ? 'open' : ''}><summary>Column matching <span>${Object.keys(S.map).length} of ${S.headers.length} columns used — check these once for your GPS export</span></summary>
+    <div class="csv-map-grid">${fieldsShown.map(([k, l]) => `<label><span>${l}</span><select class="fs" onchange="csvSetMap('${k}',this.value)"><option value="">— not in file —</option>${S.headers.map((hh, i) => `<option value="${i}" ${S.map[k] === i ? 'selected' : ''}>${esc(hh)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="csv-map-grid csv-units">
+      <label><span>Distance in file</span><select class="fs" onchange="csvSetUnit('dist',this.value)">${[['yd', 'Yards'], ['m', 'Meters'], ['km', 'Kilometers']].map(([v, t]) => `<option value="${v}" ${S.units.dist === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label><span>Speed in file</span><select class="fs" onchange="csvSetUnit('speed',this.value)">${[['mph', 'mph'], ['kmh', 'km/h'], ['mps', 'm/s']].map(([v, t]) => `<option value="${v}" ${S.units.speed === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label><span>Duration in file</span><select class="fs" onchange="csvSetUnit('time',this.value)">${[['min', 'Minutes (or h:mm:ss)'], ['s', 'Seconds']].map(([v, t]) => `<option value="${v}" ${S.units.time === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label><span>Dates are</span><select class="fs" onchange="csvSetUnit('dates',this.value)">${[['mdy', 'Month/Day/Year'], ['dmy', 'Day/Month/Year']].map(([v, t]) => `<option value="${v}" ${S.units.dates === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="csv-chk"><input type="checkbox" ${S.combine ? 'checked' : ''} onchange="csvSetCombine(this.checked)"> Combine drill rows (same athlete, date &amp; type) into one session</label>
+    </div>
+  </details>
+  <div class="csv-defaults">
+    ${needAth ? `<label><span>Athlete (no name column)</span><select class="fs" id="csv-ath" onchange="csvBuild()">${athOpts(dAth)}</select></label>` : ''}
+    <label><span>Session type ${S.map.type != null ? '(when not in file)' : ''}</span><select class="fs" id="csv-type" onchange="csvState.items.forEach(x=>x.touched=false);csvBuild()">${types.map(t => opt(t, dType)).join('')}</select></label>
+    <label><span>Phase</span><select class="fs" id="csv-phase" onchange="csvState.items.forEach(x=>x.touched=false);csvBuild()">${phases.map(p => opt(p, dPhase)).join('')}</select></label>
+  </div>
+  <div class="tbl-wrap csv-tbl"><table><thead><tr>
+    <th><input type="checkbox" ${sel && sel === S.items.filter(x => !x.problem).length ? 'checked' : ''} onchange="csvAll(this.checked)"></th>
+    <th>Athlete</th><th>Date</th><th>Type</th><th>Yards</th><th>HSR</th><th>Sprint</th><th>HSY</th><th>Max mph</th><th>Acc</th><th>Dec</th><th>Min</th><th>RPE</th><th></th>
+  </tr></thead><tbody>${S.items.map((it, ix) => `<tr class="${it.on ? '' : 'off'}">
+    <td><input type="checkbox" ${it.on ? 'checked' : ''} ${it.problem ? 'disabled' : ''} onchange="csvRowSet(${ix},'on',this.checked)"></td>
+    <td>${S.map.athlete != null || S.map.firstName != null ? `<div class="csv-nm">${esc(it.name || '—')}</div>` : ''}<select class="fs csv-sm" onchange="csvRowSet(${ix},'athlete',this.value)">${athOpts(it.athlete)}</select></td>
+    <td>${it.date ? it.date : `<span class="csv-bad">${esc(it.rawDate || '—')}</span>`}</td>
+    <td><select class="fs csv-sm" onchange="csvRowSet(${ix},'type',this.value)">${types.map(t => opt(t, it.type)).join('')}</select></td>
+    <td><b>${n0(it.yards)}</b></td><td>${n0(it.hsr)}</td><td>${n0(it.sprint)}</td><td>${n0(it.hsy)}</td><td>${it.vel != null ? it.vel.toFixed(1) : '—'}</td>
+    <td>${n0(it.accels)}</td><td>${n0(it.decels)}</td><td>${n0(it.tof)}</td><td>${it.rpe ?? '—'}</td>
+    <td>${it.problem ? `<span class="tm-st tm-over">${it.problem}</span>` : it.dup ? `<span class="tm-st tm-under">Already logged</span>` : it.rows > 1 ? `<span class="tm-st tm-ok">New · ${it.rows} rows</span>` : `<span class="tm-st tm-ok">New</span>`}</td>
+  </tr>`).join('')}</tbody></table></div>
+  <div class="form-actions"><button class="btn-p" id="csvGo" onclick="csvImport()" ${sel ? '' : 'disabled'}>Import ${sel} session${sel === 1 ? '' : 's'}</button>
+  <span class="csv-hint">Rows already in the log are unticked so nothing is added twice. Every imported session can be edited or deleted from the Session Log.</span></div>`;
+  el.innerHTML = h;
+}
+async function csvImport() {
+  const S = csvState; if (!S) return;
+  const todo = S.items.filter(x => x.on && !x.problem);
+  if (!todo.length || !dbWritable()) return;
+  const btn = $('csvGo'); btn.disabled = true;
+  let ok = 0, fail = 0, lastErr = '';
+  for (const it of todo) {
+    btn.textContent = `Importing ${ok + fail + 1} of ${todo.length}…`;
+    const s = {
+      id: 'tmp' + Date.now() + Math.random().toString(36).slice(2, 6), athlete: it.athlete, date: it.date,
+      week: weekFor(it.athlete, it.date), day: new Date(it.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long' }),
+      type: it.type, phase: it.phase, surface: 'Turf', tof: it.tof || null,
+      yards: it.yards || 0, hsr: it.hsr || 0, hid: it.hid || 0, hsy: it.hsy, sprint: it.sprint || 0, tempo: 0,
+      vel: it.vel || 0, sprints: it.sprints || 0, accels: it.accels || 0, decels: it.decels || 0,
+      rpe: it.rpe || null, workRate: it.workRate || null, notes: it.notes || 'CSV import'
+    };
+    s.hi = calcHI(s); s.velFlag = calcVelFlag(s.vel); s.volFlag = calcVolFlag(s);
+    const res = await writeSessionRow('sessions', 'POST', sessionRow(s));
+    if (res && res[0] && res[0].id != null) { s.id = res[0].id; sessions.push(s); ok++; it.on = false; it.dup = true; }
+    else { fail++; lastErr = supaFetch.lastError || ''; }
+  }
+  sessions.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id > b.id ? 1 : -1));
+  const latest = curSessions().slice(-1)[0]; if (latest) $('phaseChip').textContent = latest.phase;
+  showToast(fail ? `Imported ${ok}, ${fail} failed — ${lastErr.slice(0, 60)}` : `Imported ${ok} session${ok === 1 ? '' : 's'} ✓`, fail ? 'err' : 'ok');
+  csvRender();
 }
 
 // ═══════════════════════════════════════════════
