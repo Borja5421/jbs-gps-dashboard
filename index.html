@@ -384,6 +384,9 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 .tg-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 14px; }
 .tg-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; margin-bottom: 6px; }
 .tg-sel { width: 120px; }
+.tg-hsy { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border2); font-size: 12px; color: #E5E5E5; line-height: 1.6; }
+.tg-hsy b { color: var(--speed); }
+.tg-warn { display: block; margin-top: 6px; color: var(--intensity); font-size: 11px; }
 .tg-sql { margin: 10px 0 20px; font-size: 12px; color: var(--muted); }
 .tg-sql pre { background: #0d0d0d; border: 1px solid var(--border2); border-radius: 8px; padding: 12px; color: var(--accent); white-space: pre-wrap; margin-top: 8px; }
 .old-plan { margin-top: 26px; border-top: 1px solid var(--border2); padding-top: 14px; }
@@ -869,6 +872,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
     <div class="fg"><label class="fl">Total Yards</label><input type="number" class="fi" id="i-yards"></div>
     <div class="fg"><label class="fl">HSR Yards (StatSports)</label><input type="number" class="fi" id="i-hsr" placeholder="high speed running"></div>
     <div class="fg"><label class="fl">HI Distance (StatSports)</label><input type="number" class="fi" id="i-hid" placeholder="high intensity dist."></div>
+    <div class="fg"><label class="fl">HSY — 88–94% max speed (yds)</label><input type="number" class="fi" id="i-hsy" placeholder="team high-speed yds"></div>
     <div class="fg"><label class="fl">Sprint Yards</label><input type="number" class="fi" id="i-sprint"></div>
     <div class="fg"><label class="fl">Max Velocity (mph)</label><input type="number" class="fi" id="i-vel" step="0.01"></div>
     <div class="fg"><label class="fl"># Sprints</label><input type="number" class="fi" id="i-sprints"></div>
@@ -948,6 +952,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
       <div class="fg"><label class="fl">Total Yards</label><input type="number" class="fi" id="es-yards"></div>
       <div class="fg"><label class="fl">HSR Yards</label><input type="number" class="fi" id="es-hsr"></div>
         <div class="fg"><label class="fl">HI Distance</label><input type="number" class="fi" id="es-hid"></div>
+        <div class="fg"><label class="fl">HSY (88–94%)</label><input type="number" class="fi" id="es-hsy"></div>
       <div class="fg"><label class="fl">Sprint Yards</label><input type="number" class="fi" id="es-sprint"></div>
       <div class="fg"><label class="fl">Accels</label><input type="number" class="fi" id="es-accels"></div>
       <div class="fg"><label class="fl">Decels</label><input type="number" class="fi" id="es-decels"></div>
@@ -1003,6 +1008,7 @@ async function supaFetch(path, method='GET', body=null) {
 // ── DATA HELPERS ─────────────────────────────────────────────────────────────
 let DB_OK = false;          // true only after a successful load from Supabase
 let HAS_HID_COL = null;     // does the sessions table have a 'hid' column? (null = unknown)
+let HAS_HSY_COL = null;     // does the sessions table have an 'hsy' column? (null = unknown)
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isTmpId = id => typeof id === 'string' && id.startsWith('tmp');
 const findSession = id => sessions.find(x => String(x.id) === String(id));
@@ -1051,14 +1057,17 @@ function sessionRow(s) {
     rpe: s.rpe||null, work_rate: s.workRate||null, notes: s.notes||''
   };
   if (HAS_HID_COL !== false) row.hid = s.hid || 0;
+  if (HAS_HSY_COL !== false) row.hsy = (s.hsy == null || s.hsy === '') ? null : s.hsy;
   return row;
 }
-// If the DB has no 'hid' column, retry once without it (and remember).
+// If the DB is missing the optional 'hid' / 'hsy' columns, retry without them (and remember).
 async function writeSessionRow(path, method, row) {
   let res = await supaFetch(path, method, method === 'POST' ? [row] : row);
-  if (!res && 'hid' in row && /hid/i.test(supaFetch.lastError || '')) {
-    HAS_HID_COL = false;
-    delete row.hid;
+  for (let i = 0; i < 2 && !res; i++) {
+    const err = supaFetch.lastError || '';
+    if ('hsy' in row && /'hsy'|"hsy"|\bhsy\b/i.test(err)) { HAS_HSY_COL = false; delete row.hsy; }
+    else if ('hid' in row && /'hid'|"hid"|\bhid\b/i.test(err)) { HAS_HID_COL = false; delete row.hid; }
+    else break;
     res = await supaFetch(path, method, method === 'POST' ? [row] : row);
   }
   return res;
@@ -1102,12 +1111,15 @@ async function loadFromDB() {
     if (!athletes.find(a => a.id === currentAthlete)) currentAthlete = athletes[0].id;
   }
 
-  if (sessRows.length > 0) HAS_HID_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hid');
+  if (sessRows.length > 0) {
+    HAS_HID_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hid');
+    HAS_HSY_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hsy');
+  }
   sessions = sessRows.map(s => ({
     id: s.id, athlete: s.athlete,
     date: s.date, week: s.week, day: s.day||'',
     type: s.type, phase: s.phase, surface: s.surface||'Turf',
-    tof: s.tof, yards: s.yards||0, hsr: s.hsr||0, hid: s.hid||0,
+    tof: s.tof, yards: s.yards||0, hsr: s.hsr||0, hid: s.hid||0, hsy: s.hsy ?? null,
     sprint: s.sprint||0, tempo: s.tempo||0,
     hi: s.hi||0, vel: s.vel||0, sprints: s.sprints||0,
     accels: s.accels||0, decels: s.decels||0,
@@ -1217,11 +1229,11 @@ async function seedIfEmpty() {
   if (lakeAth) await saveAthleteToDB(lakeAth);
 
   // Save all sessions
-  HAS_HID_COL = false; // seed rows have no hid values
+  HAS_HID_COL = false; HAS_HSY_COL = false; // seed rows have no hid/hsy values
   const rows = sessions.map(sessionRow);
 
   await supaFetch('sessions', 'POST', rows);
-  HAS_HID_COL = null;
+  HAS_HID_COL = null; HAS_HSY_COL = null;
   showToast('Data seeded ✓', 'ok');
 }
 
@@ -2186,7 +2198,7 @@ function renderLog() {
   const ss = [...curSessions()].reverse();
   $('sessionTable').innerHTML = `<thead><tr>
     <th>Date</th><th>Wk</th><th>Type</th><th>Phase</th><th>Surface</th>
-    <th>Yards</th><th>HSR</th><th>HID</th><th>Sprint</th><th>Accels</th><th>Decels</th>
+    <th>Yards</th><th>HSR</th><th>HID</th><th>HSY</th><th>Sprint</th><th>Accels</th><th>Decels</th>
     <th>Max Vel</th><th>Sprints</th><th>HI%</th><th>TOF</th><th>Work Rate</th><th>RPE</th><th>Vel</th><th>Vol</th><th>Notes</th>
     ${APP_CAN_EDIT ? '<th>Actions</th>' : ''}
   </tr></thead><tbody>${ss.map(s=>{
@@ -2202,6 +2214,7 @@ function renderLog() {
       <td style="color:var(--volume);font-weight:600">${s.yards.toLocaleString()}</td>
       <td style="color:var(--intensity)">${s.hsr||'—'}</td>
       <td style="color:var(--intensity);opacity:0.7">${s.hid||'—'}</td>
+      <td style="color:var(--speed)">${s.hsy ?? '—'}</td>
       <td style="color:var(--speed)">${s.sprint}</td>
       <td style="color:var(--power)">${s.accels}</td>
       <td style="color:var(--risk)">${s.decels}</td>
@@ -2244,7 +2257,7 @@ function openEditSession(id) {
   if (!m) return;
   [['es-id',s.id],['es-date',s.date],['es-week',s.week],['es-type',s.type],
    ['es-phase',s.phase],['es-surface',s.surface||''],['es-yards',s.yards],
-   ['es-hsr',s.hsr],['es-hid',s.hid||0],['es-sprint',s.sprint],['es-accels',s.accels],
+   ['es-hsr',s.hsr],['es-hid',s.hid||0],['es-hsy',s.hsy ?? ''],['es-sprint',s.sprint],['es-accels',s.accels],
    ['es-decels',s.decels],['es-vel',s.vel],['es-sprints',s.sprints],
    ['es-tof',s.tof||''],['es-rpe',s.rpe||''],['es-wr',s.workRate||''],
    ['es-notes',s.notes||'']
@@ -2268,6 +2281,7 @@ function saveEditSession() {
   s.yards   = parseInt($('es-yards').value)||0;
   s.hsr     = parseInt($('es-hsr').value)||0;
   s.hid     = parseInt($('es-hid').value)||0;
+  s.hsy     = $('es-hsy').value === '' ? null : (parseInt($('es-hsy').value)||0);
   s.sprint  = parseInt($('es-sprint').value)||0;
   s.accels  = parseInt($('es-accels').value)||0;
   s.decels  = parseInt($('es-decels').value)||0;
@@ -2300,6 +2314,7 @@ function addSession() {
   const yards = parseInt($('i-yards').value)||0;
   const hsr = parseInt($('i-hsr').value)||0;
   const hid = parseInt($('i-hid').value)||0;
+  const hsy = $('i-hsy').value === '' ? null : (parseInt($('i-hsy').value)||0);
   const sprint = parseInt($('i-sprint').value)||0;
   const vel = parseFloat($('i-vel').value)||0;
   if (!$('i-date').value) { showToast('Pick a session date first', 'err'); return; }
@@ -2318,7 +2333,7 @@ function addSession() {
     type, phase,
     surface: $('i-surface').value,
     tof: parseFloat($('i-tof').value)||null,
-    yards, hsr, hid, sprint, tempo:0, football:0,
+    yards, hsr, hid, hsy, sprint, tempo:0, football:0,
     hi: yards>0?(hsr+sprint)/yards:0,
     vel,
     sprints: parseInt($('i-sprints').value)||0,
@@ -2338,7 +2353,7 @@ function addSession() {
 }
 
 function clearForm() {
-  ['i-date','i-week','i-yards','i-hsr','i-sprint','i-vel','i-sprints','i-accels','i-decels','i-rpe','i-workrate','i-tof','i-notes'].forEach(id=>{
+  ['i-date','i-week','i-yards','i-hsr','i-hid','i-hsy','i-sprint','i-vel','i-sprints','i-accels','i-decels','i-rpe','i-workrate','i-tof','i-notes'].forEach(id=>{
     const el=$(id); if(el) el.value='';
   });
 }
@@ -2445,7 +2460,7 @@ const TARGET_TYPES = ['Top Speed','COD','Skill','ESD Script','Acceleration','Tem
 const RAMS_2024 = {
   id: 'rams-2024', name: 'LA Rams — 2024 OTA', builtIn: true,
   source: '2024 OTA Calendar & Periodization (Field Builders + Zebra targets)',
-  hsyMetric: 'sprint',
+  hsyBand: [0.88, 0.94],  // Rams "High Speed Yards" = distance at 88–94% of the athlete's max speed
   band: [0.70, 1.10],     // in range = 70%–110% of the day target (covers Low→High weeks)
   high: {                // targets for a HIGH day
     skill: { yards:3500, hsy:115, accels:25, decels:10 },
@@ -2526,7 +2541,15 @@ function weeklyTarget(id) {
   const k = 1 / (profile.weekShare || 0.42);
   return { yards: Math.round(hi.yards * k), hsy: Math.round(hi.hsy * k), accels: Math.round(hi.accels * k), decels: Math.round(hi.decels * k) };
 }
-const hsyOf = s => s.sprint || 0;    // Rams "High Speed Yards" ↔ dashboard sprint yards
+// Rams "High Speed Yards" = yards at 88–94% of max speed. Use the measured HSY
+// field when it was entered; otherwise sprint yards (85%+) stand in, marked ≈.
+const hsyMeasured = s => s.hsy != null && s.hsy !== '';
+const hsyOf = s => hsyMeasured(s) ? +s.hsy : (s.sprint || 0);
+function hsyBandMph(id) {
+  const { profile } = athTargetCfg(id);
+  const b = profile.hsyBand || [0.88, 0.94], mv = athSettings(id).maxVel || 21;
+  return { lo: b[0], hi: b[1], loMph: mv * b[0], hiMph: mv * b[1], mv };
+}
 
 // ── Targets view ───────────────────────────────
 function renderTargets() {
@@ -2546,22 +2569,27 @@ function renderTargets() {
       <select class="fs" id="tg-group" ${can ? '' : 'disabled'} onchange="setAthleteTargets()">
         <option value="">Auto from position (${esc(a.pos || '—')} → ${esc((TARGET_GROUPS.find(g => g.key === defaultGroupFor(a.pos)) || {}).label)})</option>
         ${TARGET_GROUPS.map(g => `<option value="${g.key}" ${!cfg.auto && g.key === cfg.group ? 'selected' : ''}>${g.label}</option>`).join('')}</select></div>
-    <div class="tg-src">${esc(p.source || 'Custom team profile')}<br><span>"High Speed Yards" are compared with <b>Sprint yards</b>. A session is in range at ${Math.round(p.band[0] * 100)}–${Math.round(p.band[1] * 100)}% of its day target.</span></div>
-  </div></div>`;
+    <div class="tg-src">${esc(p.source || 'Custom team profile')}<br><span>A session is in range at ${Math.round(p.band[0] * 100)}–${Math.round(p.band[1] * 100)}% of its day target.</span></div>
+  </div>
+  ${(() => { const hb = hsyBandMph(a.id), L = ss.slice(-10), m = L.filter(hsyMeasured).length;
+    return `<div class="tg-hsy"><b>HSY speed band: ${Math.round(hb.lo * 100)}–${Math.round(hb.hi * 100)}% of max speed</b> — for ${esc(a.first)} (max ${hb.mv.toFixed(1)} mph) that is <b>${hb.loMph.toFixed(1)}–${hb.hiMph.toFixed(1)} mph</b>.
+      Set this as a speed zone in your GPS software and enter the yards in the <b>HSY</b> field when you log a session.
+      ${m < L.length ? `<span class="tg-warn">${L.length - m} of the last ${L.length} sessions have no HSY entered — sprint yards (85%+ of max) are used instead and marked ≈. Sprint yards include everything above 94% too, so they read higher than true HSY.</span>` : ''}</div>`; })()}
+  </div>`;
 
   // per-type day targets with last-5 average actuals
   const hi = p.high[cfg.group];
   const typesUsed = [...new Set([...Object.keys(p.types).filter(t => p.types[t] !== 'NONE'), ...ss.map(s => s.type)])].filter(t => sessionTarget({ athlete: a.id, type: t }));
   html += `<div class="section-hd">Session targets — ${esc(cfg.groupLabel)}</div>
   <div class="tg-help">Target for each session type (${esc(p.name)}), next to ${esc(a.first)}'s average of the last 5 sessions of that type.</div>
-  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Session type</th><th>Day level</th><th>Total yards</th><th>HSY (sprint yds)</th><th>Accels</th><th>Decels</th><th>Last 5 in range</th></tr></thead><tbody>`;
+  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Session type</th><th>Day level</th><th>Total yards</th><th>HSY</th><th>Accels</th><th>Decels</th><th>Last 5 in range</th></tr></thead><tbody>`;
   typesUsed.forEach(t => {
     const tg = sessionTarget({ athlete: a.id, type: t });
     const last = ss.filter(s => s.type === t).slice(-5);
     const av = k => last.length ? avg(last.map(k)) : null;
-    const cell = (v, tv) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}">${n0(v)}</span>` : ''}</td>`;
+    const cell = (v, tv, est) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}" ${est ? 'title="Stand-in: sprint yards (no HSY entered)"' : ''}>${est ? '≈' : ''}${n0(v)}</span>` : ''}</td>`;
     const inR = last.filter(s => s.yards >= tg.yards * p.band[0] && s.yards <= tg.yards * p.band[1]).length;
-    html += `<tr><td>${esc(t)}</td><td><span class="tg-lvl lvl-${tg.level}">${tg.level}</span></td>${cell(av(s => s.yards), tg.yards)}${cell(av(hsyOf), tg.hsy)}${cell(av(s => s.accels), tg.accels)}${cell(av(s => s.decels), tg.decels)}<td>${last.length ? `${inR} of ${last.length}` : '—'}</td></tr>`;
+    html += `<tr><td>${esc(t)}</td><td><span class="tg-lvl lvl-${tg.level}">${tg.level}</span></td>${cell(av(s => s.yards), tg.yards)}${cell(av(hsyOf), tg.hsy, last.some(x => !hsyMeasured(x)))}${cell(av(s => s.accels), tg.accels)}${cell(av(s => s.decels), tg.decels)}<td>${last.length ? `${inR} of ${last.length}` : '—'}</td></tr>`;
   });
   html += `</tbody></table></div><div class="tg-legend"><span><b>Bold</b> = target</span><span class="tg-act ok">in range</span><span class="tg-act lo">under</span><span class="tg-act hi">over</span></div>`;
 
@@ -2572,20 +2600,20 @@ function renderTargets() {
   const wk = Object.keys(weeks).sort().slice(-6).reverse();
   html += `<div class="section-hd">Weekly volume vs a High week (${n0(wt.yards)} yds · ${n0(wt.hsy)} HSY)</div>
   <div class="tg-help">A full (High) week is 3 field days: Low + Medium + High. Medium weeks are ~90% and Low weeks ~70% of this.</div>
-  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Week of</th><th>Sessions</th><th>Total yards</th><th>% of High week</th><th>HSY (sprint)</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
+  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Week of</th><th>Sessions</th><th>Total yards</th><th>% of High week</th><th>HSY</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
   ${wk.length ? wk.map(k => { const L = weeks[k], y = L.reduce((t, s) => t + s.yards, 0), h = L.reduce((t, s) => t + hsyOf(s), 0); const r = y / wt.yards;
-    return `<tr><td>${fmtD(k)}</td><td>${L.length}</td><td>${n0(y)}</td><td><span class="tg-act ${r > 1.1 ? 'hi' : r < 0.6 ? 'lo' : 'ok'}">${Math.round(r * 100)}%</span></td><td>${n0(h)} <span class="muted">/ ${n0(wt.hsy)}</span></td><td>${n0(L.reduce((t, s) => t + s.accels, 0))} <span class="muted">/ ${n0(wt.accels)}</span></td><td>${n0(L.reduce((t, s) => t + s.decels, 0))} <span class="muted">/ ${n0(wt.decels)}</span></td></tr>`; }).join('') : '<tr><td colspan="7" class="muted">No sessions yet.</td></tr>'}
+    return `<tr><td>${fmtD(k)}</td><td>${L.length}</td><td>${n0(y)}</td><td><span class="tg-act ${r > 1.1 ? 'hi' : r < 0.6 ? 'lo' : 'ok'}">${Math.round(r * 100)}%</span></td><td>${L.some(x => !hsyMeasured(x)) ? '≈' : ''}${n0(h)} <span class="muted">/ ${n0(wt.hsy)}</span></td><td>${n0(L.reduce((t, s) => t + s.accels, 0))} <span class="muted">/ ${n0(wt.accels)}</span></td><td>${n0(L.reduce((t, s) => t + s.decels, 0))} <span class="muted">/ ${n0(wt.decels)}</span></td></tr>`; }).join('') : '<tr><td colspan="7" class="muted">No sessions yet.</td></tr>'}
   </tbody></table></div>`;
 
   // OTA ramp (program week = session "Wk")
   if (p.ota && p.ota.length) {
     const rng = r => !r ? '—' : r[0] === r[1] ? n0(r[0]) : `${n0(r[0])}–${n0(r[1])}`;
     html += `<div class="section-hd">OTA ramp by program week — ${esc(cfg.groupLabel)}</div>
-    <div class="tg-help">Uses each session's program week (the "Wk" number on the session). Weekly HSY = total sprint yards that week; yards = average per session.</div>
+    <div class="tg-help">Uses each session's program week (the "Wk" number on the session). Weekly HSY = total HSY that week (≈ = sprint yards standing in); yards = average per session.</div>
     <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Wk</th><th>Phase</th><th>Weekly HSY target</th><th>Actual</th><th>Avg yards / session target</th><th>Actual</th></tr></thead><tbody>
     ${p.ota.map(w => { const g = w[cfg.group] || {}; const L = ss.filter(s => +s.week === w.week); const h = L.reduce((t, s) => t + hsyOf(s), 0), y = L.length ? avg(L.map(s => s.yards)) : null;
       const cls = (v, r) => !r || v == null ? '' : v < r[0] * 0.9 ? 'lo' : v > r[1] * 1.1 ? 'hi' : 'ok';
-      return `<tr><td>${w.week}</td><td>${esc(w.phase)}</td><td>${rng(g.hsy)}</td><td>${L.length ? `<span class="tg-act ${cls(h, g.hsy)}">${n0(h)}</span>` : '—'}</td><td>${rng(g.yds)}</td><td>${y != null ? `<span class="tg-act ${cls(y, g.yds)}">${n0(y)}</span>` : '—'}</td></tr>`; }).join('')}
+      return `<tr><td>${w.week}</td><td>${esc(w.phase)}</td><td>${rng(g.hsy)}</td><td>${L.length ? `<span class="tg-act ${cls(h, g.hsy)}">${L.some(x => !hsyMeasured(x)) ? '≈' : ''}${n0(h)}</span>` : '—'}</td><td>${rng(g.yds)}</td><td>${y != null ? `<span class="tg-act ${cls(y, g.yds)}">${n0(y)}</span>` : '—'}</td></tr>`; }).join('')}
     </tbody></table></div>`;
   }
 
@@ -2597,13 +2625,14 @@ function renderTargets() {
     <div class="tg-plist">${targetProfiles.map(x => `<div class="tg-pi"><div><b>${esc(x.name)}</b>${x.builtIn ? ' <span class="tg-badge">built-in</span>' : ''}<div class="muted">${athletes.filter(at => athTargetCfg(at.id).profile.id === x.id).length} athlete(s)</div></div>
       <div><button class="btn-s" onclick="copyProfile('${esc(x.id)}')">Copy</button>${x.builtIn ? '' : ` <button class="btn-s" onclick="editProfile('${esc(x.id)}')">Edit</button> <button class="btn-s" onclick="deleteProfile('${esc(x.id)}')">Delete</button>`}</div></div>`).join('')}</div>
     <div id="tgEditor"></div>`;
-    if (HAS_SETTINGS_COL === false || PROFILE_STORE === 'local') html += `<details class="tg-sql"><summary>Database setup (run once in Supabase → SQL Editor)</summary><pre>${esc(TARGETS_SQL)}</pre></details>`;
+    if (HAS_SETTINGS_COL === false || PROFILE_STORE === 'local' || HAS_HSY_COL === false) html += `<details class="tg-sql"><summary>Database setup (run once in Supabase → SQL Editor)</summary><pre>${esc(TARGETS_SQL)}</pre></details>`;
   }
   el.innerHTML = html;
 }
 
 const TARGETS_SQL = `ALTER TABLE athletes ADD COLUMN IF NOT EXISTS settings text;
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS hid integer;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS hsy integer;
 CREATE TABLE IF NOT EXISTS target_profiles (
   id text PRIMARY KEY,
   data jsonb NOT NULL,
@@ -2646,13 +2675,15 @@ function editProfile(id) {
   $('tgEditor').innerHTML = `<div class="tg-card tg-edit">
     <div class="tg-row"><div style="flex:1"><div class="tg-l">Profile name</div><input class="fi" id="tpe-name" value="${esc(p.name)}"></div></div>
     <div class="tg-l" style="margin-top:12px">High-day targets per position group</div>
-    <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Group</th><th>Total yards</th><th>HSY (sprint yds)</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
+    <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Group</th><th>Total yards</th><th>HSY</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
       ${TARGET_GROUPS.map(g => `<tr><td>${g.label}</td>${['yards', 'hsy', 'accels', 'decels'].map(m => `<td>${num('high.' + g.key + '.' + m, (p.high[g.key] || {})[m])}</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>
     <div class="tg-cols">
       <div><div class="tg-l">Day levels (share of a High day)</div>
         ${['HIGH', 'MEDIUM', 'LEAD', 'LOW'].map(l => `<div class="tg-kv"><span>${l}</span>${num('levels.' + l, p.levels[l], 0.01)}</div>`).join('')}
         <div class="tg-kv"><span>High day = share of week</span>${num('weekShare', p.weekShare, 0.01)}</div>
+        <div class="tg-kv"><span>HSY band from (× max speed)</span>${num('hsyBand.0', (p.hsyBand || [0.88, 0.94])[0], 0.01)}</div>
+        <div class="tg-kv"><span>HSY band to (× max speed)</span>${num('hsyBand.1', (p.hsyBand || [0.88, 0.94])[1], 0.01)}</div>
         <div class="tg-kv"><span>In range from (×)</span>${num('band.0', p.band[0], 0.05)}</div>
         <div class="tg-kv"><span>In range to (×)</span>${num('band.1', p.band[1], 0.05)}</div></div>
       <div><div class="tg-l">Session type → day level</div>
