@@ -358,6 +358,37 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 .rpt-presets button { background: #1A1A1A; border: 1px solid rgba(255,255,255,0.1); color: #A1A1A1; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
 .rpt-presets button:hover { color: var(--accent); border-color: var(--accent); }
 
+.tg-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+.tg-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.tg-row select { min-width: 220px; }
+.tg-l { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+.tg-src { flex: 1; min-width: 240px; font-size: 12px; color: #E5E5E5; }
+.tg-src span { color: var(--muted); font-size: 11px; }
+.tg-help { color: var(--muted); font-size: 12px; margin: -6px 0 10px; }
+.tg-tbl { width: 100%; font-size: 12px; margin-bottom: 8px; }
+.tg-tbl th, .tg-tbl td { padding: 7px 10px; text-align: left; white-space: nowrap; }
+.tg-tbl td b { font-family: var(--font-mono); }
+.tg-act { font-family: var(--font-mono); font-size: 11px; margin-left: 8px; padding: 1px 6px; border-radius: 4px; }
+.tg-act.ok { background: rgba(52,211,153,.14); color: var(--volume); }
+.tg-act.lo { background: rgba(148,163,184,.16); color: var(--neutral); }
+.tg-act.hi { background: rgba(248,113,113,.15); color: var(--risk); }
+.tg-legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 22px; align-items: center; }
+.tg-legend .tg-act { margin-left: 0; }
+.tg-lvl { font-size: 10px; font-weight: 800; letter-spacing: .6px; padding: 2px 7px; border-radius: 4px; background: var(--surface3); }
+.lvl-HIGH { color: var(--risk); } .lvl-MEDIUM { color: var(--intensity); } .lvl-LEAD { color: var(--speed); } .lvl-LOW { color: var(--volume); }
+.tg-plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tg-pi { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border2); border-radius: 10px; padding: 12px; font-size: 13px; }
+.tg-pi .muted, .tg-tbl .muted { color: var(--muted); font-size: 11px; }
+.tg-badge { font-size: 9px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); border: 1px solid rgba(34,197,94,.4); border-radius: 4px; padding: 1px 5px; }
+.tg-edit .tg-in { width: 100px; padding: 5px 8px; }
+.tg-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 14px; }
+.tg-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; margin-bottom: 6px; }
+.tg-sel { width: 120px; }
+.tg-sql { margin: 10px 0 20px; font-size: 12px; color: var(--muted); }
+.tg-sql pre { background: #0d0d0d; border: 1px solid var(--border2); border-radius: 8px; padding: 12px; color: var(--accent); white-space: pre-wrap; margin-top: 8px; }
+.old-plan { margin-top: 26px; border-top: 1px solid var(--border2); padding-top: 14px; }
+.old-plan > summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .5px; margin-bottom: 14px; }
+
 .db-banner {
   position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9000;
   display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
@@ -478,9 +509,9 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     <span>Weekly</span>
   </div>
-  <div class="nav-item" onclick="switchView('benchmarks',this)" title="Benchmarks">
+  <div class="nav-item" onclick="switchView('benchmarks',this)" title="Targets">
     <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-    <span>Goals</span>
+    <span>Targets</span>
   </div>
   <div class="nav-sep"></div>
   <div class="nav-item" onclick="switchView('log',this)" title="Session Log">
@@ -666,7 +697,11 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 
 <!-- ══ BENCHMARKS ══ -->
 <div id="view-benchmarks" class="view">
-  <div class="section-hd">Fall Camp Benchmarks</div>
+  <div class="section-hd">Team Targets</div>
+  <div id="targetsBody"></div>
+
+  <details class="old-plan">
+  <summary>Previous plan — Phase 2 camp prep &amp; fall camp benchmarks</summary>
 
   <!-- PHASE 2 CAMP PREP TARGETS -->
   <!-- WEEK-BY-WEEK PHASE TARGETS -->
@@ -700,6 +735,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 
   <div class="section-hd">Phase Benchmark Progress</div>
   <div id="benchGrid"></div>
+  </details>
 </div>
 
 
@@ -865,7 +901,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
       <div class="fg"><label class="fl">First Name</label><input class="fi" id="m-first" placeholder="e.g. Marcus"></div>
       <div class="fg"><label class="fl">Last Name</label><input class="fi" id="m-last" placeholder="e.g. Johnson"></div>
       <div class="fg"><label class="fl">Position</label>
-        <select class="fs" id="m-pos"><option>TE</option><option>WR</option><option>RB</option><option>QB</option><option>OL</option><option>DL</option><option>LB</option><option>DB</option></select>
+        <select class="fs" id="m-pos"><option>TE</option><option>WR</option><option>RB</option><option>QB</option><option>FB</option><option>OL</option><option>DL</option><option>EDGE</option><option>LB</option><option>CB</option><option>S</option><option>DB</option></select>
       </div>
       <div class="fg"><label class="fl">School / Team</label><input class="fi" id="m-team" placeholder="e.g. Texas"></div>
       <div class="fg"><label class="fl">Jersey #</label><input class="fi" id="m-num" placeholder="e.g. 84"></div>
@@ -975,6 +1011,8 @@ const findSession = id => sessions.find(x => String(x.id) === String(id));
 function calcHI(s) { return s.yards > 0 ? Math.min(1, ((s.hsr||0) + (s.sprint||0)) / s.yards) : 0; }
 function calcVelFlag(vel) { return vel >= 19.5 ? 'GREEN' : vel >= 17.5 ? 'YELLOW' : 'RED'; }
 function calcVolFlag(s) {
+  const t = (typeof sessionTarget === 'function') ? sessionTarget(s) : null;
+  if (t && t.yards) return s.yards < t.yards * t.band[0] ? 'LOW' : s.yards > t.yards * t.band[1] ? 'HIGH' : 'IN RANGE';
   const b = benchmarks.find(x => x.type === s.type && x.phase === s.phase);
   return b ? (s.yards > b.maxY ? 'HIGH' : s.yards < b.minY ? 'LOW' : 'IN RANGE') : (s.volFlag || 'IN RANGE');
 }
@@ -1046,6 +1084,8 @@ async function loadFromDB() {
   DB_OK = true;
   setDbBanner('');
 
+  if (athRows.length > 0) HAS_SETTINGS_COL = Object.prototype.hasOwnProperty.call(athRows[0], 'settings');
+  await loadTargetProfiles();
   if (athRows.length > 0) {
     athletes = athRows.map(a => {
       let settings = null;
@@ -1111,12 +1151,15 @@ async function saveAthleteToDB(ath) {
 
 // Best-effort persistence of per-athlete settings into a 'settings' text column.
 // Fails silently if the column doesn't exist yet (settings still live in-memory).
-async function saveAthleteSettingsToDB(ath) {
-  if (!ath || !ath.settings) return;
-  try {
-    await supaFetch('athletes?id=eq.' + encodeURIComponent(ath.id), 'PATCH',
-      { settings: JSON.stringify(ath.settings) });
-  } catch (e) { /* column may not exist yet — ignore */ }
+async function saveAthleteSettingsToDB(ath, notify) {
+  if (!ath || !ath.settings || !DB_OK) return;
+  const res = await supaFetch('athletes?id=eq.' + encodeURIComponent(ath.id), 'PATCH',
+    { settings: JSON.stringify(ath.settings) });
+  if (res && res.length) { HAS_SETTINGS_COL = true; if (notify) showToast('Saved ✓', 'ok'); }
+  else if (/settings/i.test(supaFetch.lastError || '')) {
+    HAS_SETTINGS_COL = false;
+    showToast('Athlete settings can\'t be saved yet — run the database setup on the Targets page', 'err');
+  } else if (notify) showToast('Save failed — ' + (supaFetch.lastError || 'check connection').slice(0, 80), 'err');
 }
 
 // ── DB SAVE SESSION ───────────────────────────────────────────────────────────
@@ -1679,6 +1722,7 @@ function saveAthleteSettings() {
   if(!a) return;
   const mv = parseFloat($('set-maxvel').value) || curMaxVel();
   a.settings = {
+    ...(a.settings || {}),
     maxVel: mv,
     fortyTime: parseFloat($('set-forty').value) || curFortyTime(),
     benchmarks: {
@@ -1965,6 +2009,7 @@ function renderWeekly() {
 
 // ── BENCHMARKS ────────────────────────────────────────────────────────────────
 function renderBenchmarks() {
+  renderTargets();
   // Phase target cards with ACTUAL vs TARGET progress bars
   const ptCards = document.getElementById('phaseTargetCards');
   if(ptCards) {
@@ -2378,6 +2423,265 @@ addAthlete = function() {
 }
 
 
+// ═══════════════════════════════════════════════
+// TEAM TARGET PROFILES
+// A profile = one team's GPS targets. Built-in: LA Rams 2024 OTA (from the
+// "2024 OTA Calendar & Periodization" workbook). Coaches can copy it and
+// enter another team's numbers. Each athlete picks a profile + position group.
+//   • High-day targets per position group (Field Builder sheets)
+//   • Day levels: share of a High day (3-day week: Low .24 / Med .34 / High .42 of the week)
+//   • Session type → day level
+//   • Rams "High Speed Yards" are compared with the dashboard's SPRINT yards
+// ═══════════════════════════════════════════════
+const TARGET_GROUPS = [
+  { key:'skill', label:'Skill',        positions:['WR','CB','S','DB','RB','SKILL'] },
+  { key:'omid',  label:'O-Mids / Teams', positions:['TE','FB','QB','H'] },
+  { key:'dmid',  label:'D-Mids',       positions:['LB','ILB','OLB','MLB','EDGE','STAR'] },
+  { key:'bigs',  label:'Bigs (OL/DL)', positions:['OL','OT','OG','G','T','C','DL','DT','DE','NT'] },
+];
+const DAY_LEVELS = ['HIGH','MEDIUM','LEAD','LOW','NONE'];
+const TARGET_TYPES = ['Top Speed','COD','Skill','ESD Script','Acceleration','Tempo','Regen'];
+
+const RAMS_2024 = {
+  id: 'rams-2024', name: 'LA Rams — 2024 OTA', builtIn: true,
+  source: '2024 OTA Calendar & Periodization (Field Builders + Zebra targets)',
+  hsyMetric: 'sprint',
+  band: [0.70, 1.10],     // in range = 70%–110% of the day target (covers Low→High weeks)
+  high: {                // targets for a HIGH day
+    skill: { yards:3500, hsy:115, accels:25, decels:10 },
+    omid:  { yards:2600, hsy:60,  accels:25, decels:10 },
+    dmid:  { yards:2600, hsy:60,  accels:25, decels:10 },
+    bigs:  { yards:2200, hsy:35,  accels:20, decels:10 },
+  },
+  levels: { HIGH:1.00, MEDIUM:0.81, LEAD:0.69, LOW:0.57, NONE:0 },
+  weekShare: 0.42,       // a High day is 42% of a 3-day High week
+  types: { 'Top Speed':'HIGH', 'COD':'MEDIUM', 'Skill':'MEDIUM', 'ESD Script':'MEDIUM', 'Acceleration':'LOW', 'Tempo':'NONE', 'Regen':'NONE' },
+  ota: [ // program week → weekly HSY and average total yards per session, per group  ([min,max])
+    { week:1, phase:'Phase 1 — Acclimation', skill:{hsy:[200,200],yds:[2200,2200]}, omid:{hsy:[200,200],yds:[2200,2200]}, dmid:{hsy:[120,120],yds:[2000,2000]}, bigs:{hsy:[50,50],yds:[1200,1200]} },
+    { week:2, phase:'Phase 1 — Acclimation', skill:{hsy:[250,250],yds:[2600,2600]}, omid:{hsy:[250,250],yds:[2600,2600]}, dmid:{hsy:[150,150],yds:[2000,2000]}, bigs:{hsy:[75,75],yds:[1400,1400]} },
+    { week:3, phase:'Phase 2 — Adaptation',  skill:{hsy:[140,180],yds:[2600,3100]}, omid:{hsy:[140,180],yds:[2300,2900]}, dmid:{hsy:[65,85],yds:[2200,2200]},   bigs:{hsy:null,yds:[1600,1600]} },
+    { week:4, phase:'Phase 2 — Adaptation',  skill:{hsy:[250,300],yds:[2600,3100]}, omid:{hsy:[200,250],yds:[2300,2900]}, dmid:{hsy:[100,120],yds:[2200,2200]}, bigs:{hsy:null,yds:[1600,1600]} },
+    { week:5, phase:'Phase 2 — Adaptation',  skill:{hsy:[140,180],yds:[2600,3100]}, omid:{hsy:[140,180],yds:[2300,2900]}, dmid:{hsy:[65,85],yds:[2200,2200]},   bigs:{hsy:null,yds:[1600,1600]} },
+    { week:6, phase:'Phase 3 — Accumulation', skill:{hsy:[230,260],yds:[3000,3600]}, omid:{hsy:[180,230],yds:[2700,3400]}, dmid:{hsy:[120,150],yds:[2600,2600]}, bigs:{hsy:null,yds:[1800,1800]} },
+    { week:7, phase:'Phase 3 — Accumulation', skill:{hsy:[165,205],yds:[3000,3600]}, omid:{hsy:[115,165],yds:[2700,3400]}, dmid:{hsy:[105,125],yds:[2600,2600]}, bigs:{hsy:null,yds:[1800,1800]} },
+    { week:8, phase:'Phase 3 — Accumulation', skill:{hsy:[240,300],yds:[3000,3600]}, omid:{hsy:[190,250],yds:[2700,3400]}, dmid:{hsy:[160,180],yds:[2600,2600]}, bigs:{hsy:null,yds:[1800,1800]} },
+    { week:9, phase:'Phase 3 — Accumulation', skill:{hsy:[140,170],yds:[3000,3600]}, omid:{hsy:[90,120],yds:[2700,3400]},  dmid:{hsy:[80,100],yds:[2600,2600]},  bigs:{hsy:null,yds:[1800,1800]} },
+  ]
+};
+
+let targetProfiles = [RAMS_2024];     // + custom profiles loaded from the database
+let PROFILE_STORE = 'db';            // 'db' | 'local' (table missing → this browser only)
+let HAS_SETTINGS_COL = null;         // does athletes.settings exist?
+
+async function loadTargetProfiles() {
+  const rows = await supaFetch('target_profiles?select=*');
+  let custom = [];
+  if (Array.isArray(rows)) {
+    PROFILE_STORE = 'db';
+    custom = rows.map(r => { try { return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; } catch (e) { return null; } }).filter(Boolean);
+  } else {
+    PROFILE_STORE = 'local';
+    try { custom = JSON.parse(localStorage.getItem('gps_target_profiles') || '[]'); } catch (e) { custom = []; }
+  }
+  targetProfiles = [RAMS_2024, ...custom.filter(p => p && p.id && p.id !== RAMS_2024.id)];
+}
+async function persistProfile(p) {
+  if (PROFILE_STORE === 'db') {
+    if (!dbWritable()) return false;
+    const res = await supaFetch('target_profiles', 'POST', [{ id: p.id, data: p, updated_at: new Date().toISOString() }]);
+    if (!res) { showToast('Profile NOT saved — ' + (supaFetch.lastError || '').slice(0, 80), 'err'); return false; }
+  } else {
+    localStorage.setItem('gps_target_profiles', JSON.stringify(targetProfiles.filter(x => !x.builtIn)));
+  }
+  showToast('Team targets saved ✓', 'ok');
+  return true;
+}
+
+function defaultGroupFor(pos) {
+  const p = String(pos || '').toUpperCase().trim();
+  const g = TARGET_GROUPS.find(g => g.positions.includes(p));
+  return g ? g.key : 'skill';
+}
+function athTargetCfg(id) {
+  const s = athSettings(id);
+  const a = athletes.find(x => x.id === (id || currentAthlete));
+  const t = s.targets || {};
+  const profile = targetProfiles.find(p => p.id === t.profileId) || RAMS_2024;
+  const group = t.group || defaultGroupFor(a && a.pos);
+  return { profile, group, groupLabel: (TARGET_GROUPS.find(g => g.key === group) || {}).label || group, auto: !t.group };
+}
+// Target for one session (null when the session type has no target, e.g. tempo/indoor)
+function sessionTarget(s) {
+  if (!s) return null;
+  const { profile, group } = athTargetCfg(s.athlete);
+  const lvl = profile.types[s.type] || (String(s.type).startsWith('Tempo') || String(s.type).startsWith('Indoor') ? 'NONE' : null);
+  if (!lvl || lvl === 'NONE') return null;
+  const hi = profile.high[group]; if (!hi) return null;
+  const f = profile.levels[lvl] || 0;
+  return { level: lvl, yards: Math.round(hi.yards * f), hsy: Math.round(hi.hsy * f), accels: Math.round(hi.accels * f), decels: Math.round(hi.decels * f), band: profile.band };
+}
+function weeklyTarget(id) {
+  const { profile, group } = athTargetCfg(id);
+  const hi = profile.high[group]; if (!hi) return null;
+  const k = 1 / (profile.weekShare || 0.42);
+  return { yards: Math.round(hi.yards * k), hsy: Math.round(hi.hsy * k), accels: Math.round(hi.accels * k), decels: Math.round(hi.decels * k) };
+}
+const hsyOf = s => s.sprint || 0;    // Rams "High Speed Yards" ↔ dashboard sprint yards
+
+// ── Targets view ───────────────────────────────
+function renderTargets() {
+  const el = $('targetsBody'); if (!el) return;
+  const a = athletes.find(x => x.id === currentAthlete); if (!a) return;
+  const cfg = athTargetCfg(a.id), p = cfg.profile;
+  const ss = curSessions().filter(s => s.date).sort((x, y) => x.date.localeCompare(y.date));
+  const n0 = v => v == null ? '—' : Math.round(v).toLocaleString();
+  const can = APP_CAN_EDIT;
+  const pctCls = (v, t, band) => !t ? '' : v < t * band[0] ? 'lo' : v > t * band[1] ? 'hi' : 'ok';
+
+  // athlete assignment
+  let html = `<div class="tg-card"><div class="tg-row">
+    <div><div class="tg-l">Team targets</div>
+      <select class="fs" id="tg-profile" ${can ? '' : 'disabled'} onchange="setAthleteTargets()">${targetProfiles.map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+    <div><div class="tg-l">Position group</div>
+      <select class="fs" id="tg-group" ${can ? '' : 'disabled'} onchange="setAthleteTargets()">
+        <option value="">Auto from position (${esc(a.pos || '—')} → ${esc((TARGET_GROUPS.find(g => g.key === defaultGroupFor(a.pos)) || {}).label)})</option>
+        ${TARGET_GROUPS.map(g => `<option value="${g.key}" ${!cfg.auto && g.key === cfg.group ? 'selected' : ''}>${g.label}</option>`).join('')}</select></div>
+    <div class="tg-src">${esc(p.source || 'Custom team profile')}<br><span>"High Speed Yards" are compared with <b>Sprint yards</b>. A session is in range at ${Math.round(p.band[0] * 100)}–${Math.round(p.band[1] * 100)}% of its day target.</span></div>
+  </div></div>`;
+
+  // per-type day targets with last-5 average actuals
+  const hi = p.high[cfg.group];
+  const typesUsed = [...new Set([...Object.keys(p.types).filter(t => p.types[t] !== 'NONE'), ...ss.map(s => s.type)])].filter(t => sessionTarget({ athlete: a.id, type: t }));
+  html += `<div class="section-hd">Session targets — ${esc(cfg.groupLabel)}</div>
+  <div class="tg-help">Target for each session type (${esc(p.name)}), next to ${esc(a.first)}'s average of the last 5 sessions of that type.</div>
+  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Session type</th><th>Day level</th><th>Total yards</th><th>HSY (sprint yds)</th><th>Accels</th><th>Decels</th><th>Last 5 in range</th></tr></thead><tbody>`;
+  typesUsed.forEach(t => {
+    const tg = sessionTarget({ athlete: a.id, type: t });
+    const last = ss.filter(s => s.type === t).slice(-5);
+    const av = k => last.length ? avg(last.map(k)) : null;
+    const cell = (v, tv) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}">${n0(v)}</span>` : ''}</td>`;
+    const inR = last.filter(s => s.yards >= tg.yards * p.band[0] && s.yards <= tg.yards * p.band[1]).length;
+    html += `<tr><td>${esc(t)}</td><td><span class="tg-lvl lvl-${tg.level}">${tg.level}</span></td>${cell(av(s => s.yards), tg.yards)}${cell(av(hsyOf), tg.hsy)}${cell(av(s => s.accels), tg.accels)}${cell(av(s => s.decels), tg.decels)}<td>${last.length ? `${inR} of ${last.length}` : '—'}</td></tr>`;
+  });
+  html += `</tbody></table></div><div class="tg-legend"><span><b>Bold</b> = target</span><span class="tg-act ok">in range</span><span class="tg-act lo">under</span><span class="tg-act hi">over</span></div>`;
+
+  // weekly
+  const wt = weeklyTarget(a.id);
+  const wkStart = d => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.toISOString().slice(0, 10); };
+  const weeks = {}; ss.forEach(s => { const k = wkStart(s.date); (weeks[k] = weeks[k] || []).push(s); });
+  const wk = Object.keys(weeks).sort().slice(-6).reverse();
+  html += `<div class="section-hd">Weekly volume vs a High week (${n0(wt.yards)} yds · ${n0(wt.hsy)} HSY)</div>
+  <div class="tg-help">A full (High) week is 3 field days: Low + Medium + High. Medium weeks are ~90% and Low weeks ~70% of this.</div>
+  <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Week of</th><th>Sessions</th><th>Total yards</th><th>% of High week</th><th>HSY (sprint)</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
+  ${wk.length ? wk.map(k => { const L = weeks[k], y = L.reduce((t, s) => t + s.yards, 0), h = L.reduce((t, s) => t + hsyOf(s), 0); const r = y / wt.yards;
+    return `<tr><td>${fmtD(k)}</td><td>${L.length}</td><td>${n0(y)}</td><td><span class="tg-act ${r > 1.1 ? 'hi' : r < 0.6 ? 'lo' : 'ok'}">${Math.round(r * 100)}%</span></td><td>${n0(h)} <span class="muted">/ ${n0(wt.hsy)}</span></td><td>${n0(L.reduce((t, s) => t + s.accels, 0))} <span class="muted">/ ${n0(wt.accels)}</span></td><td>${n0(L.reduce((t, s) => t + s.decels, 0))} <span class="muted">/ ${n0(wt.decels)}</span></td></tr>`; }).join('') : '<tr><td colspan="7" class="muted">No sessions yet.</td></tr>'}
+  </tbody></table></div>`;
+
+  // OTA ramp (program week = session "Wk")
+  if (p.ota && p.ota.length) {
+    const rng = r => !r ? '—' : r[0] === r[1] ? n0(r[0]) : `${n0(r[0])}–${n0(r[1])}`;
+    html += `<div class="section-hd">OTA ramp by program week — ${esc(cfg.groupLabel)}</div>
+    <div class="tg-help">Uses each session's program week (the "Wk" number on the session). Weekly HSY = total sprint yards that week; yards = average per session.</div>
+    <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Wk</th><th>Phase</th><th>Weekly HSY target</th><th>Actual</th><th>Avg yards / session target</th><th>Actual</th></tr></thead><tbody>
+    ${p.ota.map(w => { const g = w[cfg.group] || {}; const L = ss.filter(s => +s.week === w.week); const h = L.reduce((t, s) => t + hsyOf(s), 0), y = L.length ? avg(L.map(s => s.yards)) : null;
+      const cls = (v, r) => !r || v == null ? '' : v < r[0] * 0.9 ? 'lo' : v > r[1] * 1.1 ? 'hi' : 'ok';
+      return `<tr><td>${w.week}</td><td>${esc(w.phase)}</td><td>${rng(g.hsy)}</td><td>${L.length ? `<span class="tg-act ${cls(h, g.hsy)}">${n0(h)}</span>` : '—'}</td><td>${rng(g.yds)}</td><td>${y != null ? `<span class="tg-act ${cls(y, g.yds)}">${n0(y)}</span>` : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+  }
+
+  // team profile manager (coach only)
+  if (can) {
+    html += `<div class="section-hd">Team target profiles</div>
+    ${PROFILE_STORE === 'local' ? `<div class="bench-note"><strong>Saved in this browser only.</strong> To share custom team profiles across devices, run the setup SQL below once in Supabase.</div>` : ''}
+    <div class="tg-help">Working with another team? Copy a profile and type in their numbers — every target in the app (session flags, this page, the report) follows the athlete's profile.</div>
+    <div class="tg-plist">${targetProfiles.map(x => `<div class="tg-pi"><div><b>${esc(x.name)}</b>${x.builtIn ? ' <span class="tg-badge">built-in</span>' : ''}<div class="muted">${athletes.filter(at => athTargetCfg(at.id).profile.id === x.id).length} athlete(s)</div></div>
+      <div><button class="btn-s" onclick="copyProfile('${esc(x.id)}')">Copy</button>${x.builtIn ? '' : ` <button class="btn-s" onclick="editProfile('${esc(x.id)}')">Edit</button> <button class="btn-s" onclick="deleteProfile('${esc(x.id)}')">Delete</button>`}</div></div>`).join('')}</div>
+    <div id="tgEditor"></div>`;
+    if (HAS_SETTINGS_COL === false || PROFILE_STORE === 'local') html += `<details class="tg-sql"><summary>Database setup (run once in Supabase → SQL Editor)</summary><pre>${esc(TARGETS_SQL)}</pre></details>`;
+  }
+  el.innerHTML = html;
+}
+
+const TARGETS_SQL = `ALTER TABLE athletes ADD COLUMN IF NOT EXISTS settings text;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS hid integer;
+CREATE TABLE IF NOT EXISTS target_profiles (
+  id text PRIMARY KEY,
+  data jsonb NOT NULL,
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE target_profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "public_access" ON target_profiles FOR ALL USING (true) WITH CHECK (true);`;
+
+function setAthleteTargets() {
+  const a = athletes.find(x => x.id === currentAthlete); if (!a) return;
+  const s = athSettings(a.id);
+  s.targets = { profileId: $('tg-profile').value, group: $('tg-group').value || null };
+  saveAthleteSettingsToDB(a, true);
+  renderTargets();
+}
+
+function copyProfile(id) {
+  const src = targetProfiles.find(p => p.id === id); if (!src) return;
+  const name = prompt('Name for the new team profile (e.g. "Chiefs 2025 Camp"):', src.name.replace(/ — .*/, '') + ' (copy)');
+  if (!name) return;
+  const p = JSON.parse(JSON.stringify(src));
+  p.id = 'tp-' + Date.now(); p.name = name.trim(); p.builtIn = false; p.source = 'Custom — based on ' + src.name;
+  targetProfiles.push(p);
+  persistProfile(p).then(() => { renderTargets(); editProfile(p.id); });
+}
+
+async function deleteProfile(id) {
+  const p = targetProfiles.find(x => x.id === id); if (!p || p.builtIn) return;
+  const users = athletes.filter(a => athTargetCfg(a.id).profile.id === id).length;
+  if (!confirm(`Delete "${p.name}"?${users ? ` ${users} athlete(s) using it will go back to the Rams targets.` : ''}`)) return;
+  if (PROFILE_STORE === 'db') { if (!dbWritable()) return; const r = await supaFetch('target_profiles?id=eq.' + encodeURIComponent(id), 'DELETE'); if (!r) { showToast('Delete failed', 'err'); return; } }
+  targetProfiles = targetProfiles.filter(x => x.id !== id);
+  if (PROFILE_STORE === 'local') localStorage.setItem('gps_target_profiles', JSON.stringify(targetProfiles.filter(x => !x.builtIn)));
+  renderTargets();
+}
+
+function editProfile(id) {
+  const p = targetProfiles.find(x => x.id === id); if (!p || p.builtIn) return;
+  const num = (k, v, step) => `<input class="fi tg-in" data-k="${k}" type="number" step="${step || 1}" value="${v == null ? '' : v}">`;
+  $('tgEditor').innerHTML = `<div class="tg-card tg-edit">
+    <div class="tg-row"><div style="flex:1"><div class="tg-l">Profile name</div><input class="fi" id="tpe-name" value="${esc(p.name)}"></div></div>
+    <div class="tg-l" style="margin-top:12px">High-day targets per position group</div>
+    <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Group</th><th>Total yards</th><th>HSY (sprint yds)</th><th>Accels</th><th>Decels</th></tr></thead><tbody>
+      ${TARGET_GROUPS.map(g => `<tr><td>${g.label}</td>${['yards', 'hsy', 'accels', 'decels'].map(m => `<td>${num('high.' + g.key + '.' + m, (p.high[g.key] || {})[m])}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="tg-cols">
+      <div><div class="tg-l">Day levels (share of a High day)</div>
+        ${['HIGH', 'MEDIUM', 'LEAD', 'LOW'].map(l => `<div class="tg-kv"><span>${l}</span>${num('levels.' + l, p.levels[l], 0.01)}</div>`).join('')}
+        <div class="tg-kv"><span>High day = share of week</span>${num('weekShare', p.weekShare, 0.01)}</div>
+        <div class="tg-kv"><span>In range from (×)</span>${num('band.0', p.band[0], 0.05)}</div>
+        <div class="tg-kv"><span>In range to (×)</span>${num('band.1', p.band[1], 0.05)}</div></div>
+      <div><div class="tg-l">Session type → day level</div>
+        ${TARGET_TYPES.map(t => `<div class="tg-kv"><span>${t}</span><select class="fs tg-sel" data-t="${t}">${DAY_LEVELS.map(l => `<option ${((p.types[t] || 'NONE') === l) ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('')}</div>
+    </div>
+    <div class="tg-help">The OTA week-by-week ramp is copied from the original profile; set "Clear OTA ramp" if this team doesn't use one.
+      <label style="margin-left:8px"><input type="checkbox" id="tpe-noota" ${p.ota && p.ota.length ? '' : 'checked'}> Clear OTA ramp</label></div>
+    <div class="form-actions"><button class="btn-p" onclick="saveProfileEdit('${esc(p.id)}')">Save team targets</button> <button class="btn-s" onclick="$('tgEditor').innerHTML=''">Cancel</button></div>
+  </div>`;
+  $('tgEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function saveProfileEdit(id) {
+  const p = targetProfiles.find(x => x.id === id); if (!p) return;
+  const before = JSON.stringify(p);
+  p.name = $('tpe-name').value.trim() || p.name;
+  document.querySelectorAll('#tgEditor .tg-in').forEach(inp => {
+    const v = parseFloat(inp.value); if (isNaN(v)) return;
+    const path = inp.dataset.k.split('.');
+    let o = p; for (let i = 0; i < path.length - 1; i++) { o[path[i]] = o[path[i]] || {}; o = o[path[i]]; }
+    o[path[path.length - 1]] = v;
+  });
+  document.querySelectorAll('#tgEditor .tg-sel').forEach(sel => { p.types[sel.dataset.t] = sel.value; });
+  if ($('tpe-noota').checked) p.ota = [];
+  if (!(await persistProfile(p))) { Object.assign(p, JSON.parse(before)); return; }
+  renderTargets();
+}
+
+
 // ═══════════════════════════════════════
 // DATA CHECK — duplicate review + data health (coach only)
 // ═══════════════════════════════════════
@@ -2436,6 +2740,7 @@ function findDataIssues() {
     if ((s.hsr||0) + (s.sprint||0) > (s.yards||0)) return;   // numbers themselves are wrong — fix those first
     if (s.yards && Math.abs((s.hi||0) - hi) > 0.005) add('low', `Stored HI% (${((s.hi||0)*100).toFixed(1)}%) doesn't match (HSR + sprint) ÷ yards (${(hi*100).toFixed(1)}%).`, 'recalc');
     else if (s.vel && s.velFlag !== calcVelFlag(s.vel)) add('low', `Velocity flag says ${s.velFlag} but ${s.vel} mph should be ${calcVelFlag(s.vel)}.`, 'recalc');
+    else if (sessionTarget(s) && s.volFlag !== calcVolFlag(s)) add('low', `Volume flag says ${s.volFlag} but against the team target (${sessionTarget(s).yards.toLocaleString()} yds) it is ${calcVolFlag(s)}.`, 'recalc');
   });
   return out;
 }
@@ -2479,7 +2784,7 @@ function renderDataCheck() {
   if (!issues.length) html += `<div class="check-empty">✓ Every session's numbers add up.</div>`;
   else {
     const fixable = issues.filter(i => i.fix === 'recalc').length;
-    if (fixable) html += `<p class="check-help">${fixable} session(s) have HI% or velocity flags that were saved with an old formula. <button class="btn-s" onclick="recalcStoredMetrics()">Recalculate &amp; save them</button></p>`;
+    if (fixable) html += `<p class="check-help">${fixable} session(s) have HI% or velocity/volume flags that were saved with an old formula or old targets. <button class="btn-s" onclick="recalcStoredMetrics()">Recalculate &amp; save them</button></p>`;
     html += `<div class="tbl-wrap"><table class="dup-tbl"><tr><th></th><th>Athlete</th><th>Date</th><th>Type</th><th>Issue</th><th></th></tr>${issues.map(i => `<tr>
       <td><span class="lvl lvl-${i.level}">${i.level === 'high' ? 'Fix' : i.level === 'med' ? 'Check' : 'Minor'}</span></td>
       <td>${esc(athName(i.s.athlete) || i.s.athlete)}</td><td class="td-m">${i.s.date ? fmtD(i.s.date) : '—'}</td><td>${esc(i.s.type)}</td>
@@ -2513,12 +2818,12 @@ async function removeDuplicateGroups(idxs) {
 async function recalcStoredMetrics() {
   const list = findDataIssues().filter(i => i.fix === 'recalc').map(i => i.s);
   if (!list.length || !dbWritable()) return;
-  if (!confirm(`Recalculate HI% and velocity flag for ${list.length} session(s) and save them?`)) return;
+  if (!confirm(`Recalculate HI%, velocity flag and volume flag for ${list.length} session(s) and save them?`)) return;
   let ok = 0;
   for (const s of list) {
-    const hi = calcHI(s), velFlag = s.vel ? calcVelFlag(s.vel) : s.velFlag;
-    const res = await supaFetch('sessions?id=eq.' + encodeURIComponent(s.id), 'PATCH', { hi, vel_flag: velFlag });
-    if (res && res.length) { s.hi = hi; s.velFlag = velFlag; ok++; }
+    const hi = calcHI(s), velFlag = s.vel ? calcVelFlag(s.vel) : s.velFlag, volFlag = calcVolFlag(s);
+    const res = await supaFetch('sessions?id=eq.' + encodeURIComponent(s.id), 'PATCH', { hi, vel_flag: velFlag, vol_flag: volFlag });
+    if (res && res.length) { s.hi = hi; s.velFlag = velFlag; s.volFlag = volFlag; ok++; }
   }
   showToast(`Updated ${ok} of ${list.length} sessions`, ok === list.length ? 'ok' : 'err');
   renderDataCheck();
@@ -2634,7 +2939,10 @@ function buildGpsReportHtml(ath, ss, all, from, to) {
   const name = `${ath.first}${ath.last ? ' ' + ath.last : ''}`;
   const settings = athSettings(ath.id);
   const top = settings.maxVel || 21;
-  const bench = settings.benchmarks || {};
+  const wt = weeklyTarget(ath.id), tcfg = athTargetCfg(ath.id);
+  const bench = { totalYards: wt ? wt.yards : 0 };
+  const withT = ss.filter(s => sessionTarget(s));
+  const inT = withT.filter(s => { const t = sessionTarget(s); return s.yards >= t.yards * t.band[0] && s.yards <= t.yards * t.band[1]; }).length;
   const fmtLong = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const n0 = (v, d = 0) => (v == null || isNaN(v)) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const sum = (arr, f) => arr.reduce((a, s) => a + (f(s) || 0), 0);
@@ -2711,8 +3019,9 @@ function buildGpsReportHtml(ath, ss, all, from, to) {
   }
   if (avgWeekYards && bench.totalYards) {
     const r = avgWeekYards / bench.totalYards;
-    notes.push(`<b>Volume:</b> Averaged <b>${n0(avgWeekYards)} yards per week</b> over ${wkKeys.length} week${wkKeys.length > 1 ? 's' : ''}${emptyWks ? ` (${emptyWks} with no sessions logged)` : ''} — ${Math.round(r * 100)}% of the ${n0(bench.totalYards)}-yard camp-week target.`);
+    notes.push(`<b>Volume:</b> Averaged <b>${n0(avgWeekYards)} yards per week</b> over ${wkKeys.length} week${wkKeys.length > 1 ? 's' : ''}${emptyWks ? ` (${emptyWks} with no sessions logged)` : ''} — ${Math.round(r * 100)}% of a High week for ${esc(tcfg.groupLabel)} (${n0(bench.totalYards)} yds, ${esc(tcfg.profile.name)}).`);
   }
+  if (withT.length) notes.push(`<b>Session targets:</b> <b>${inT} of ${withT.length}</b> sessions were within the team's target range for that session type.`);
   if (cur.yards) notes.push(`<b>Intensity:</b> ${Math.round(cur.hs / cur.yards * 100)}% of all yards were run at high speed (${n0(cur.hs)} HSR + sprint yards).`);
   if (acwr != null && chronic > 0) {
     const zone = acwr < 0.8 ? ['low', 'lighter than usual — fine for a deload, but ramp back up gradually'] : acwr <= 1.3 ? ['ok', 'in the safe 0.8–1.3 range'] : acwr <= 1.5 ? ['warn', 'a big jump — watch for fatigue'] : ['bad', 'a spike well above normal — injury risk is higher, consider pulling back'];
@@ -2729,7 +3038,7 @@ function buildGpsReportHtml(ath, ss, all, from, to) {
     const y = v => T + (H - T - B) * (1 - v / max);
     let g = '';
     for (let i = 0; i <= 4; i++) { const v = max / 4 * i; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f2"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end" font-size="9" fill="#9aa1a9">${n0(v / 1000, 1)}k</text>`; }
-    if (bench.totalYards) g += `<line x1="${L}" x2="${W - R}" y1="${y(bench.totalYards)}" y2="${y(bench.totalYards)}" stroke="#16a34a" stroke-dasharray="4 3"/><text x="${W - R}" y="${y(bench.totalYards) - 4}" text-anchor="end" font-size="9" fill="#16a34a">camp-week target</text>`;
+    if (bench.totalYards) g += `<line x1="${L}" x2="${W - R}" y1="${y(bench.totalYards)}" y2="${y(bench.totalYards)}" stroke="#16a34a" stroke-dasharray="4 3"/><text x="${W - R}" y="${y(bench.totalYards) - 4}" text-anchor="end" font-size="9" fill="#16a34a">High-week target</text>`;
     wkKeys.forEach((wk, i) => {
       const cx = L + step * i + step / 2, x = cx - bw / 2;
       g += `<rect x="${x}" y="${y(wkYards[i])}" width="${bw}" height="${y(0) - y(wkYards[i])}" rx="3" fill="#cbd5e1"/>`;
@@ -2844,7 +3153,7 @@ function buildGpsReportHtml(ath, ss, all, from, to) {
   <ul class="notes avoid">${notes.map(t => `<li>${t}</li>`).join('')}</ul>
 
   <h2>Weekly volume</h2>
-  <div class="chart avoid"><div class="legend"><span><i style="background:#cbd5e1"></i>Total yards</span><span><i style="background:#0284c7"></i>High-speed yards (HSR + sprint)</span>${bench.totalYards ? '<span><i style="background:#16a34a;height:2px"></i>Camp-week target</span>' : ''}</div>${weeklyChart}</div>
+  <div class="chart avoid"><div class="legend"><span><i style="background:#cbd5e1"></i>Total yards</span><span><i style="background:#0284c7"></i>High-speed yards (HSR + sprint)</span>${bench.totalYards ? '<span><i style="background:#16a34a;height:2px"></i>High-week target (${esc(tcfg.profile.name)})</span>' : ''}</div>${weeklyChart}</div>
 
   ${speedChart ? `<h2>Max velocity by session</h2><div class="chart avoid"><div class="legend"><span><i style="background:#16a34a;border-radius:50%"></i>90%+ of top speed</span><span><i style="background:#fff;border:1.5px solid #64748b;border-radius:50%"></i>Below 90%</span></div>${speedChart}</div>` : ''}
 
