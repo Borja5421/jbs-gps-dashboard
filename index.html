@@ -540,6 +540,10 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 .tg-zone { margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 400; }
 .tg-zone input { width: 80px; padding: 5px 8px; }
 .tg-zone span { color: var(--muted); font-size: 11px; }
+.tg-evid { margin-top: 10px; font-weight: 400; font-size: 12px; }
+.tg-evid ul { margin: 6px 0 0 18px; padding: 0; }
+.tg-evid li { margin: 3px 0; color: var(--muted); }
+.tg-evid li b { color: var(--text); }
 .bench-note code { display: inline-block; margin-top: 6px; padding: 4px 8px; background: var(--surface3); border-radius: 6px; color: var(--text); user-select: all; }
 
 /* team view */
@@ -1267,16 +1271,28 @@ function athMaxVel(id) {
   const st = athSettings(id), best = Math.max(0, ...athSessions(id || currentAthlete).map(s => +s.vel || 0));
   return Math.max(st.maxVel || 0, best) || 21;
 }
-// StatSports sprint distance threshold (default 7 m/s = 15.7 mph). Editable on Targets.
-function sprintMph(id) { return +athSettings(id).sprintMph || 15.7; }
+// Where StatSports HSR starts. Default 19.8 km/h = 12.3 mph; the athlete's own
+// sessions confirm it (see hsrEvidence). In this app "sprint distance" is NOT a
+// speed band (e.g. 715 sprint yds in a session topping out at 12.4 mph), so the
+// HSY estimate is built on HSR, which is.
+function hsrMph(id) { return +athSettings(id).hsrMph || 12.3; }
+// What the logged sessions prove about the HSR start speed:
+// any session with HSR > 0 reached it; any with HSR = 0 did not.
+function hsrEvidence(id) {
+  const ss = athSessions(id).filter(s => s.vel > 0 && s.hsr != null);
+  const reached = ss.filter(s => s.hsr > 0).sort((a, b) => a.vel - b.vel)[0];
+  const missed = ss.filter(s => !s.hsr).sort((a, b) => b.vel - a.vel)[0];
+  const odd = ss.filter(s => s.sprint > 50 && s.vel < hsrMph(id) + 1).sort((a, b) => a.vel - b.vel)[0];
+  return { upTo: reached ? reached.vel : null, upToS: reached, above: missed ? missed.vel : null, aboveS: missed, odd };
+}
 // Rams HSY (88–94% of max speed) estimated from what StatSports shows.
 // Exact: 0 when the session top speed never reached 88% of max.
-// Otherwise sprint distance is split by speed, assuming less distance is
-// covered the closer you get to top speed (linear fall-off from the sprint threshold
-// to the session top speed), and the 88–94% slice is kept.
+// Otherwise HSR distance (everything above the HSR speed) is split by speed,
+// assuming less distance is covered the closer you get to that day's top speed
+// (linear fall-off), and the 88–94% slice is kept.
 function hsyEstimate(s) {
   const mv = athMaxVel(s.athlete), b = (athTargetCfg(s.athlete).profile.hsyBand || [0.88, 0.94]);
-  const lo = mv * b[0], hi = mv * b[1], v = +s.vel || 0, T = sprintMph(s.athlete), d = +s.sprint || 0;
+  const lo = mv * b[0], hi = mv * b[1], v = +s.vel || 0, T = hsrMph(s.athlete), d = +s.hsr || 0;
   if (!d || v < lo || v <= T) return 0;
   const f = u => u >= v ? 0 : Math.pow((v - Math.max(u, T)) / (v - T), 2);
   return Math.round(d * (f(lo) - f(hi)));
@@ -1297,7 +1313,7 @@ function sessionWarnings(s) {
   ['hsr', 'hid', 'sprint'].forEach(k => { if (s[k] > s.yards && s.yards > 0) w.push(`${k.toUpperCase()} (${s[k]}) is more than total distance (${s.yards}).`); });
   if (s.sprint > 0 && !s.sprints) w.push('Sprint distance is entered but number of sprints is 0.');
   if (s.sprints > 0 && !s.sprint) w.push('Number of sprints is entered but sprint distance is 0.');
-  if (s.vel > 0 && s.sprint > 0 && s.vel < sprintMph(s.athlete) - 0.3) w.push(`Top speed ${s.vel} mph is below the sprint threshold (${sprintMph(s.athlete)} mph) but sprint distance is ${s.sprint}.`);
+  if (s.vel > 0 && s.hsr > 5 && s.vel < hsrMph(s.athlete) - 0.3) w.push(`Top speed ${s.vel} mph is below where HSR starts (${hsrMph(s.athlete)} mph) but HSR is ${s.hsr} yds. Check top speed or HSR.`);
   if (s.vel > 26) w.push(`Top speed ${s.vel} — is that km/h? The dashboard uses mph (km/h × 0.621).`);
   else if (mv && s.vel > mv * 1.04) w.push(`Top speed ${s.vel} mph beats the profile max (${mv} mph) by ${((s.vel / mv - 1) * 100).toFixed(0)}%. If it is real, the max will be updated.`);
   if (n(s.rpe) && (s.rpe < 1 || s.rpe > 10)) w.push('RPE should be 1–10.');
@@ -1541,11 +1557,11 @@ async function seedIfEmpty() {
   if (lakeAth) await saveAthleteToDB(lakeAth);
 
   // Save all sessions
-  HAS_HID_COL = false; HAS_HSY_COL = false; // seed rows have no hid/hsy values
+  HAS_HID_COL = false; HAS_HSY_COL = false; HAS_EXTRA_COL = false; // seed rows have no hid/hsy/extra values
   const rows = sessions.map(sessionRow);
 
   await supaFetch('sessions', 'POST', rows);
-  HAS_HID_COL = null; HAS_HSY_COL = null;
+  HAS_HID_COL = null; HAS_HSY_COL = null; HAS_EXTRA_COL = null;
   showToast('Data seeded ✓', 'ok');
 }
 
@@ -1777,9 +1793,9 @@ function renderOverview() {
     ['Accels', s.accels, 'accelerations', ''],
     ['Decels', s.decels, 'decelerations', ''],
     ['Total Distance', s.yards.toLocaleString()+' yds', (mins ? Math.round(mins) + ' min · ' : '') + (s.surface||''), ''],
-    ['HSR', (s.hsr||0).toLocaleString()+' yds', 'high speed running', ''],
+    ['HSR', (s.hsr||0).toLocaleString()+' yds', 'HSY ' + (hsyMeasured(s) ? '' : '≈') + hsyOf(s) + ' yds (88–94%)', ''],
     ['HI Distance', s.hid ? s.hid.toLocaleString()+' yds' : '—', 'high intensity', ''],
-    ['Sprint Distance', (s.sprint||0).toLocaleString()+' yds', 'HSY ' + (hsyMeasured(s) ? '' : '≈') + hsyOf(s) + ' yds (88–94%)', ''],
+    ['Sprint Distance', (s.sprint||0).toLocaleString()+' yds', 'in sprint efforts', ''],
   ].map(([l,v,s2,c])=>`
     <div class="kpi" style="--kpi-color:${c}">
       <div class="kpi-label">${l}</div>
@@ -2786,7 +2802,7 @@ function renderTeam() {
     </tr>`;
   });
   html += `</tbody></table></div>
-  <p class="tm-note">Targets come from each athlete's team profile and position group (Targets page). HSY marked ≈ is estimated from top speed and sprint distance. ACWR needs 6+ sessions.</p>`;
+  <p class="tm-note">Targets come from each athlete's team profile and position group (Targets page). HSY marked ≈ is estimated from top speed and HSR. ACWR needs 6+ sessions.</p>`;
   el.innerHTML = html;
 }
 
@@ -3283,10 +3299,10 @@ function hsyBandMph(id) {
 }
 
 // ── Targets view ───────────────────────────────
-function setSprintMph(v) {
+function setHsrMph(v) {
   const a = athletes.find(x => x.id === currentAthlete); if (!a) return;
-  const x = parseFloat(v); if (!(x > 8 && x < 25)) { showToast('Enter a speed in mph between 8 and 25', 'err'); return; }
-  athSettings(a.id).sprintMph = x; saveAthleteSettingsToDB(a, true); renderTargets();
+  const x = parseFloat(v); if (!(x > 8 && x < 20)) { showToast('Enter a speed in mph between 8 and 20', 'err'); return; }
+  athSettings(a.id).hsrMph = x; saveAthleteSettingsToDB(a, true); renderTargets();
 }
 function renderTargets() {
   const el = $('targetsBody'); if (!el) return;
@@ -3309,12 +3325,20 @@ function renderTargets() {
   </div>
   ${(() => { const hb = hsyBandMph(a.id), L = ss.slice(-10), m = L.filter(hsyMeasured).length;
     return `<div class="tg-hsy"><b>HSY speed band: ${Math.round(hb.lo * 100)}–${Math.round(hb.hi * 100)}% of max speed</b> — for ${esc(a.first)} (max ${hb.mv.toFixed(1)} mph) that is <b>${hb.loMph.toFixed(1)}–${hb.hiMph.toFixed(1)} mph</b>.
-      StatSports doesn't show this band, so HSY is <b>estimated</b> (marked ≈) from each session's top speed and sprint distance:
-      if top speed never reached ${hb.loMph.toFixed(1)} mph, HSY is 0 (exact); otherwise the part of the sprint distance between ${hb.loMph.toFixed(1)} and ${hb.hiMph.toFixed(1)} mph is estimated.
+      StatSports doesn't show this band, so HSY is <b>estimated</b> (marked ≈) from each session's top speed and <b>HSR</b>:
+      if top speed never reached ${hb.loMph.toFixed(1)} mph, HSY is 0 (exact); otherwise the part of HSR between ${hb.loMph.toFixed(1)} and ${hb.hiMph.toFixed(1)} mph is estimated.
       If you ever get the real number, type it in the HSY field and it replaces the estimate.
-      <div class="tg-zone">Sprint distance in your StatSports app starts at
-        <input type="number" step="0.1" class="fi" id="tg-sprintmph" value="${sprintMph(a.id)}" ${can ? '' : 'disabled'} onchange="setSprintMph(this.value)"> mph
-        <span>(StatSports default is 7 m/s = 15.7 mph. Check the ⓘ next to Sprint Distance in the app.)</span></div>
+      <div class="tg-zone">HSR in your StatSports app starts at
+        <input type="number" step="0.1" class="fi" id="tg-hsrmph" value="${hsrMph(a.id)}" ${can ? '' : 'disabled'} onchange="setHsrMph(this.value)"> mph
+        <span>(StatSports standard: 19.8 km/h = 12.3 mph)</span></div>
+      ${(() => { const e = hsrEvidence(a.id), f = d => fmtD(d.date); const out = [];
+        if (e.upToS) out.push(`HSR starts at or below <b>${e.upTo} mph</b>: ${f(e.upToS)} topped out at ${e.upTo} mph and still logged ${e.upToS.hsr} yd HSR.`);
+        if (e.aboveS) out.push(`HSR starts above <b>${e.above} mph</b>: ${f(e.aboveS)} reached ${e.above} mph with 0 HSR.`);
+        if (e.upTo != null && hsrMph(a.id) > e.upTo + 0.05) out.push(`<span style="color:var(--risk)">The ${hsrMph(a.id)} mph setting is higher than ${e.upTo} mph, so it can't be right. Lower it.</span>`);
+        else if (e.above != null && hsrMph(a.id) <= e.above) out.push(`<span style="color:var(--risk)">The ${hsrMph(a.id)} mph setting is at or below ${e.above} mph, so it can't be right. Raise it.</span>`);
+        else if (e.upToS || e.aboveS) out.push(`The ${hsrMph(a.id)} mph setting fits ${esc(a.first)}'s data ✓`);
+        if (e.odd) out.push(`Sprint distance is not used: on ${f(e.odd)} the app logged ${e.odd.sprint} sprint yds with a top speed of only ${e.odd.vel} mph, so it isn't tied to a high speed.`);
+        return out.length ? `<div class="tg-evid"><b>What ${esc(a.first)}'s sessions show</b><ul>${out.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''; })()}
       ${m < L.length ? `<span class="tg-warn">${L.length - m} of the last ${L.length} sessions use the estimate.</span>` : ''}</div>`; })()}
   </div>`;
 
@@ -3328,7 +3352,7 @@ function renderTargets() {
     const tg = sessionTarget({ athlete: a.id, type: t });
     const last = ss.filter(s => s.type === t).slice(-5);
     const av = k => last.length ? avg(last.map(k)) : null;
-    const cell = (v, tv, est) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}" ${est ? 'title="Estimated from top speed + sprint distance"' : ''}>${est ? '≈' : ''}${n0(v)}</span>` : ''}</td>`;
+    const cell = (v, tv, est) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}" ${est ? 'title="Estimated from top speed + HSR"' : ''}>${est ? '≈' : ''}${n0(v)}</span>` : ''}</td>`;
     const inR = last.filter(s => s.yards >= tg.yards * p.band[0] && s.yards <= tg.yards * p.band[1]).length;
     html += `<tr><td>${esc(t)}</td><td><span class="tg-lvl lvl-${tg.level}">${tg.level}</span></td>${cell(av(s => s.yards), tg.yards)}${cell(av(hsyOf), tg.hsy, last.some(x => !hsyMeasured(x)))}${cell(av(s => s.accels), tg.accels)}${cell(av(s => s.decels), tg.decels)}<td>${last.length ? `${inR} of ${last.length}` : '—'}</td></tr>`;
   });
