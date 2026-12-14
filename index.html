@@ -529,6 +529,19 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 }
 
 
+/* statsports entry form */
+.ss-intro { font-size: 12px; color: var(--muted); margin: -6px 0 14px; }
+.ss-group { margin-bottom: 14px; }
+.ss-h { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.ss-group .form-grid { margin-bottom: 0; }
+.ss-more { margin: 6px 0 4px; font-size: 12px; color: var(--muted); }
+.ss-more summary { cursor: pointer; }
+.ss-more .form-grid { margin-top: 10px; }
+.tg-zone { margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 400; }
+.tg-zone input { width: 80px; padding: 5px 8px; }
+.tg-zone span { color: var(--muted); font-size: 11px; }
+.bench-note code { display: inline-block; margin-top: 6px; padding: 4px 8px; background: var(--surface3); border-radius: 6px; color: var(--text); user-select: all; }
+
 /* team view */
 .tm-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
 .tm-pills { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -736,8 +749,8 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
   <div class="section-hd">Latest Session</div>
   <div class="kpi-grid" id="overviewKPIs"></div>
 
-  <div class="section-hd">Estimated Extended Metrics</div>
-  <div style="font-size:11px;color:var(--muted);margin:-8px 0 12px;">Estimated from total yards + max velocity + sprint count using position-adjusted models. ACTUAL badge shown when directly entered.</div>
+  <div class="section-hd">Intensity &amp; Effort</div>
+  <div style="font-size:11px;color:var(--muted);margin:-8px 0 12px;">Numbers from your StatSports summary. Per-minute values you didn't type are calculated from distance ÷ session minutes.</div>
   <div class="est-grid" id="estMetrics"></div>
 
   <div class="chart-grid">
@@ -1038,21 +1051,13 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
 
 <!-- ══ ADD SESSION ══ -->
 <div id="view-input" class="view">
-  <div class="section-hd">Import from CSV</div>
-  <div class="csv-card">
-    <div id="csvDrop" class="csv-drop" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="csvDrop(event)">
-      <div><b>Drop your GPS export here</b><span>StatSports, Catapult or any CSV with one row per athlete per session. Columns are matched automatically; meters and km/h are converted.</span></div>
-      <div class="csv-btns"><label class="btn-p csv-pick"><input type="file" accept=".csv,.tsv,.txt,text/csv" style="display:none" onchange="csvPick(this)">Choose CSV</label>
-      <button class="btn-s" onclick="csvTemplate()">Download template</button></div>
-    </div>
-    <div id="csvBody"></div>
-  </div>
   <div class="section-hd">Log New Session</div>
-  <div class="form-grid">
+  <p class="ss-intro">Type the numbers in the same order as your StatSports session summary. The dashboard checks they add up before saving.</p>
+  <div class="ss-group"><div class="ss-h">Session</div><div class="form-grid">
     <div class="fg"><label class="fl">Date</label><input type="date" class="fi" id="i-date"></div>
     <div class="fg"><label class="fl">Week #</label><input type="number" class="fi" id="i-week" min="1"></div>
     <div class="fg"><label class="fl">Session Type</label>
-      <select class="fs" id="i-type"><option>Acceleration</option><option>Top Speed</option><option>Tempo</option><option>COD</option><option>Skill</option></select>
+      <select class="fs" id="i-type"><option>Acceleration</option><option>Top Speed</option><option>Tempo</option><option>COD</option><option>Skill</option><option>ESD Script</option></select>
     </div>
     <div class="fg"><label class="fl">Phase</label>
       <select class="fs" id="i-phase"><option>GPP</option><option>Camp Ramp</option><option>Mini-Camp Ready</option><option>Fall Camp Prep</option></select>
@@ -1060,25 +1065,51 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
     <div class="fg"><label class="fl">Surface</label>
       <select class="fs" id="i-surface"><option>Turf</option><option>Grass</option><option>Cement</option><option>Mixed</option></select>
     </div>
-    <div class="fg"><label class="fl">Time on Feet (min)</label><input type="number" class="fi" id="i-tof" placeholder="e.g. 55"></div>
-    <div class="fg"><label class="fl">Total Yards</label><input type="number" class="fi" id="i-yards"></div>
-    <div class="fg"><label class="fl">HSR Yards (StatSports)</label><input type="number" class="fi" id="i-hsr" placeholder="high speed running"></div>
-    <div class="fg"><label class="fl">HI Distance (StatSports)</label><input type="number" class="fi" id="i-hid" placeholder="high intensity dist."></div>
-    <div class="fg"><label class="fl">HSY — 88–94% max speed (yds)</label><input type="number" class="fi" id="i-hsy" placeholder="team high-speed yds"></div>
-    <div class="fg"><label class="fl">Sprint Yards</label><input type="number" class="fi" id="i-sprint"></div>
-    <div class="fg"><label class="fl">Max Velocity (mph)</label><input type="number" class="fi" id="i-vel" step="0.01"></div>
-    <div class="fg"><label class="fl"># Sprints</label><input type="number" class="fi" id="i-sprints"></div>
-    <div class="fg"><label class="fl"># Accels</label><input type="number" class="fi" id="i-accels"></div>
-    <div class="fg"><label class="fl"># Decels</label><input type="number" class="fi" id="i-decels"></div>
-    <div class="fg"><label class="fl">Athlete Self-RPE (1–10)</label><input type="number" class="fi" id="i-rpe" min="1" max="10"></div>
-    <div class="fg"><label class="fl">Work Rate % (StatSports)</label><input type="number" class="fi" id="i-workrate" min="0" max="100" placeholder="e.g. 99"></div>
-    <div class="fg" style="grid-column:1/-1"><label class="fl">Session Notes</label><input class="fi" id="i-notes" placeholder="Surface, drill focus, TOF, how athlete felt..."></div>
-  </div>
-  <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Only Total Yards + Max Velocity + Sprint count needed. All extended metrics (run distance, sprint distance, collision load, etc.) will be estimated automatically.</div>
+  </div></div>
+  <div class="ss-group"><div class="ss-h">Speed &amp; Efforts</div><div class="form-grid">
+    <div class="fg"><label class="fl">Top Speed (mph)</label><input type="number" class="fi" id="i-vel" step="0.01"></div>
+    <div class="fg"><label class="fl">Number of Sprints</label><input type="number" class="fi" id="i-sprints"></div>
+    <div class="fg"><label class="fl">Accelerations</label><input type="number" class="fi" id="i-accels"></div>
+    <div class="fg"><label class="fl">Decelerations</label><input type="number" class="fi" id="i-decels"></div>
+  </div></div>
+  <div class="ss-group"><div class="ss-h">Distance (yds)</div><div class="form-grid">
+    <div class="fg"><label class="fl">Total Distance</label><input type="number" class="fi" id="i-yards" oninput="autoDuration()"></div>
+    <div class="fg"><label class="fl">High Speed Running</label><input type="number" class="fi" id="i-hsr"></div>
+    <div class="fg"><label class="fl">High Intensity Distance</label><input type="number" class="fi" id="i-hid"></div>
+    <div class="fg"><label class="fl">Sprint Distance</label><input type="number" class="fi" id="i-sprint"></div>
+  </div></div>
+  <div class="ss-group"><div class="ss-h">Intensity (per min)</div><div class="form-grid">
+    <div class="fg"><label class="fl">Distance / min (yds)</label><input type="number" class="fi" id="i-dpm" step="0.1" oninput="autoDuration()"></div>
+    <div class="fg"><label class="fl">HI Distance / min</label><input type="number" class="fi" id="i-hidpm" step="0.1"></div>
+    <div class="fg"><label class="fl">Sprint Distance / min</label><input type="number" class="fi" id="i-sprpm" step="0.1"></div>
+    <div class="fg"><label class="fl">HSR / min</label><input type="number" class="fi" id="i-hsrpm" step="0.1"></div>
+    <div class="fg"><label class="fl">Duration (min)</label><input type="number" class="fi" id="i-tof" placeholder="auto: distance ÷ yds/min"></div>
+  </div></div>
+  <div class="ss-group"><div class="ss-h">Body &amp; Effort</div><div class="form-grid">
+    <div class="fg"><label class="fl">RPE (1–10)</label><input type="number" class="fi" id="i-rpe" min="1" max="10" step="0.5"></div>
+    <div class="fg"><label class="fl">Step Balance (left %)</label><input type="number" class="fi" id="i-stepl" min="0" max="100" step="0.1" placeholder="e.g. 49 for 49/51"></div>
+    <div class="fg"><label class="fl">Total Calories</label><input type="number" class="fi" id="i-cal"></div>
+    <div class="fg"><label class="fl">Strain</label><input type="number" class="fi" id="i-strain" step="0.1"></div>
+    <div class="fg"><label class="fl">Work Rate %</label><input type="number" class="fi" id="i-workrate" min="0" max="100" placeholder="e.g. 99"></div>
+  </div></div>
+  <details class="ss-more"><summary>HSY (Rams 88–94% band) — only if you have the real number</summary>
+    <div class="form-grid"><div class="fg"><label class="fl">HSY (yds)</label><input type="number" class="fi" id="i-hsy" placeholder="leave empty = estimated"></div></div>
+  </details>
+  <div class="fg" style="margin:12px 0"><label class="fl">Session Notes</label><input class="fi" id="i-notes" placeholder="Drill focus, how the athlete felt..."></div>
+  <div id="dbExtraNote"></div>
   <div class="form-actions">
     <button class="btn-p" onclick="addSession()">Log Session</button>
     <button class="btn-s" onclick="clearForm()">Clear</button>
     <span class="ok-msg" id="sessOK">✓ Session logged!</span>
+  </div>
+  <div class="section-hd" style="margin-top:40px">Import from CSV <span style="font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:600">(optional — for team exports)</span></div>
+  <div class="csv-card">
+    <div id="csvDrop" class="csv-drop" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="csvDrop(event)">
+      <div><b>Drop your GPS export here</b><span>StatSports, Catapult or any CSV with one row per athlete per session. Columns are matched automatically; meters and km/h are converted.</span></div>
+      <div class="csv-btns"><label class="btn-p csv-pick"><input type="file" accept=".csv,.tsv,.txt,text/csv" style="display:none" onchange="csvPick(this)">Choose CSV</label>
+      <button class="btn-s" onclick="csvTemplate()">Download template</button></div>
+    </div>
+    <div id="csvBody"></div>
   </div>
 </div>
 
@@ -1151,6 +1182,13 @@ tbody tr:hover { background: rgba(255,255,255,0.025); }
       <div class="fg"><label class="fl">Max Velocity</label><input type="number" step="0.01" class="fi" id="es-vel"></div>
       <div class="fg"><label class="fl">Sprint Count</label><input type="number" class="fi" id="es-sprints"></div>
       <div class="fg"><label class="fl">Time on Feet (min)</label><input type="number" class="fi" id="es-tof"></div>
+      <div class="fg"><label class="fl">Yds / min</label><input type="number" step="0.1" class="fi" id="es-dpm"></div>
+      <div class="fg"><label class="fl">HI Dist / min</label><input type="number" step="0.1" class="fi" id="es-hidpm"></div>
+      <div class="fg"><label class="fl">Sprint Dist / min</label><input type="number" step="0.1" class="fi" id="es-sprpm"></div>
+      <div class="fg"><label class="fl">HSR / min</label><input type="number" step="0.1" class="fi" id="es-hsrpm"></div>
+      <div class="fg"><label class="fl">Step Balance (left %)</label><input type="number" step="0.1" class="fi" id="es-stepl"></div>
+      <div class="fg"><label class="fl">Calories</label><input type="number" class="fi" id="es-cal"></div>
+      <div class="fg"><label class="fl">Strain</label><input type="number" step="0.1" class="fi" id="es-strain"></div>
       <div class="fg"><label class="fl">RPE (1&#8211;10)</label><input type="number" class="fi" id="es-rpe" min="1" max="10"></div>
       <div class="fg"><label class="fl">Work Rate %</label><input type="number" class="fi" id="es-wr"></div>
       <div class="fg" style="grid-column:1/-1"><label class="fl">Notes</label><input class="fi" id="es-notes" placeholder="Session notes..."></div>
@@ -1200,12 +1238,87 @@ async function supaFetch(path, method='GET', body=null) {
 // ── DATA HELPERS ─────────────────────────────────────────────────────────────
 let DB_OK = false;          // true only after a successful load from Supabase
 let HAS_HID_COL = null;     // does the sessions table have a 'hid' column? (null = unknown)
-let HAS_HSY_COL = null;     // does the sessions table have an 'hsy' column? (null = unknown)
+let HAS_HSY_COL = null;
+let HAS_EXTRA_COL = null;   // jsonb 'extra' column for StatSports intensity metrics     // does the sessions table have an 'hsy' column? (null = unknown)
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isTmpId = id => typeof id === 'string' && id.startsWith('tmp');
 const findSession = id => sessions.find(x => String(x.id) === String(id));
 
 // High-intensity % = (HSR + sprint yards) / total yards — same definition everywhere.
+
+// ── StatSports metrics that have no column of their own (stored in sessions.extra)
+//   dpm = yds/min, hsrpm = HSR/min, hidpm = HI dist/min, sprpm = sprint dist/min,
+//   stepL = step balance (left %), cal = calories, strain = strain score
+const EXTRA_KEYS = ['dpm', 'hsrpm', 'hidpm', 'sprpm', 'stepL', 'cal', 'strain'];
+function readExtra(x) {
+  let o = x; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = null; } }
+  const r = {}; EXTRA_KEYS.forEach(k => { r[k] = o && o[k] != null ? +o[k] : null; }); return r;
+}
+// Session length in minutes: StatSports distance ÷ distance-per-min is exact; else time on feet.
+function sessMinutes(s) { return s.dpm > 0 && s.yards > 0 ? s.yards / s.dpm : (s.tof || null); }
+// A per-minute value: what the app showed, or distance ÷ minutes.
+function perMin(s, key, distKey) {
+  if (s[key] != null) return { v: +s[key], calc: false };
+  const m = sessMinutes(s);
+  return m && s[distKey] != null ? { v: (s[distKey] || 0) / m, calc: true } : null;
+}
+// Athlete's true top speed = best of the profile value and every recorded session.
+function athMaxVel(id) {
+  const st = athSettings(id), best = Math.max(0, ...athSessions(id || currentAthlete).map(s => +s.vel || 0));
+  return Math.max(st.maxVel || 0, best) || 21;
+}
+// StatSports sprint distance threshold (default 7 m/s = 15.7 mph). Editable on Targets.
+function sprintMph(id) { return +athSettings(id).sprintMph || 15.7; }
+// Rams HSY (88–94% of max speed) estimated from what StatSports shows.
+// Exact: 0 when the session top speed never reached 88% of max.
+// Otherwise sprint distance is split by speed, assuming less distance is
+// covered the closer you get to top speed (linear fall-off from the sprint threshold
+// to the session top speed), and the 88–94% slice is kept.
+function hsyEstimate(s) {
+  const mv = athMaxVel(s.athlete), b = (athTargetCfg(s.athlete).profile.hsyBand || [0.88, 0.94]);
+  const lo = mv * b[0], hi = mv * b[1], v = +s.vel || 0, T = sprintMph(s.athlete), d = +s.sprint || 0;
+  if (!d || v < lo || v <= T) return 0;
+  const f = u => u >= v ? 0 : Math.pow((v - Math.max(u, T)) / (v - T), 2);
+  return Math.round(d * (f(lo) - f(hi)));
+}
+// Catch typos before they are saved. Returns a list of plain-language warnings.
+function sessionWarnings(s) {
+  const w = [], n = v => v != null && v !== '' && !isNaN(v);
+  const mv = athSettings(s.athlete).maxVel || 0;
+  if (s.dpm > 0 && s.yards > 0) {
+    const m = s.yards / s.dpm;
+    [['hsr', 'hsrpm', 'HSR'], ['hid', 'hidpm', 'HI distance'], ['sprint', 'sprpm', 'Sprint distance']].forEach(([d, pm, l]) => {
+      if (s[pm] > 0 && s[d] > 0) { const m2 = s[d] / s[pm]; if (Math.abs(m2 - m) > Math.max(1.5, m * 0.08)) w.push(`${l} ÷ ${l}/min = ${m2.toFixed(0)} min, but total distance ÷ yds/min = ${m.toFixed(0)} min. One of those four numbers is probably a typo.`); }
+      if (s[pm] > 0 && !s[d]) w.push(`${l}/min is ${s[pm]} but ${l} is empty or 0.`);
+    });
+    if (s.tof && Math.abs(s.tof - m) > Math.max(5, m * 0.2)) w.push(`Time on feet is ${s.tof} min, but distance ÷ yds/min says ${m.toFixed(0)} min.`);
+    if (s.dpm > 200) w.push(`${s.dpm} yds/min is very high for a field session (most are 40–120).`);
+  }
+  ['hsr', 'hid', 'sprint'].forEach(k => { if (s[k] > s.yards && s.yards > 0) w.push(`${k.toUpperCase()} (${s[k]}) is more than total distance (${s.yards}).`); });
+  if (s.sprint > 0 && !s.sprints) w.push('Sprint distance is entered but number of sprints is 0.');
+  if (s.sprints > 0 && !s.sprint) w.push('Number of sprints is entered but sprint distance is 0.');
+  if (s.vel > 0 && s.sprint > 0 && s.vel < sprintMph(s.athlete) - 0.3) w.push(`Top speed ${s.vel} mph is below the sprint threshold (${sprintMph(s.athlete)} mph) but sprint distance is ${s.sprint}.`);
+  if (s.vel > 26) w.push(`Top speed ${s.vel} — is that km/h? The dashboard uses mph (km/h × 0.621).`);
+  else if (mv && s.vel > mv * 1.04) w.push(`Top speed ${s.vel} mph beats the profile max (${mv} mph) by ${((s.vel / mv - 1) * 100).toFixed(0)}%. If it is real, the max will be updated.`);
+  if (n(s.rpe) && (s.rpe < 1 || s.rpe > 10)) w.push('RPE should be 1–10.');
+  if (n(s.workRate) && (s.workRate < 0 || s.workRate > 100)) w.push('Work rate should be 0–100%.');
+  if (n(s.stepL) && (s.stepL < 35 || s.stepL > 65)) w.push(`Step balance ${s.stepL}% left is unusual — enter the LEFT % (e.g. 49 for 49/51).`);
+  return w;
+}
+function confirmWarnings(s) {
+  const w = sessionWarnings(s);
+  return !w.length || confirm('Check these numbers before saving:\n\n• ' + w.join('\n• ') + '\n\nSave anyway?');
+}
+// Real new top speed → raise the athlete's max (keeps the 88–94% band accurate).
+function bumpMaxVel(s) {
+  const a = athletes.find(x => x.id === s.athlete); if (!a || !s.vel) return;
+  const st = athSettings(a.id);
+  if (s.vel > (st.maxVel || 0)) {
+    st.maxVel = +(+s.vel).toFixed(2); if (st.benchmarks) st.benchmarks.vel = st.maxVel;
+    saveAthleteSettingsToDB(a);
+    showToast(`New top speed — ${a.first}'s max is now ${st.maxVel} mph`, 'ok');
+  }
+}
 function calcHI(s) { return s.yards > 0 ? Math.min(1, ((s.hsr||0) + (s.sprint||0)) / s.yards) : 0; }
 function calcVelFlag(vel) { return vel >= 19.5 ? 'GREEN' : vel >= 17.5 ? 'YELLOW' : 'RED'; }
 function calcVolFlag(s) {
@@ -1250,14 +1363,19 @@ function sessionRow(s) {
   };
   if (HAS_HID_COL !== false) row.hid = s.hid || 0;
   if (HAS_HSY_COL !== false) row.hsy = (s.hsy == null || s.hsy === '') ? null : s.hsy;
+  if (HAS_EXTRA_COL !== false) {
+    const x = {}; EXTRA_KEYS.forEach(k => { if (s[k] != null && s[k] !== '' && !isNaN(s[k])) x[k] = +s[k]; });
+    row.extra = x;
+  }
   return row;
 }
 // If the DB is missing the optional 'hid' / 'hsy' columns, retry without them (and remember).
 async function writeSessionRow(path, method, row) {
   let res = await supaFetch(path, method, method === 'POST' ? [row] : row);
-  for (let i = 0; i < 2 && !res; i++) {
+  for (let i = 0; i < 3 && !res; i++) {
     const err = supaFetch.lastError || '';
-    if ('hsy' in row && /'hsy'|"hsy"|\bhsy\b/i.test(err)) { HAS_HSY_COL = false; delete row.hsy; }
+    if ('extra' in row && /'extra'|"extra"|\bextra\b/i.test(err)) { HAS_EXTRA_COL = false; delete row.extra; showToast('Intensity, calories, strain & step balance need one database line — see the Add page', 'err'); }
+    else if ('hsy' in row && /'hsy'|"hsy"|\bhsy\b/i.test(err)) { HAS_HSY_COL = false; delete row.hsy; }
     else if ('hid' in row && /'hid'|"hid"|\bhid\b/i.test(err)) { HAS_HID_COL = false; delete row.hid; }
     else break;
     res = await supaFetch(path, method, method === 'POST' ? [row] : row);
@@ -1306,6 +1424,7 @@ async function loadFromDB() {
   if (sessRows.length > 0) {
     HAS_HID_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hid');
     HAS_HSY_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'hsy');
+    HAS_EXTRA_COL = Object.prototype.hasOwnProperty.call(sessRows[0], 'extra');
   }
   sessions = sessRows.map(s => ({
     id: s.id, athlete: s.athlete,
@@ -1316,7 +1435,8 @@ async function loadFromDB() {
     hi: s.hi||0, vel: s.vel||0, sprints: s.sprints||0,
     accels: s.accels||0, decels: s.decels||0,
     velFlag: s.vel_flag||'RED', volFlag: s.vol_flag||'IN RANGE',
-    rpe: s.rpe, workRate: s.work_rate, notes: s.notes||''
+    rpe: s.rpe, workRate: s.work_rate, notes: s.notes||'',
+    ...readExtra(s.extra)
   }));
   // Keep chronological order (rows are fetched by created_at, which can differ
   // from the session date when sessions are entered late).
@@ -1650,17 +1770,16 @@ function renderOverview() {
   const ss = curSessions();
   if(!ss.length) { $('overviewKPIs').innerHTML='<p style="color:#A1A1A1">No sessions logged yet.</p>'; return; }
   const s = ss[ss.length-1];
-  const est = estimateMetrics(s);
-
+  const mxv = athMaxVel(s.athlete), mins = sessMinutes(s);
   $('overviewKPIs').innerHTML = [
-    ['Total Yards', s.yards.toLocaleString(), s.surface||'', 'var(--volume)'],
-    ['Max Velocity', s.vel+' mph', s.velFlag, 'var(--speed)'],
-    ['HSR Yards', s.hsr.toLocaleString(), 'high speed', 'var(--intensity)'],
-    ['Sprint Yards', s.sprint.toLocaleString(), s.sprints+' sprints', 'var(--speed)'],
-    ['Accels', s.accels, 'explosive', 'var(--power)'],
-    ['Decels', s.decels, 'braking', 'var(--text)'],
-    ['HI %', (s.hi*100).toFixed(1)+'%', 'intensity', 'var(--intensity)'],
-    ['Time on Feet', s.tof ? s.tof+' min' : '—', 'session duration', 'var(--load)'],
+    ['Top Speed', s.vel+' mph', s.vel ? Math.round(s.vel / mxv * 100) + '% of max (' + mxv + ')' : '', ''],
+    ['Sprints', s.sprints, 'efforts', ''],
+    ['Accels', s.accels, 'accelerations', ''],
+    ['Decels', s.decels, 'decelerations', ''],
+    ['Total Distance', s.yards.toLocaleString()+' yds', (mins ? Math.round(mins) + ' min · ' : '') + (s.surface||''), ''],
+    ['HSR', (s.hsr||0).toLocaleString()+' yds', 'high speed running', ''],
+    ['HI Distance', s.hid ? s.hid.toLocaleString()+' yds' : '—', 'high intensity', ''],
+    ['Sprint Distance', (s.sprint||0).toLocaleString()+' yds', 'HSY ' + (hsyMeasured(s) ? '' : '≈') + hsyOf(s) + ' yds (88–94%)', ''],
   ].map(([l,v,s2,c])=>`
     <div class="kpi" style="--kpi-color:${c}">
       <div class="kpi-label">${l}</div>
@@ -1668,14 +1787,18 @@ function renderOverview() {
       <div class="kpi-sub">${s2}</div>
     </div>`).join('');
 
+  const pm = (k, d) => { const r = perMin(s, k, d); return r ? [r.v.toFixed(1), r.calc ? 'calculated' : 'from app', !r.calc] : ['—', 'not entered', false]; };
+  const dpm = pm('dpm', 'yards'), hsrpm = pm('hsrpm', 'hsr'), hidpm = pm('hidpm', 'hid'), sprpm = pm('sprpm', 'sprint');
   $('estMetrics').innerHTML = [
-    ['Run Distance', est.runDist.toLocaleString()+' yds', '>walking speed', 'var(--volume)', false],
-    ['Sprint Dist', est.sprintDist.toLocaleString()+' yds', '>60% max vel', 'var(--speed)', !!s.sprint],
-    ['V.High Speed', est.vhsDist.toLocaleString()+' yds', '>80% max vel', 'var(--speed)', false],
-    ['Accel Distance', est.accelDist.toLocaleString()+' yds', '>3m/s²', 'var(--power)', false],
-    ['Decel Distance', est.decelDist.toLocaleString()+' yds', '<-3m/s²', 'var(--text)', false],
-    ['Collision Load', est.collLoad+' g·s', '>9g impacts', 'var(--load)', false],
-    ['High Output', est.highOut.toLocaleString()+' yds', 'accel+decel+sprint', 'var(--intensity)', false],
+    ['Distance / min', dpm[0] + (dpm[0] !== '—' ? ' yds' : ''), dpm[1], '', dpm[2]],
+    ['HSR / min', hsrpm[0], hsrpm[1], '', hsrpm[2]],
+    ['HI Dist / min', hidpm[0], hidpm[1], '', hidpm[2]],
+    ['Sprint / min', sprpm[0], sprpm[1], '', sprpm[2]],
+    ['RPE', s.rpe ?? '—', s.rpe && mins ? 'sRPE ' + Math.round(s.rpe * mins) + ' AU' : 'session effort', '', s.rpe != null],
+    ['Step Balance', s.stepL != null ? s.stepL + ' / ' + +(100 - s.stepL).toFixed(1) : '—', s.stepL != null ? (Math.abs(s.stepL - 50) > 4 ? 'L / R — check asymmetry' : 'L / R') : 'not entered', '', s.stepL != null],
+    ['Calories', s.cal != null ? Math.round(s.cal).toLocaleString() : '—', 'total kcal', '', s.cal != null],
+    ['Strain', s.strain ?? '—', 'StatSports', '', s.strain != null],
+    ['Work Rate', s.workRate != null ? s.workRate + '%' : '—', 'StatSports', '', s.workRate != null],
   ].map(([l,v,s2,c,actual])=>`
     <div class="est-card ${actual?'has-data':''}">
       <div class="est-label">${l}</div>
@@ -2379,7 +2502,7 @@ function renderLog() {
   $('sessionTable').innerHTML = `<thead><tr>
     <th>Date</th><th>Wk</th><th>Type</th><th>Phase</th><th>Surface</th>
     <th>Yards</th><th>HSR</th><th>HID</th><th>HSY</th><th>Sprint</th><th>Accels</th><th>Decels</th>
-    <th>Max Vel</th><th>Sprints</th><th>HI%</th><th>TOF</th><th>Work Rate</th><th>RPE</th><th>Vel</th><th>Vol</th><th>Notes</th>
+    <th>Max Vel</th><th>Sprints</th><th>Yds/min</th><th>HI%</th><th>TOF</th><th>Cal</th><th>Strain</th><th>Step L/R</th><th>Work Rate</th><th>RPE</th><th>Vel</th><th>Vol</th><th>Notes</th>
     ${APP_CAN_EDIT ? '<th>Actions</th>' : ''}
   </tr></thead><tbody>${ss.map(s=>{
     const tc = TYPE_COLORS[s.type]||'#71717A';
@@ -2394,14 +2517,18 @@ function renderLog() {
       <td style="color:var(--volume);font-weight:600">${s.yards.toLocaleString()}</td>
       <td style="color:var(--intensity)">${s.hsr||'—'}</td>
       <td style="color:var(--intensity);opacity:0.7">${s.hid||'—'}</td>
-      <td style="color:var(--speed)">${s.hsy ?? '—'}</td>
+      <td style="color:var(--speed)" title="${hsyMeasured(s) ? 'entered' : 'estimated'}">${hsyMeasured(s) ? s.hsy : '≈' + hsyOf(s)}</td>
       <td style="color:var(--speed)">${s.sprint}</td>
       <td style="color:var(--power)">${s.accels}</td>
       <td>${s.decels}</td>
       <td class="td-m" style="color:var(--speed)">${s.vel}</td>
       <td>${s.sprints}</td>
+      <td class="td-m">${(() => { const r = perMin(s, 'dpm', 'yards'); return r ? r.v.toFixed(1) + (r.calc ? '*' : '') : '—'; })()}</td>
       <td class="td-m">${(s.hi*100).toFixed(1)}%</td>
       <td style="color:var(--load)">${s.tof?s.tof+' min':'—'}</td>
+      <td>${s.cal != null ? Math.round(s.cal) : '—'}</td>
+      <td>${s.strain ?? '—'}</td>
+      <td>${s.stepL != null ? s.stepL + '/' + +(100 - s.stepL).toFixed(1) : '—'}</td>
       <td style="color:${s.workRate!=null?wrC:'#94A3B8'};font-family:var(--font-mono);font-size:11px">${s.workRate!=null?s.workRate+'%':'—'}</td>
       <td style="color:${rpeC};font-family:var(--font-mono);font-size:11px">${s.rpe||'—'}</td>
       <td><span class="flag ${FLAG_CLASS(s.velFlag)}">${s.velFlag}</span></td>
@@ -2435,6 +2562,12 @@ function openEditSession(id) {
   if (isTmpId(s.id)) { showToast('Still saving this session — try again in a second', 'err'); return; }
   const m = $('editSessionModal');
   if (!m) return;
+  // phase / type lists always contain the session's own value (older lists didn't → phase got wiped)
+  const fill = (id, list, v) => { const el = $(id); const L = [...new Set([...list, v].filter(Boolean))]; el.innerHTML = L.map(x => `<option>${esc(x)}</option>`).join(''); };
+  fill('es-type', sessionTypeOptions(), s.type);
+  fill('es-phase', [...$('i-phase').options].map(o => o.value).concat(sessions.map(x => x.phase)), s.phase);
+  [['es-dpm',s.dpm],['es-hidpm',s.hidpm],['es-sprpm',s.sprpm],['es-hsrpm',s.hsrpm],['es-stepl',s.stepL],['es-cal',s.cal],['es-strain',s.strain]]
+    .forEach(([fid,val])=>{ const el=$(fid); if(el) el.value = val ?? ''; });
   [['es-id',s.id],['es-date',s.date],['es-week',s.week],['es-type',s.type],
    ['es-phase',s.phase],['es-surface',s.surface||''],['es-yards',s.yards],
    ['es-hsr',s.hsr],['es-hid',s.hid||0],['es-hsy',s.hsy ?? ''],['es-sprint',s.sprint],['es-accels',s.accels],
@@ -2471,7 +2604,10 @@ function saveEditSession() {
   s.rpe     = parseFloat($('es-rpe').value)||null;
   s.workRate= parseFloat($('es-wr').value)||null;
   s.notes   = $('es-notes').value;
+  Object.assign(s, readExtraInputs('es-'));
   s.hi      = calcHI(s);
+  if (!confirmWarnings(s)) { Object.assign(s, JSON.parse(before)); return; }
+  bumpMaxVel(s);
   s.velFlag = calcVelFlag(s.vel);
   s.volFlag = calcVolFlag(s);
   closeEditSession();
@@ -2488,8 +2624,21 @@ function renderInputSelects() {
   if(!$('i-date').value) $('i-date').value = today;
   const ss = curSessions();
   if(ss.length) $('i-week').value = ss[ss.length-1].week;
+  // every session type in use or in the team targets, so the list always matches
+  const it = $('i-type'), cur = it.value;
+  it.innerHTML = sessionTypeOptions().map(t => `<option ${t === cur ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  $('dbExtraNote').innerHTML = HAS_EXTRA_COL === false ? `<div class="bench-note"><strong>One database line needed</strong> to save the intensity, calories, strain and step balance numbers. In Supabase → SQL Editor run:<br><code>ALTER TABLE sessions ADD COLUMN IF NOT EXISTS extra jsonb;</code></div>` : '';
 }
 
+function autoDuration() {
+  const y = parseFloat($('i-yards').value), d = parseFloat($('i-dpm').value), t = $('i-tof');
+  if (y > 0 && d > 0 && (!t.value || t.dataset.auto)) { t.value = Math.round(y / d); t.dataset.auto = '1'; }
+}
+function readExtraInputs(pre) {
+  const o = {}; [['dpm', 'dpm'], ['hsrpm', 'hsrpm'], ['hidpm', 'hidpm'], ['sprpm', 'sprpm'], ['stepL', 'stepl'], ['cal', 'cal'], ['strain', 'strain']].forEach(([k, id]) => {
+    const el = $(pre + id); o[k] = el && el.value !== '' && !isNaN(parseFloat(el.value)) ? parseFloat(el.value) : null; });
+  return o;
+}
 function addSession() {
   const yards = parseInt($('i-yards').value)||0;
   const hsr = parseInt($('i-hsr').value)||0;
@@ -2498,7 +2647,7 @@ function addSession() {
   const sprint = parseInt($('i-sprint').value)||0;
   const vel = parseFloat($('i-vel').value)||0;
   if (!$('i-date').value) { showToast('Pick a session date first', 'err'); return; }
-  if (!yards) { showToast('Enter total yards', 'err'); return; }
+  if (!yards) { showToast('Enter total distance', 'err'); return; }
   if (!dbWritable()) return;
   const velFlag = calcVelFlag(vel);
   const type = $('i-type').value, phase = $('i-phase').value;
@@ -2523,9 +2672,13 @@ function addSession() {
     rpe: parseFloat($('i-rpe').value)||null,
     workRate: parseFloat($('i-workrate').value)||null,
     notes: $('i-notes').value,
+    ...readExtraInputs('i-'),
   });
-
-  saveSessionToDB(sessions[sessions.length-1]);
+  const ns = sessions[sessions.length-1];
+  if (!ns.tof && sessMinutes(ns)) ns.tof = Math.round(sessMinutes(ns));
+  if (!confirmWarnings(ns)) { sessions.pop(); return; }
+  bumpMaxVel(ns);
+  saveSessionToDB(ns);
   const m=$('sessOK'); m.style.display='inline'; setTimeout(()=>m.style.display='none',2500);
   clearForm();
   const latest = sessions.filter(s=>s.athlete===currentAthlete).slice(-1)[0];
@@ -2533,8 +2686,8 @@ function addSession() {
 }
 
 function clearForm() {
-  ['i-date','i-week','i-yards','i-hsr','i-hid','i-hsy','i-sprint','i-vel','i-sprints','i-accels','i-decels','i-rpe','i-workrate','i-tof','i-notes'].forEach(id=>{
-    const el=$(id); if(el) el.value='';
+  ['i-date','i-week','i-yards','i-hsr','i-hid','i-hsy','i-sprint','i-vel','i-sprints','i-accels','i-decels','i-rpe','i-workrate','i-tof','i-notes','i-dpm','i-hidpm','i-sprpm','i-hsrpm','i-stepl','i-cal','i-strain'].forEach(id=>{
+    const el=$(id); if(el) { el.value=''; delete el.dataset.auto; }
   });
 }
 
@@ -2633,7 +2786,7 @@ function renderTeam() {
     </tr>`;
   });
   html += `</tbody></table></div>
-  <p class="tm-note">Targets come from each athlete's team profile and position group (Targets page). HSY marked ≈ uses sprint yards because no HSY was entered. ACWR needs 6+ sessions.</p>`;
+  <p class="tm-note">Targets come from each athlete's team profile and position group (Targets page). HSY marked ≈ is estimated from top speed and sprint distance. ACWR needs 6+ sessions.</p>`;
   el.innerHTML = html;
 }
 
@@ -3120,16 +3273,21 @@ function weeklyTarget(id) {
   return { yards: Math.round(hi.yards * k), hsy: Math.round(hi.hsy * k), accels: Math.round(hi.accels * k), decels: Math.round(hi.decels * k) };
 }
 // Rams "High Speed Yards" = yards at 88–94% of max speed. Use the measured HSY
-// field when it was entered; otherwise sprint yards (85%+) stand in, marked ≈.
+// field when it was entered; otherwise estimate it from top speed + sprint distance (marked ≈).
 const hsyMeasured = s => s.hsy != null && s.hsy !== '';
-const hsyOf = s => hsyMeasured(s) ? +s.hsy : (s.sprint || 0);
+const hsyOf = s => hsyMeasured(s) ? +s.hsy : hsyEstimate(s);
 function hsyBandMph(id) {
   const { profile } = athTargetCfg(id);
-  const b = profile.hsyBand || [0.88, 0.94], mv = athSettings(id).maxVel || 21;
+  const b = profile.hsyBand || [0.88, 0.94], mv = athMaxVel(id);
   return { lo: b[0], hi: b[1], loMph: mv * b[0], hiMph: mv * b[1], mv };
 }
 
 // ── Targets view ───────────────────────────────
+function setSprintMph(v) {
+  const a = athletes.find(x => x.id === currentAthlete); if (!a) return;
+  const x = parseFloat(v); if (!(x > 8 && x < 25)) { showToast('Enter a speed in mph between 8 and 25', 'err'); return; }
+  athSettings(a.id).sprintMph = x; saveAthleteSettingsToDB(a, true); renderTargets();
+}
 function renderTargets() {
   const el = $('targetsBody'); if (!el) return;
   const a = athletes.find(x => x.id === currentAthlete); if (!a) return;
@@ -3151,8 +3309,13 @@ function renderTargets() {
   </div>
   ${(() => { const hb = hsyBandMph(a.id), L = ss.slice(-10), m = L.filter(hsyMeasured).length;
     return `<div class="tg-hsy"><b>HSY speed band: ${Math.round(hb.lo * 100)}–${Math.round(hb.hi * 100)}% of max speed</b> — for ${esc(a.first)} (max ${hb.mv.toFixed(1)} mph) that is <b>${hb.loMph.toFixed(1)}–${hb.hiMph.toFixed(1)} mph</b>.
-      Set this as a speed zone in your GPS software and enter the yards in the <b>HSY</b> field when you log a session.
-      ${m < L.length ? `<span class="tg-warn">${L.length - m} of the last ${L.length} sessions have no HSY entered — sprint yards (85%+ of max) are used instead and marked ≈. Sprint yards include everything above 94% too, so they read higher than true HSY.</span>` : ''}</div>`; })()}
+      StatSports doesn't show this band, so HSY is <b>estimated</b> (marked ≈) from each session's top speed and sprint distance:
+      if top speed never reached ${hb.loMph.toFixed(1)} mph, HSY is 0 (exact); otherwise the part of the sprint distance between ${hb.loMph.toFixed(1)} and ${hb.hiMph.toFixed(1)} mph is estimated.
+      If you ever get the real number, type it in the HSY field and it replaces the estimate.
+      <div class="tg-zone">Sprint distance in your StatSports app starts at
+        <input type="number" step="0.1" class="fi" id="tg-sprintmph" value="${sprintMph(a.id)}" ${can ? '' : 'disabled'} onchange="setSprintMph(this.value)"> mph
+        <span>(StatSports default is 7 m/s = 15.7 mph. Check the ⓘ next to Sprint Distance in the app.)</span></div>
+      ${m < L.length ? `<span class="tg-warn">${L.length - m} of the last ${L.length} sessions use the estimate.</span>` : ''}</div>`; })()}
   </div>`;
 
   // per-type day targets with last-5 average actuals
@@ -3165,7 +3328,7 @@ function renderTargets() {
     const tg = sessionTarget({ athlete: a.id, type: t });
     const last = ss.filter(s => s.type === t).slice(-5);
     const av = k => last.length ? avg(last.map(k)) : null;
-    const cell = (v, tv, est) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}" ${est ? 'title="Stand-in: sprint yards (no HSY entered)"' : ''}>${est ? '≈' : ''}${n0(v)}</span>` : ''}</td>`;
+    const cell = (v, tv, est) => `<td><b>${n0(tv)}</b>${v != null ? `<span class="tg-act ${pctCls(v, tv, p.band)}" ${est ? 'title="Estimated from top speed + sprint distance"' : ''}>${est ? '≈' : ''}${n0(v)}</span>` : ''}</td>`;
     const inR = last.filter(s => s.yards >= tg.yards * p.band[0] && s.yards <= tg.yards * p.band[1]).length;
     html += `<tr><td>${esc(t)}</td><td><span class="tg-lvl lvl-${tg.level}">${tg.level}</span></td>${cell(av(s => s.yards), tg.yards)}${cell(av(hsyOf), tg.hsy, last.some(x => !hsyMeasured(x)))}${cell(av(s => s.accels), tg.accels)}${cell(av(s => s.decels), tg.decels)}<td>${last.length ? `${inR} of ${last.length}` : '—'}</td></tr>`;
   });
@@ -3187,7 +3350,7 @@ function renderTargets() {
   if (p.ota && p.ota.length) {
     const rng = r => !r ? '—' : r[0] === r[1] ? n0(r[0]) : `${n0(r[0])}–${n0(r[1])}`;
     html += `<div class="section-hd">OTA ramp by program week — ${esc(cfg.groupLabel)}</div>
-    <div class="tg-help">Uses each session's program week (the "Wk" number on the session). Weekly HSY = total HSY that week (≈ = sprint yards standing in); yards = average per session.</div>
+    <div class="tg-help">Uses each session's program week (the "Wk" number on the session). Weekly HSY = total HSY that week (≈ = estimated); yards = average per session.</div>
     <div class="tbl-wrap"><table class="tg-tbl"><thead><tr><th>Wk</th><th>Phase</th><th>Weekly HSY target</th><th>Actual</th><th>Avg yards / session target</th><th>Actual</th></tr></thead><tbody>
     ${p.ota.map(w => { const g = w[cfg.group] || {}; const L = ss.filter(s => +s.week === w.week); const h = L.reduce((t, s) => t + hsyOf(s), 0), y = L.length ? avg(L.map(s => s.yards)) : null;
       const cls = (v, r) => !r || v == null ? '' : v < r[0] * 0.9 ? 'lo' : v > r[1] * 1.1 ? 'hi' : 'ok';
