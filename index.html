@@ -6,31 +6,37 @@
 <title>JBS Performance GPS Dashboard</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Metric colors — do not change, each encodes a specific meaning */
-  /* Condensed 4-color system for staff-facing clarity */
-  --speed:     #00C2FF;   /* blue  — speed: velocity, HSR, sprint */
-  --volume:    #34D399;   /* green — volume: distance, positive/in-range */
-  --intensity: #FBBF24;   /* amber — intensity & load: accels, decels, HI%, RPE, TOF */
-  --risk:      #F87171;   /* red   — risk / out-of-range flags only */
-  --power:     #FBBF24;   /* -> amber (merged) */
-  --load:      #FBBF24;   /* -> amber (merged) */
-  --neutral:   #94A3B8;
+  /* Helix palette — white/gray for data, green for good or highlighted, red only for real warnings */
+  --speed:     #FAFAFA;
+  --volume:    #22C55E;
+  --intensity: #A1A1AA;
+  --risk:      #F87171;
+  --power:     #A1A1AA;
+  --load:      #A1A1AA;
+  --neutral:   #8A8A96;
 
-  /* UI chrome — Helix brand: black / green / gray / white */
-  --bg:       #0A0A0A;        /* true black */
-  --surface:  #111111;        /* card black */
-  --surface2: #181818;        /* slightly lighter */
-  --surface3: #222222;        /* hover/active state */
-  --border:   rgba(255,255,255,0.07);
-  --border2:  rgba(255,255,255,0.13);
-  --text:     #FFFFFF;        /* white */
-  --muted:    #A1A1A1;        /* gray — secondary text */
-  --accent:   #22C55E;        /* Helix green — active states, buttons, highlights */
+  --bg:       #000000;
+  --surface:  #0a0a0c;
+  --surface2: #101014;
+  --surface3: #18181d;
+  --surface4: #212129;
+  --border:   rgba(255,255,255,0.055);
+  --border2:  rgba(255,255,255,0.10);
+  --border3:  rgba(255,255,255,0.17);
+  --text:     #FAFAFA;
+  --muted:    #B8B8C6;
+  --accent:   #22C55E;
+  --green2:   #16A34A;
+  --green3:   #4ADE80;
+  --green-dim: rgba(34,197,94,0.10);
+  --green-glow: rgba(34,197,94,0.16);
+  --radius:   16px;
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.045) inset, 0 16px 40px -18px rgba(0,0,0,0.8), 0 2px 8px -4px rgba(0,0,0,0.55);
   --font-display: 'Barlow Condensed', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-body: 'Barlow', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -147,8 +153,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
   display: inline-block; padding: 2px 7px; border-radius: 4px;
   font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
 }
-.flag-g { background: rgba(52,211,153,0.15); color: var(--volume); }
-.flag-y { background: rgba(251,191,36,0.15); color: var(--intensity); }
+.flag-g { background: rgba(34,197,94,0.15); color: var(--volume); }
+.flag-y { background: rgba(161,161,170,0.15); color: var(--intensity); }
 .flag-r { background: rgba(248,113,113,0.15); color: var(--risk); }
 
 /* ── SECTION ── */
@@ -279,7 +285,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 
 /* ── BENCHMARKS ── */
 .bench-note {
-  background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.2);
+  background: rgba(161,161,170,0.06); border: 1px solid rgba(161,161,170,0.2);
   border-radius: 8px; padding: 12px 16px; font-size: 12px; color: #FFFFFF;
   line-height: 1.6; margin-bottom: 16px;
 }
@@ -342,7 +348,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 .dup-ath { font-weight: 700; }
 .dup-tag { font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; }
 .dup-tag.exact { background: rgba(248,113,113,0.15); color: var(--risk); }
-.dup-tag.near { background: rgba(251,191,36,0.15); color: var(--intensity); }
+.dup-tag.near { background: rgba(161,161,170,0.15); color: var(--intensity); }
 .dup-btn { margin-left: auto; padding: 4px 10px !important; font-size: 11px !important; }
 .dup-tbl { width: 100%; font-size: 12px; }
 .dup-tbl td, .dup-tbl th { padding: 6px 8px; text-align: left; white-space: nowrap; }
@@ -351,7 +357,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 .check-msg { white-space: normal !important; min-width: 260px; color: #E5E5E5; }
 .lvl { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: .5px; }
 .lvl-high { background: rgba(248,113,113,0.18); color: var(--risk); }
-.lvl-med { background: rgba(251,191,36,0.16); color: var(--intensity); }
+.lvl-med { background: rgba(161,161,170,0.16); color: var(--intensity); }
 .lvl-low { background: rgba(148,163,184,0.16); color: var(--neutral); }
 
 .rpt-presets { display: flex; gap: 4px; }
@@ -369,7 +375,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 .tg-tbl th, .tg-tbl td { padding: 7px 10px; text-align: left; white-space: nowrap; }
 .tg-tbl td b { font-family: var(--font-mono); }
 .tg-act { font-family: var(--font-mono); font-size: 11px; margin-left: 8px; padding: 1px 6px; border-radius: 4px; }
-.tg-act.ok { background: rgba(52,211,153,.14); color: var(--volume); }
+.tg-act.ok { background: rgba(34,197,94,.14); color: var(--volume); }
 .tg-act.lo { background: rgba(148,163,184,.16); color: var(--neutral); }
 .tg-act.hi { background: rgba(248,113,113,.15); color: var(--risk); }
 .tg-legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 22px; align-items: center; }
@@ -403,6 +409,125 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
   background: var(--risk); color: #0A0A0A; border: 0; border-radius: 6px;
   padding: 5px 12px; font-weight: 800; font-size: 11px; cursor: pointer;
 }
+
+/* ═════════ HELIX LOOK ═════════ */
+html, body { background: var(--bg); }
+body { font-family: var(--font-body); font-size: 13px; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background:
+  radial-gradient(900px 600px at 78% -8%, rgba(34,197,94,0.09), transparent 60%),
+  radial-gradient(800px 700px at 6% 8%, rgba(74,222,128,0.04), transparent 55%),
+  radial-gradient(1100px 800px at 50% 118%, rgba(120,120,135,0.06), transparent 60%); }
+.app { position: relative; z-index: 1; }
+
+.topbar { height: 64px; background: rgba(10,10,12,0.72); border-bottom: 1px solid var(--border2); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); position: relative; }
+.topbar::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--green3), var(--green2), transparent); opacity: .55; }
+.brand-sub { font-family: var(--font-display); font-size: 10px !important; letter-spacing: 3px !important; color: var(--muted) !important; }
+.ath-pill { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 6px 16px; border-radius: 22px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); transition: all .18s ease; }
+.ath-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.ath-pill.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; box-shadow: 0 4px 14px var(--green-glow); }
+.ath-pill-add { border-radius: 9px; border: 1px dashed var(--border2); background: transparent; color: var(--muted); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 1px; font-size: 11px; }
+.ath-pill-add:hover { border-color: var(--accent); color: var(--accent); }
+.phase-chip { font-family: var(--font-display); border-radius: 9px; background: var(--green-dim); border: 1px solid rgba(34,197,94,0.25); letter-spacing: 1.5px; }
+
+/* sidebar with labels, like Helix */
+.sidebar { width: 200px; align-items: stretch; padding: 10px 0; gap: 2px; background: rgba(10,10,12,0.6); border-right: 1px solid var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow-y: auto; }
+.nav-item { width: auto; height: auto; flex-direction: row; justify-content: flex-start; gap: 11px; padding: 11px 18px; margin-right: 10px; border-radius: 0 10px 10px 0; border-left: 2px solid transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .3px; transition: all .18s ease; }
+.nav-item span { font-size: 12.5px; }
+.nav-item:hover { background: var(--surface2); color: var(--text); border-left-color: var(--border3); }
+.nav-item.active { color: var(--accent); background: var(--green-glow); border-left-color: var(--accent); }
+.nav-item svg { width: 16px; height: 16px; stroke-width: 1.7; flex-shrink: 0; }
+.nav-sep { width: auto; margin: 8px 18px; }
+.content { padding: 30px 34px; }
+.view.active { animation: viewIn .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* headings */
+.section-hd { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: 3px; color: var(--text); border-bottom: 0; padding-bottom: 0; margin: 28px 0 16px; display: flex; align-items: center; gap: 12px; }
+.section-hd::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); min-width: 30px; }
+
+/* cards */
+.kpi, .chart-card, .rpe-card, .est-card, .profile-header, .tg-card, .check-card, .check-stat, .tg-pi, .dup-group {
+  background: linear-gradient(180deg, var(--surface2), var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.kpi-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.est-grid { gap: 14px; }
+.kpi, .est-card { padding: 18px 18px 16px; transition: border-color .18s ease, transform .18s ease; }
+.kpi:hover, .est-card:hover, .chart-card:hover { border-color: var(--border2); }
+.kpi:hover, .est-card:hover { transform: translateY(-2px); }
+.kpi::after { top: 0; height: 2px; background: linear-gradient(90deg, var(--green3), var(--green-dim), transparent) !important; opacity: .55; }
+.kpi-label, .est-label { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: var(--muted); }
+.kpi-val { font-family: var(--font-display); font-size: 40px; font-weight: 900; letter-spacing: -.5px; line-height: .95; color: var(--text) !important; }
+.est-val { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--text) !important; }
+.kpi-sub, .est-sub { font-size: 11px; color: var(--muted); }
+.kpi-val span, .est-val span { color: inherit !important; }
+.kpi-val small.u, .est-val small.u { font-size: .42em; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-left: 4px; text-transform: uppercase; }
+.chart-card { padding: 20px 22px; }
+.chart-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--muted) !important; }
+.chart-title span[style*="background"], .chart-title .dot { background: var(--accent) !important; }
+.profile-header { padding: 22px 24px; }
+.avatar { border-color: var(--accent); color: var(--accent); background: var(--surface3); }
+.profile-meta { color: var(--muted); }
+.profile-badges span { background: rgba(255,255,255,0.05) !important; color: var(--text) !important; border: 1px solid var(--border2) !important; border-radius: 6px !important; }
+.profile-badges span:first-child { background: var(--green-dim) !important; color: var(--accent) !important; border-color: rgba(34,197,94,.25) !important; }
+
+/* flags & chips: green = good, gray = normal, red = needs attention */
+.flag { border-radius: 6px; font-size: 9.5px; font-weight: 700; padding: 3px 8px; }
+.flag-g { background: var(--green-dim); color: var(--green3); }
+.flag-y { background: rgba(255,255,255,0.06); color: var(--muted); }
+.flag-r { background: rgba(248,113,113,0.10); color: var(--risk); }
+.type-badge { background: rgba(255,255,255,0.06) !important; color: var(--text) !important; border: 1px solid var(--border2); border-radius: 6px; }
+.est-card::before { background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 4px; }
+.est-card.has-data::before { color: var(--accent); background: var(--green-dim); }
+
+/* tables */
+.tbl-wrap { background: linear-gradient(180deg, var(--surface2), var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+thead th { background: transparent; color: var(--muted); font-size: 9.5px; letter-spacing: 1.5px; border-bottom: 1px solid var(--border2); padding: 12px 12px; }
+tbody td { padding: 10px 12px; color: var(--text); }
+tbody tr:hover { background: rgba(255,255,255,0.025); }
+.check-card .tbl-wrap, .dup-group .tbl-wrap { background: transparent; border: 0; box-shadow: none; }
+
+/* forms & buttons */
+.fl { color: var(--muted); font-weight: 600; letter-spacing: 1.2px; }
+.fi, .fs { background: var(--surface2); border: 1px solid var(--border2); border-radius: 10px; padding: 9px 12px; font-size: 13px; }
+.fi:focus, .fs:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--green-dim); }
+.btn-p { background: var(--accent); color: #04130a; border-radius: 10px; font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 6px 18px -6px var(--green-glow); }
+.btn-p:hover { opacity: 1; filter: brightness(1.08); }
+.btn-s { border-radius: 10px; color: var(--text); background: var(--surface2); font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.btn-s:hover { border-color: var(--accent); color: var(--accent); }
+.bench-note { background: rgba(255,255,255,0.03); border: 1px solid var(--border2); border-radius: 12px; }
+.bench-note strong { color: var(--text); }
+.modal { background: linear-gradient(180deg, var(--surface2), var(--surface)); border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+.progress-track { background: var(--surface3); height: 6px; border-radius: 4px; }
+.lvl-HIGH, .lvl-MEDIUM, .lvl-LEAD, .lvl-LOW { color: var(--text); }
+.lvl-HIGH { color: var(--accent); }
+.tg-act.lo { background: rgba(255,255,255,0.06); color: var(--muted); }
+.dup-tag.near { background: rgba(255,255,255,0.06); color: var(--text); }
+.lvl-med { background: rgba(255,255,255,0.07); color: var(--text); }
+.tg-warn { color: var(--muted); }
+.tg-hsy b { color: var(--accent); }
+.check-stat.warn .check-num { color: var(--text); }
+
+/* phone & tablet: sidebar becomes a bottom tab bar */
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .app { height: auto; min-height: 100vh; overflow: visible; }
+  .topbar { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+  .topbar-center { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; }
+  .athlete-switcher { flex-wrap: nowrap; }
+  .body { display: block; overflow: visible; }
+  .sidebar { position: fixed; bottom: 0; left: 0; right: 0; width: auto; height: 64px; flex-direction: row; padding: 0 4px; gap: 0; overflow-x: auto; overflow-y: hidden; z-index: 50; border-right: 0; border-top: 1px solid var(--border2); background: rgba(10,10,12,0.92); }
+  .nav-sep { display: none; }
+  .nav-item { flex-direction: column; justify-content: center; gap: 3px; min-width: 64px; padding: 8px 6px; margin: 0; border-left: 0; border-top: 2px solid transparent; border-radius: 0; }
+  .nav-item span { font-size: 10px; }
+  .nav-item.active { border-top-color: var(--accent); }
+  .content { padding: 18px 14px 90px; overflow: visible; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-val { font-size: 30px; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .rpe-row { grid-template-columns: 1fr; }
+  .section-hd { font-size: 15px; letter-spacing: 2px; }
+  .db-banner { bottom: 76px; }
+}
+
 
 .print-header {
   display: none;
@@ -539,12 +664,7 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
 <div class="content">
 
 <!-- COLOR LEGEND (global) -->
-<div class="legend-bar" style="background:#111111;border-color:rgba(255,255,255,0.1)">
-  <div class="legend-item" style="color:#FFFFFF"><div class="legend-dot" style="background:#00C2FF"></div>Blue — Speed (velocity, HSR, sprint)</div>
-  <div class="legend-item" style="color:#FFFFFF"><div class="legend-dot" style="background:#34D399"></div>Green — Volume (distance, in-range)</div>
-  <div class="legend-item" style="color:#FFFFFF"><div class="legend-dot" style="background:#FBBF24"></div>Amber — Intensity &amp; Load (accels, decels, HI%, RPE)</div>
-  <div class="legend-item" style="color:#FFFFFF"><div class="legend-dot" style="background:#F87171"></div>Red — Risk / out of range</div>
-</div>
+
 
 <!-- ══ OVERVIEW ══ -->
 <div id="view-overview" class="view active">
@@ -793,13 +913,13 @@ tbody td { padding: 9px 10px; white-space: nowrap; }
   <!-- SPRINT PROTOCOL LOGGER -->
   <div class="section-hd">Indoor Sprint Protocol Logger</div>
   <div style="font-size:11px;color:#A1A1A1;margin:-8px 0 6px">For resisted sprints, RSA, and fly sprints done on your 30yd turf or 60yd cement runway. GPS is ON — enter actual GPS data below OR use protocol calculator to estimate before the session.</div>
-  <div style="background:rgba(0,194,255,0.06);border:1px solid rgba(0,194,255,0.15);border-radius:8px;padding:10px 14px;font-size:11px;color:#A1A1A1;margin-bottom:14px">
+  <div style="background:rgba(250,250,250,0.06);border:1px solid rgba(250,250,250,0.15);border-radius:8px;padding:10px 14px;font-size:11px;color:#A1A1A1;margin-bottom:14px">
     <strong style="color:var(--speed)">📍 Facility:</strong> 30 yd turf + 60 yd cement runway &nbsp;·&nbsp; GPS always on for sprint sessions &nbsp;·&nbsp; Enter actual GPS export data after session
   </div>
 
   <!-- PROTOCOL SELECTOR -->
   <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="sprintProtocolBtns">
-    <button onclick="selectProtocol('resisted')" id="btn-resisted" class="btn-p" style="font-size:12px;background:var(--risk)">Resisted Sprints</button>
+    <button onclick="selectProtocol('resisted')" id="btn-resisted" class="btn-p" style="font-size:12px">Resisted Sprints</button>
     <button onclick="selectProtocol('rsa')"      id="btn-rsa"      class="btn-s" style="font-size:12px">RSA</button>
     <button onclick="selectProtocol('fly')"      id="btn-fly"      class="btn-s" style="font-size:12px">Fly Sprints</button>
   </div>
@@ -1316,20 +1436,7 @@ const std = arr => { const m=avg(arr); return Math.sqrt(avg(arr.map(x=>(x-m)**2)
 function athSessions(id) { return sessions.filter(s=>s.athlete===id); }
 function curSessions() { return athSessions(currentAthlete); }
 
-const TYPE_COLORS = {
-  'Top Speed':   '#00C2FF',
-  'COD':         '#FBBF24',
-  'Acceleration':'#34D399',
-  'ESD Script':  '#FBBF24',
-  'Skill':       '#FBBF24',
-  'Tempo':       '#34D399',
-  'Regen':       '#64748B',
-  'Tempo — Top Speed': '#34D399',
-  'Tempo — MAS':       '#34D399',
-  'Indoor — Resisted Sprints': '#F87171',
-  'Indoor — RSA':              '#FBBF24',
-  'Indoor — Fly Sprints':      '#00C2FF',
-};
+const TYPE_COLORS = new Proxy({}, { get: () => '#D4D4D8' });   // neutral chips — type is shown by its name
 const FLAG_CLASS = f => f==='GREEN'?'flag-g':f==='YELLOW'?'flag-y':'flag-r';
 
 // ─── ESTIMATED METRICS ───────────────────────────────────────────────────────
@@ -1366,11 +1473,11 @@ function estimateRPE(s, allSessions) {
   return Math.min(10, Math.max(1, Math.round(raw * 10) / 10));
 }
 
+function unitize(v) {   // big number, small unit (Helix style)
+  return String(v).replace(/^([\d.,:]+)\s?(mph|min|yds|g·s|%)$/, '$1<small class="u">$2</small>');
+}
 function rpeColor(r) {
-  if(r <= 3) return '#34D399';
-  if(r <= 5) return '#FBBF24';
-  if(r <= 7) return '#FBBF24';
-  return '#F87171';
+  return r >= 8 ? '#F87171' : '#D4D4D8';
 }
 
 // ─── CHARTS REGISTRY ─────────────────────────────────────────────────────────
@@ -1478,13 +1585,13 @@ function renderOverview() {
     ['HSR Yards', s.hsr.toLocaleString(), 'high speed', 'var(--intensity)'],
     ['Sprint Yards', s.sprint.toLocaleString(), s.sprints+' sprints', 'var(--speed)'],
     ['Accels', s.accels, 'explosive', 'var(--power)'],
-    ['Decels', s.decels, 'braking', 'var(--risk)'],
+    ['Decels', s.decels, 'braking', 'var(--text)'],
     ['HI %', (s.hi*100).toFixed(1)+'%', 'intensity', 'var(--intensity)'],
     ['Time on Feet', s.tof ? s.tof+' min' : '—', 'session duration', 'var(--load)'],
   ].map(([l,v,s2,c])=>`
     <div class="kpi" style="--kpi-color:${c}">
       <div class="kpi-label">${l}</div>
-      <div class="kpi-val">${v}</div>
+      <div class="kpi-val">${unitize(v)}</div>
       <div class="kpi-sub">${s2}</div>
     </div>`).join('');
 
@@ -1493,18 +1600,18 @@ function renderOverview() {
     ['Sprint Dist', est.sprintDist.toLocaleString()+' yds', '>60% max vel', 'var(--speed)', !!s.sprint],
     ['V.High Speed', est.vhsDist.toLocaleString()+' yds', '>80% max vel', 'var(--speed)', false],
     ['Accel Distance', est.accelDist.toLocaleString()+' yds', '>3m/s²', 'var(--power)', false],
-    ['Decel Distance', est.decelDist.toLocaleString()+' yds', '<-3m/s²', 'var(--risk)', false],
+    ['Decel Distance', est.decelDist.toLocaleString()+' yds', '<-3m/s²', 'var(--text)', false],
     ['Collision Load', est.collLoad+' g·s', '>9g impacts', 'var(--load)', false],
     ['High Output', est.highOut.toLocaleString()+' yds', 'accel+decel+sprint', 'var(--intensity)', false],
   ].map(([l,v,s2,c,actual])=>`
     <div class="est-card ${actual?'has-data':''}">
       <div class="est-label">${l}</div>
-      <div class="est-val" style="color:${c}">${v}</div>
+      <div class="est-val">${unitize(v)}</div>
       <div class="est-sub">${s2}</div>
     </div>`).join('');
 
   const labels = ss.map(s=>fmtD(s.date));
-  const bgs = ss.map(s=>TYPE_COLORS[s.type]||'#64748B');
+  const bgs = ss.map(s=>TYPE_COLORS[s.type]||'#71717A');
 
   mkChart('c-yards','bar',{
     labels,
@@ -1512,7 +1619,7 @@ function renderOverview() {
   });
   mkChart('c-vel','bar',{
     labels,
-    datasets:[{data:ss.map(s=>s.vel),backgroundColor:ss.map(s=>s.velFlag==='GREEN'?'rgba(52,211,153,0.6)':s.velFlag==='YELLOW'?'rgba(251,191,36,0.6)':'rgba(248,113,113,0.6)'),borderWidth:0,borderRadius:3}]
+    datasets:[{data:ss.map(s=>s.vel),backgroundColor:ss.map(s=>s.velFlag==='GREEN'?'rgba(34,197,94,0.8)':'rgba(161,161,170,0.35)'),borderWidth:0,borderRadius:3}]
   },{scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}},y:{min:10,max:24,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}}}});
 }
 
@@ -1546,8 +1653,8 @@ function renderProfile() {
   const avgRPE = rpeSessions.length ? avg(rpeSessions.map(s=>s.rpe)).toFixed(1) : null;
   const highRPE = rpeSessions.filter(s=>s.rpe>=6).length;
 
-  function wrColor(w) { return w>=95?'var(--volume)':w>=80?'var(--intensity)':'var(--risk)'; }
-  function rpeCol(r) { return r<=4?'var(--volume)':r<=6?'var(--intensity)':'var(--risk)'; }
+  function wrColor(w) { return w>=95?'var(--volume)':w>=80?'var(--text)':'var(--risk)'; }
+  function rpeCol(r) { return r>=8?'var(--risk)':'var(--text)'; }
 
   $('profileContent').innerHTML = `
     <div class="profile-header">
@@ -1582,7 +1689,7 @@ function renderProfile() {
         <div class="kpi-val">${wr99count}</div>
         <div class="kpi-sub">of ${wrSessions.length} logged</div>
       </div>
-      <div class="kpi" style="--kpi-color:var(--risk)">
+      <div class="kpi">
         <div class="kpi-label">Min Work Rate</div>
         <div class="kpi-val">${minWR||'—'}${minWR?'%':''}</div>
         <div class="kpi-sub">lowest session</div>
@@ -1592,7 +1699,7 @@ function renderProfile() {
         <div class="kpi-val">${avgRPE||'—'}</div>
         <div class="kpi-sub">athlete self-report</div>
       </div>
-      <div class="kpi" style="--kpi-color:var(--risk)">
+      <div class="kpi">
         <div class="kpi-label">High RPE Sessions</div>
         <div class="kpi-val">${highRPE}</div>
         <div class="kpi-sub">RPE ≥ 6 of ${rpeSessions.length}</div>
@@ -1649,9 +1756,9 @@ function renderProfile() {
         ['Peak Velocity',peakVel+' mph','all-time max','var(--speed)'],
         ['Avg Velocity',avgVel+' mph','mean per session','var(--speed)'],
         ['Total Accels',totalAccels,'explosive efforts','var(--power)'],
-        ['Total Decels',totalDecels,'braking efforts','var(--risk)'],
+        ['Total Decels',totalDecels,'braking efforts','var(--text)'],
         ['Time on Feet',totalTOF ? totalTOF+' min' : '—','logged sessions','var(--load)'],
-      ].map(([l,v,s2,c])=>`<div class="kpi" style="--kpi-color:${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s2}</div></div>`).join('')}
+      ].map(([l,v,s2,c])=>`<div class="kpi" style="--kpi-color:${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${unitize(v)}</div><div class="kpi-sub">${s2}</div></div>`).join('')}
     </div>
     <div class="chart-card">
       <div class="chart-title" style="color:var(--speed)">● Max Velocity — All Sessions</div>
@@ -1663,7 +1770,7 @@ function renderProfile() {
     const labels = ss.map(s=>fmtD(s.date));
     mkChart('c-profvel','line',{
       labels,
-      datasets:[{ data:ss.map(s=>s.vel), borderColor:'#00C2FF', backgroundColor:'rgba(0,194,255,0.08)', tension:0.4, fill:true, pointBackgroundColor:'#00C2FF', pointRadius:4 }]
+      datasets:[{ data:ss.map(s=>s.vel), borderColor:'#FAFAFA', backgroundColor:'rgba(250,250,250,0.08)', tension:0.4, fill:true, pointBackgroundColor:'#FAFAFA', pointRadius:4 }]
     },{scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}},y:{min:10,max:24,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}}}});
 
     // Work rate vs RPE dual-axis
@@ -1675,8 +1782,8 @@ function renderProfile() {
       data:{
         labels: wrLabels,
         datasets:[
-          {type:'bar', label:'Work Rate %', data:wrData, backgroundColor:'rgba(52,211,153,0.4)', borderRadius:3, yAxisID:'y'},
-          {type:'line', label:'RPE ×10', data:rpeData, borderColor:'#FBBF24', backgroundColor:'transparent', tension:0.4, pointRadius:4, pointBackgroundColor:'#FBBF24', yAxisID:'y', borderDash:[4,3]},
+          {type:'bar', label:'Work Rate %', data:wrData, backgroundColor:'rgba(34,197,94,0.4)', borderRadius:3, yAxisID:'y'},
+          {type:'line', label:'RPE ×10', data:rpeData, borderColor:'#A1A1AA', backgroundColor:'transparent', tension:0.4, pointRadius:4, pointBackgroundColor:'#A1A1AA', yAxisID:'y', borderDash:[4,3]},
         ]
       },
       options:{
@@ -1839,12 +1946,12 @@ function renderTrendsCharts() {
   const labels = ss.map(s=>fmtD(s.date));
   const line = (c,fill) => [{ data:[], borderColor:c, backgroundColor:fill||c+'15', tension:0.4, fill:!!fill, pointRadius:3, pointBackgroundColor:c }];
 
-  mkChart('c-hsr','line',{labels,datasets:[{...line('#FBBF24')[0],data:ss.map(s=>s.hsr)}]});
-  mkChart('c-sprint','line',{labels,datasets:[{...line('#00C2FF')[0],data:ss.map(s=>s.sprint)}]});
-  mkChart('c-veltrend','line',{labels,datasets:[{...line('#00C2FF','rgba(0,194,255,0.08)')[0],data:ss.map(s=>s.vel)}]},
+  mkChart('c-hsr','line',{labels,datasets:[{...line('#A1A1AA')[0],data:ss.map(s=>s.hsr)}]});
+  mkChart('c-sprint','line',{labels,datasets:[{...line('#FAFAFA')[0],data:ss.map(s=>s.sprint)}]});
+  mkChart('c-veltrend','line',{labels,datasets:[{...line('#FAFAFA','rgba(250,250,250,0.08)')[0],data:ss.map(s=>s.vel)}]},
     {scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}},y:{min:10,max:24,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#CCCCCC',font:{size:10}}}}});
-  mkChart('c-hi','line',{labels,datasets:[{...line('#FBBF24')[0],data:ss.map(s=>parseFloat((s.hi*100).toFixed(1)))}]});
-  mkChart('c-scnt','line',{labels,datasets:[{...line('#34D399')[0],data:ss.map(s=>s.sprints)}]});
+  mkChart('c-hi','line',{labels,datasets:[{...line('#A1A1AA')[0],data:ss.map(s=>parseFloat((s.hi*100).toFixed(1)))}]});
+  mkChart('c-scnt','line',{labels,datasets:[{...line('#22C55E')[0],data:ss.map(s=>s.sprints)}]});
   mkChart('c-ad','bar',{
     labels,
     datasets:[
@@ -1879,7 +1986,7 @@ function renderACWRCharts() {
     ['Chronic Load', Math.round(c4).toLocaleString()+' yds', '4-week avg', '#A1A1A1'],
     ['ACWR Ratio', ratio, zone, zColor],
     ['Total Sessions', ss.length, 'all phases', 'var(--neutral)'],
-  ].map(([l,v,s2,c])=>`<div class="kpi" style="--kpi-color:${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s2}</div></div>`).join('');
+  ].map(([l,v,s2,c])=>`<div class="kpi" style="--kpi-color:${c}"><div class="kpi-label">${l}</div><div class="kpi-val">${unitize(v)}</div><div class="kpi-sub">${s2}</div></div>`).join('');
 
   const ratios = weeks.map((w,i)=>{
     const a=wkYards[i]; const c=avg(wkYards.slice(Math.max(0,i-3),i+1))||1;
@@ -1892,7 +1999,7 @@ function renderACWRCharts() {
       labels:weeks.map(w=>'Wk '+w),
       datasets:[
         {type:'bar',label:'Weekly Yards',data:wkYards,backgroundColor:'rgba(251,146,60,0.35)',borderRadius:3,yAxisID:'y'},
-        {type:'line',label:'ACWR',data:ratios,borderColor:'#34D399',backgroundColor:'transparent',tension:0.4,pointRadius:5,pointBackgroundColor:'#34D399',yAxisID:'y1'},
+        {type:'line',label:'ACWR',data:ratios,borderColor:'#22C55E',backgroundColor:'transparent',tension:0.4,pointRadius:5,pointBackgroundColor:'#22C55E',yAxisID:'y1'},
       ]
     },
     options:{
@@ -1949,8 +2056,8 @@ function renderRPE() {
   mkChart('c-rpe','bar',{
     labels: ss.map(s=>fmtD(s.date)),
     datasets:[
-      {label:'GPS Est.',data:estRPEs,backgroundColor:'rgba(251,191,36,0.6)',borderRadius:3},
-      {label:'Athlete RPE',data:athRPEs,backgroundColor:'rgba(0,194,255,0.6)',borderRadius:3},
+      {label:'GPS Est.',data:estRPEs,backgroundColor:'rgba(161,161,170,0.6)',borderRadius:3},
+      {label:'Athlete RPE',data:athRPEs,backgroundColor:'rgba(250,250,250,0.6)',borderRadius:3},
     ]
   },{
     plugins:{legend:{display:true,labels:{color:'#CCCCCC',font:{size:11}}}},
@@ -1992,12 +2099,12 @@ function renderWeekly() {
   const weeks = Object.values(wm).sort((a,b)=>a.week-b.week);
   const labels = weeks.map(w=>'Wk '+w.week);
 
-  mkChart('c-wkyards','bar',{labels,datasets:[{data:weeks.map(w=>w.yards),backgroundColor:'rgba(52,211,153,0.6)',borderColor:'rgba(52,211,153,1)',borderWidth:1,borderRadius:4}]});
+  mkChart('c-wkyards','bar',{labels,datasets:[{data:weeks.map(w=>w.yards),backgroundColor:'rgba(34,197,94,0.6)',borderColor:'rgba(34,197,94,1)',borderWidth:1,borderRadius:4}]});
   mkChart('c-wkhsr','bar',{
     labels,
     datasets:[
-      {label:'HSR',data:weeks.map(w=>w.hsr),backgroundColor:'rgba(251,191,36,0.7)',borderRadius:3},
-      {label:'Sprint',data:weeks.map(w=>w.sprint),backgroundColor:'rgba(0,194,255,0.7)',borderRadius:3},
+      {label:'HSR',data:weeks.map(w=>w.hsr),backgroundColor:'rgba(161,161,170,0.7)',borderRadius:3},
+      {label:'Sprint',data:weeks.map(w=>w.sprint),backgroundColor:'rgba(250,250,250,0.7)',borderRadius:3},
     ]
   },{plugins:{legend:{display:true,labels:{color:'#CCCCCC',font:{size:11}}}}});
 
@@ -2012,7 +2119,7 @@ function renderWeekly() {
     <td style="color:var(--intensity)">${w.hsr.toLocaleString()}</td>
     <td style="color:var(--speed)">${w.sprint.toLocaleString()}</td>
     <td style="color:var(--power)">${w.accels}</td>
-    <td style="color:var(--risk)">${w.decels}</td>
+    <td>${w.decels}</td>
     <td>${w.sprints}</td>
     <td class="td-m" style="color:var(--speed)">${w.maxVel} mph</td>
     <td style="color:var(--load)">${w.tof ? w.tof+' min' : '—'}</td>
@@ -2070,7 +2177,7 @@ function renderBenchmarks() {
         ['HSR',    'hsr',    'var(--intensity)'],
         ['Sprint', 'sprint', 'var(--speed)'],
         ['Accels', 'accels', 'var(--power)'],
-        ['Decels', 'decels', 'var(--risk)'],
+        ['Decels', 'decels', 'var(--text)'],
       ].map(([label,key,tc])=>{
         const a = act ? act[key] : null;
         const t = tgt[key];
@@ -2135,7 +2242,7 @@ function renderBenchmarks() {
           <td style="padding:8px 10px;color:var(--intensity);font-family:var(--font-mono);font-size:11px;text-align:right">${isIndoor?'—':d.hsr[0]+'–'+d.hsr[1]}</td>
           <td style="padding:8px 10px;color:var(--speed);font-family:var(--font-mono);font-size:11px;text-align:right">${isIndoor?'—':d.sprint[0]+'–'+d.sprint[1]}</td>
           <td style="padding:8px 10px;color:var(--power);font-family:var(--font-mono);font-size:11px;text-align:right">${isIndoor?'—':d.accels[0]+'–'+d.accels[1]}</td>
-          <td style="padding:8px 10px;color:var(--risk);font-family:var(--font-mono);font-size:11px;text-align:right">${isIndoor?'—':d.decels[0]+'–'+d.decels[1]}</td>
+          <td style="padding:8px 10px;color:var(--text);font-family:var(--font-mono);font-size:11px;text-align:right">${isIndoor?'—':d.decels[0]+'–'+d.decels[1]}</td>
           <td style="padding:8px 10px;font-size:10px;color:#A1A1A1;max-width:180px">${d.notes}</td>
         </tr>`;
       });
@@ -2160,8 +2267,8 @@ function renderBenchmarks() {
     const mV = Math.max(...matching.map(s=>s.vel));
     const yPct = pct(aY, b.minY, b.maxY);
     const vPct = pct(mV, b.minVel, b.greenVel+1);
-    const yColor = aY>=b.minY&&aY<=b.maxY?'#34D399':aY<b.minY?'#F87171':'#FBBF24';
-    const vColor = mV>=b.greenVel?'#34D399':mV>=b.minVel?'#FBBF24':'#F87171';
+    const yColor = aY>=b.minY&&aY<=b.maxY?'#22C55E':aY<b.minY?'#F87171':'#A1A1AA';
+    const vColor = mV>=b.greenVel?'#22C55E':mV>=b.minVel?'#A1A1AA':'#F87171';
     return `<div class="chart-card" style="margin-bottom:10px">
       <div class="chart-title">${b.type} — ${matching.length} sessions</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12px">
@@ -2202,7 +2309,7 @@ function renderLog() {
     <th>Max Vel</th><th>Sprints</th><th>HI%</th><th>TOF</th><th>Work Rate</th><th>RPE</th><th>Vel</th><th>Vol</th><th>Notes</th>
     ${APP_CAN_EDIT ? '<th>Actions</th>' : ''}
   </tr></thead><tbody>${ss.map(s=>{
-    const tc = TYPE_COLORS[s.type]||'#64748B';
+    const tc = TYPE_COLORS[s.type]||'#71717A';
     const wrC = s.workRate>=95?'var(--volume)':s.workRate>=80?'var(--intensity)':'var(--risk)';
     const rpeC = !s.rpe?'#A1A1A1':s.rpe<=5?'var(--volume)':s.rpe<=7?'var(--intensity)':'var(--risk)';
     return `<tr>
@@ -2217,7 +2324,7 @@ function renderLog() {
       <td style="color:var(--speed)">${s.hsy ?? '—'}</td>
       <td style="color:var(--speed)">${s.sprint}</td>
       <td style="color:var(--power)">${s.accels}</td>
-      <td style="color:var(--risk)">${s.decels}</td>
+      <td>${s.decels}</td>
       <td class="td-m" style="color:var(--speed)">${s.vel}</td>
       <td>${s.sprints}</td>
       <td class="td-m">${(s.hi*100).toFixed(1)}%</td>
@@ -3364,7 +3471,7 @@ function calcTempo() {
   const classNote = manualType !== 'auto' ? ` <span style="font-size:10px;color:#A1A1A1">(manual · auto-read: ${autoClass})</span>` : '';
 
   $('tc-output').innerHTML = `
-    <div style="background:${tempoColor.replace('var(--volume)','rgba(52,211,153,0.08)').replace('var(--intensity)','rgba(251,191,36,0.08)').replace('var(--speed)','rgba(0,194,255,0.08)')};border:1px solid ${tempoColor};border-radius:10px;padding:14px 16px;margin-bottom:14px">
+    <div style="background:${tempoColor.replace('var(--volume)','rgba(34,197,94,0.08)').replace('var(--intensity)','rgba(161,161,170,0.08)').replace('var(--speed)','rgba(250,250,250,0.08)')};border:1px solid ${tempoColor};border-radius:10px;padding:14px 16px;margin-bottom:14px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
         <span style="font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:1px;color:${tempoColor}">${tempoType}</span>
         <span style="font-size:11px;color:#A1A1A1;font-family:var(--font-mono)">${(intensityPct*100).toFixed(1)}% intensity</span>${classNote}
@@ -3429,7 +3536,7 @@ function calcTempo() {
           <div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:${loadScore>=80?'var(--volume)':loadScore>=60?'var(--intensity)':'var(--risk)'}">${loadScore}</div>
         </div>
       </div>
-      <div style="margin-top:10px;font-size:11px;color:#666;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.15);border-radius:6px;padding:8px 10px">
+      <div style="margin-top:10px;font-size:11px;color:#666;background:rgba(161,161,170,0.06);border:1px solid rgba(161,161,170,0.15);border-radius:6px;padding:8px 10px">
         <strong style="color:var(--intensity)">EST. BENCHMARKS</strong> — Camp targets are estimated from NFL TE GPS literature (Wellman 2016, Mara 2017) scaled to build percentages. Flag as provisional until Steelers confirm actual camp demands.
       </div>
     </div>
@@ -3507,7 +3614,7 @@ function selectProtocol(type) {
       btn.className = t===type ? 'btn-p' : 'btn-s';
       btn.style.fontSize = '12px';
       if(t===type) {
-        btn.style.background = t==='resisted'?'var(--risk)':t==='rsa'?'var(--intensity)':'var(--speed)';
+        btn.style.background = 'var(--accent)';
       } else { btn.style.background=''; }
     }
   });
@@ -3517,7 +3624,7 @@ function selectProtocol(type) {
 
   if(type === 'resisted') {
     inp.innerHTML = `
-      <div style="font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--risk);margin-bottom:10px;letter-spacing:1px">RESISTED SPRINT PROTOCOL <span style="font-size:10px;color:#A1A1A1;font-weight:400">· 1080 / Apex Vdec</span></div>
+      <div style="font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:1px">RESISTED SPRINT PROTOCOL <span style="font-size:10px;color:#A1A1A1;font-weight:400">· 1080 / Apex Vdec</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
         <div class="fg"><label class="fl">Velocity Decrement (Vdec %)</label>
           <input type="number" class="fi" id="rp-vdec" value="15" min="5" max="50" step="5" oninput="calcSprintProtocol()">
@@ -3633,7 +3740,7 @@ function calcSprintProtocol() {
 
   out.innerHTML = `
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px">
-      <div class="chart-title" style="color:${currentProtocol==='resisted'?'var(--risk)':currentProtocol==='rsa'?'var(--intensity)':'var(--speed)'};margin-bottom:12px">
+      <div class="chart-title" style="color:var(--accent);margin-bottom:12px">
         ● ${currentProtocol==='resisted'?'Resisted Sprint':currentProtocol==='rsa'?'RSA':'Fly Sprint'} — Prescription Output
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:12px">
@@ -3653,7 +3760,7 @@ function calcSprintProtocol() {
           ['Session Time',  sessionDur.toFixed(0)+' min', 'var(--load)'],
         ]).map(([l,v,c])=>`<div class="est-card"><div class="est-label">${l}</div><div class="est-val" style="color:${c};font-size:22px">${v}</div></div>`).join('')}
       </div>
-      <div style="font-size:11px;color:var(--speed);background:rgba(0,194,255,0.06);border:1px solid rgba(0,194,255,0.1);border-radius:6px;padding:8px 10px">
+      <div style="font-size:11px;color:var(--speed);background:rgba(250,250,250,0.06);border:1px solid rgba(250,250,250,0.1);border-radius:6px;padding:8px 10px">
         <strong>Velocity intent:</strong> ${velContext} &nbsp;·&nbsp; ${reps} reps × ${sets} sets &nbsp;·&nbsp; ${restRep}s rep rest · ${restSet}s set rest
       </div>
     </div>`;
@@ -3724,11 +3831,11 @@ function renderIndoor() {
 // CAMP BENCHMARKS — ESTIMATED
 // ═══════════════════════════════════════════════
 const PHASE2_SCHEDULE = [
-  { week:1, label:'Reintro',   dates:'Jun 22–28',    pct:0.75, phase:'Phase 1', color:'#34D399' },
-  { week:2, label:'Build',     dates:'Jun 29–Jul 5', pct:0.83, phase:'Phase 1', color:'#00C2FF' },
-  { week:3, label:'Intensive', dates:'Jul 6–12',     pct:0.92, phase:'Phase 2', color:'#FBBF24' },
-  { week:4, label:'Peak',      dates:'Jul 13–19',    pct:1.00, phase:'Phase 2', color:'#F87171' },
-  { week:5, label:'Taper',     dates:'Jul 20–24',    pct:0.65, phase:'Phase 2', color:'#FBBF24' },
+  { week:1, label:'Reintro',   dates:'Jun 22–28',    pct:0.75, phase:'Phase 1', color:'#22C55E' },
+  { week:2, label:'Build',     dates:'Jun 29–Jul 5', pct:0.83, phase:'Phase 1', color:'#FAFAFA' },
+  { week:3, label:'Intensive', dates:'Jul 6–12',     pct:0.92, phase:'Phase 2', color:'#A1A1AA' },
+  { week:4, label:'Peak',      dates:'Jul 13–19',    pct:1.00, phase:'Phase 2', color:'#22C55E' },
+  { week:5, label:'Taper',     dates:'Jul 20–24',    pct:0.65, phase:'Phase 2', color:'#A1A1AA' },
 ];
 // Lake McRee training block: June 17 – July 22
 
